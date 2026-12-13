@@ -441,72 +441,107 @@ function start3D(THREE) {
     }
   };
 
-  /* Step player: a looping timeline over s, with one label per step */
+  /* Steps: a looping timeline over s with one label per step. Clicking a step goes straight
+     to it (no fast-forward through the others) and stays there; Play resumes the loop. */
   const capEl = $('#playerCap');
-  const titles = $$('.steps .step h3').map((h) => h.textContent);
-  const chips = $$('.player__s');
+  const numEl = $('#playerN');
+  const stepsList = $('.steps');
+  const cards = $$('.steps .step');
+  const gos = $$('.step__go');
+  const titles = gos.map((g) => g.lastElementChild.textContent);
   const pp = $('.player__pp');
   const bar = $('.player__bar i');
   const ppLabels = { pause: pp.getAttribute('aria-label'), play: pp.dataset.play || pp.getAttribute('aria-label') };
+  stepsList.classList.add('is-live');
+  // The list just collapsed to one open step: recompute where the reveal triggers sit
+  requestAnimationFrame(() => ScrollTrigger.refresh());
+  stepsList.addEventListener('transitionend', (e) => { if (e.propertyName === 'grid-template-rows') ScrollTrigger.refresh(); });
 
   const loop = gsap.timeline({ paused: true, repeat: -1, defaults: { ease: 'power2.inOut' } });
-  const HOLD = 2.6;
+  const HOLD = 3.2;
   loop.addLabel('st1', 0).to(state, { s: 0.5, duration: 0.01 })
     .to({}, { duration: HOLD })
     .to(state, { s: 1.5, duration: 1.1 }).addLabel('st2').to({}, { duration: HOLD })
-    .to(state, { s: 2.5, duration: 1.1 }).addLabel('st3').to({}, { duration: HOLD + 0.6 })
+    .to(state, { s: 2.5, duration: 1.1 }).addLabel('st3').to({}, { duration: HOLD + 0.8 })
     .to(state, { s: 3.5, duration: 1.1 }).addLabel('st4').to({}, { duration: HOLD })
     .to(state, { s: 4, duration: 1.3 }).addLabel('st5')
-    .to(state, { s: 5, duration: 4.2, ease: 'none' }).to({}, { duration: 1.6 })
+    .to(state, { s: 5, duration: 4.5, ease: 'none' }).addLabel('e5').to({}, { duration: 2 })
     .addLabel('st6')
-    .to(state, { s: 6, duration: 4.2, ease: 'none' }).to({}, { duration: 2.2 })
+    .to(state, { s: 6, duration: 4.5, ease: 'none' }).addLabel('e6').to({}, { duration: 2.4 })
     .to(state, { s: 0.5, duration: 1.6 });
   const stepTimes = [1, 2, 3, 4, 5, 6].map((i) => loop.labels['st' + i]);
-  let curStep = 0;
-  const syncPlayer = () => {
-    const tm = loop.time();
-    let i = 0;
-    while (i < 5 && tm >= stepTimes[i + 1] - 0.001) i++;
-    if (i !== curStep) {
-      curStep = i;
-      chips.forEach((c, j) => (j === i ? c.setAttribute('aria-current', 'step') : c.removeAttribute('aria-current')));
-      capEl.textContent = titles[i] || '';
-      if (!reduced) gsap.fromTo(capEl, { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power2.out', overwrite: true });
-    }
-    bar.style.transform = `scaleX(${loop.progress().toFixed(4)})`;
-  };
-  loop.eventCallback('onUpdate', syncPlayer);
-  chips.forEach((c, j) => c.setAttribute('aria-label', `${j + 1}. ${titles[j] || ''}`));
-  curStep = -1;
-  syncPlayer();
+  const S_AT = [0.5, 1.5, 2.5, 3.5, 4, 5];
 
-  let wantPlay = !reduced, inView = false;
+  let curStep = -1;
+  const showStep = (i) => {
+    if (i === curStep) return;
+    curStep = i;
+    cards.forEach((c, j) => c.classList.toggle('is-active', j === i));
+    gos.forEach((g, j) => {
+      g.setAttribute('aria-expanded', String(j === i));
+      if (j === i) g.setAttribute('aria-current', 'step'); else g.removeAttribute('aria-current');
+    });
+    numEl.textContent = String(i + 1);
+    capEl.textContent = titles[i] || '';
+    if (!reduced) gsap.fromTo([capEl, numEl], { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power2.out', overwrite: true });
+  };
+  const stepAtTime = (tm) => { let i = 0; while (i < 5 && tm >= stepTimes[i + 1] - 0.001) i++; return i; };
+  let jump = null, seg = null;
+  loop.eventCallback('onUpdate', () => {
+    if (!jump) showStep(stepAtTime(loop.time()));
+    bar.style.transform = `scaleX(${loop.progress().toFixed(4)})`;
+  });
+  showStep(0);
+
+  let wantPlay = !reduced, inView = false, started = false;
   const setPP = () => {
     pp.setAttribute('aria-pressed', String(wantPlay));
     pp.setAttribute('aria-label', wantPlay ? ppLabels.pause : ppLabels.play);
   };
-  const update = () => { if (wantPlay && inView && started) loop.play(); else loop.pause(); };
-  pp.addEventListener('click', () => { wantPlay = !wantPlay; setPP(); update(); });
-  chips.forEach((c, j) => c.addEventListener('click', () => {
-    loop.pause();
-    gsap.to(loop, { time: stepTimes[j] + 0.02, duration: reduced ? 0 : 0.9, ease: 'power2.inOut', overwrite: true, onUpdate: syncPlayer, onComplete: update });
-  }));
+  const update = () => { if (wantPlay && inView && started && !jump) loop.play(); else loop.pause(); };
+  pp.addEventListener('click', () => {
+    wantPlay = !wantPlay;
+    if (seg) { seg.kill(); seg = null; }
+    setPP();
+    update();
+  });
   setPP();
 
-  // Entrance: assemble the stack, then start the loop
-  let started = false;
-  gsap.to(state, {
-    intro: 1, duration: reduced ? 0 : 1.6, delay: reduced ? 0 : 0.35, ease: 'power3.out',
-    onComplete: () => { gsap.delayedCall(reduced ? 0 : 0.9, () => { started = true; update(); }); },
+  const goStep = (i) => {
+    wantPlay = false;
+    setPP();
+    loop.pause();
+    if (jump) jump.kill();
+    if (seg) { seg.kill(); seg = null; }
+    showStep(i);
+    const d = reduced ? 0 : clamp(0.4 + Math.abs(state.s - S_AT[i]) * 0.25, 0.4, 1.1);
+    jump = gsap.to(state, {
+      s: S_AT[i], duration: d, ease: 'power2.inOut',
+      onComplete: () => {
+        jump = null;
+        loop.time(stepTimes[i], true); // park the loop on this step without replaying it
+        bar.style.transform = `scaleX(${loop.progress().toFixed(4)})`;
+        // SET and RESET are sweeps: play that one sweep along the measured curve, then stop
+        if (i >= 4) seg = loop.tweenFromTo(stepTimes[i], i === 4 ? 'e5' : 'e6', { ease: 'none', onComplete: () => { seg = null; } });
+      },
+    });
+  };
+  gos.forEach((g, i) => g.addEventListener('click', () => goStep(i)));
+
+  // Entrance on first view: assemble the stack, then start the loop
+  const intro = () => gsap.to(state, {
+    intro: 1, duration: reduced ? 0 : 1.6, ease: 'power3.out',
+    onComplete: () => { gsap.delayedCall(reduced ? 0 : 0.6, () => { started = true; update(); }); },
   });
 
-  let running = false;
+  let running = false, introDone = false;
   new IntersectionObserver(([e]) => {
     inView = e.isIntersecting;
     if (inView && !running) { renderer.setAnimationLoop(frame); running = true; prev = 0; }
     else if (!inView && running) { renderer.setAnimationLoop(null); running = false; }
+    if (inView && !introDone) { introDone = true; intro(); }
     update();
-  }).observe(lab);
+  }, { threshold: 0.25 }).observe(lab);
 
   renderIV(0);
 }
@@ -521,7 +556,7 @@ if (hasGsap && !reduced) {
     .from('.hero__name .w > span', { yPercent: 105, duration: 0.9, stagger: 0.09 }, '-=0.3')
     .from(['.hero__org', '.hero__intro', '.hero__actions', '.ids'], { autoAlpha: 0, y: 22, duration: 0.7, stagger: 0.08 }, '-=0.55')
     .from('.stats > div', { autoAlpha: 0, y: 18, duration: 0.6, stagger: 0.08 }, '-=0.4')
-    .from(['.matpick', '.player', '.hero__hint'], { autoAlpha: 0, y: 14, duration: 0.6, stagger: 0.08 }, 0.6)
+    .from('.hero__photo', { autoAlpha: 0, y: 30, scale: 0.97, duration: 1.1 }, 0.25)
     .from('.hero__scroll', { autoAlpha: 0, duration: 0.6 }, '-=0.2');
   // Numbers count up
   $$('.stats dd').forEach((dd, i) => {
@@ -544,9 +579,9 @@ if (hasGsap && !reduced) {
   };
   reveal('.section .h2, .pubs__range, .tools__h');
   reveal('.research__intro > p');
-  reveal('.steps .step', { stagger: 0.1 });
+  reveal('.steps .step', { y: 18, stagger: 0.07, duration: 0.6 });
+  reveal('.lab', { y: 40, duration: 1 });
   reveal('.step__note');
-  reveal('.die', { y: 40, duration: 1 });
   reveal('.about__body > p, .about__body > .h3');
   reveal('.interests li', { y: 14, stagger: 0.05, duration: 0.5 });
   reveal('.pfilter, .pgroup__h, .pub, .pubs__note', { y: 18, stagger: 0.04, duration: 0.6 });

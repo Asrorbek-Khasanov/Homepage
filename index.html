@@ -130,8 +130,8 @@
     <div class="nav__menu" id="navmenu">
       <nav aria-label="Asosiy menyu">
         <ul class="nav__links">
-          <li><a href="#research">Tadqiqot</a></li>
           <li><a href="#about">Men haqimda</a></li>
+          <li><a href="#research">Tadqiqot</a></li>
           <li><a href="#publications">Nashrlar</a></li>
           <li><a href="#experience">Tajriba</a></li>
           <li><a href="#contact">Aloqa</a></li>
@@ -146,7 +146,7 @@
   </header>
 
   <main id="main">
-    <!-- Hero: name on the left, the 3D memristor in its own panel on the right -->
+    <!-- Hero: who I am, with the portrait -->
     <div class="sky" aria-hidden="true"><span class="sky__sun"></span><span class="sky__stars"></span><span class="sky__stars sky__stars--b"></span></div>
     <section class="hero" id="top" aria-labelledby="h-name">
       <div class="hero__text">
@@ -170,88 +170,18 @@
         </dl>
       </div>
 
-      <div class="lab" id="lab">
-        <div class="lab__view" aria-hidden="true">
-          <canvas class="lab__canvas" id="device"></canvas>
-          <div class="lab__labels">
-            <span class="tag3d" data-anchor="te">Yuqori elektrod</span>
-            <span class="tag3d" data-anchor="ox">Oksid</span>
-            <span class="tag3d" data-anchor="be">Pastki elektrod</span>
-            <span class="tag3d" data-anchor="sub">Si taglik</span>
-          </div>
-          <figure class="iv" id="iv">
-            <svg viewBox="0 0 240 174">
-              <line x1="10" y1="162" x2="230" y2="162" class="iv__axis" />
-              <line x1="120" y1="8" x2="120" y2="162" class="iv__axis" />
-              <text x="224" y="156" class="iv__t">V</text>
-              <text x="125" y="16" class="iv__t">|I|</text>
-              <text x="230" y="14" text-anchor="end" class="iv__t">10 mA</text>
-              <text x="230" y="138" text-anchor="end" class="iv__t">10 nA</text>
-              <text x="12" y="20" class="iv__t">I<tspan dy="2" font-size="7">CC</tspan><tspan dy="-2"> 3 mA</tspan></text>
-              <text x="12" y="173" class="iv__t">−2.5</text>
-              <text x="208" y="173" class="iv__t">+2.5</text>
-              <path id="ivGhost" class="iv__ghost" d="" />
-              <path id="ivPath" class="iv__path" d="" />
-              <circle id="ivDot" r="4.5" class="iv__dot" cx="120" cy="85" />
-            </svg>
-            <figcaption class="iv__read"><span>V = <b id="ivV">+0.00</b> V · <b id="ivI">—</b></span><b id="ivState" class="iv__state">HRS</b></figcaption>
-            <p class="iv__src">SiOₓ memristor · o‘lchov: Mehonic lab (UCL), CC BY 4.0</p>
-          </figure>
-        </div>
-        <div class="matpick" role="group" aria-label="Oksid materiali">
-          <span class="matpick__l">Oksid materiali</span>
-          <button type="button" class="matpick__b" data-mat="al" aria-pressed="true">Al₂O₃</button>
-          <button type="button" class="matpick__b" data-mat="hf" aria-pressed="false">HfO₂</button>
-          <button type="button" class="matpick__b" data-mat="ta" aria-pressed="false">TaOₓ</button>
-        </div>
-        <p class="hero__hint" aria-hidden="true"><svg class="icon"><use href="#i-rotate" /></svg><span>Sichqoncha bilan aylantiring</span></p>
-        <div class="player" role="group" aria-label="Memristor animatsiyasi">
-          <button type="button" class="player__pp" aria-pressed="true" aria-label="To‘xtatish" data-play="Davom ettirish">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><g class="player__pause"><rect x="6.5" y="5" width="3.6" height="14" rx="1" /><rect x="13.9" y="5" width="3.6" height="14" rx="1" /></g><path class="player__play" d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z" /></svg>
-          </button>
-          <ol class="player__steps">
-            <li><button type="button" class="player__s" data-step="1">1</button></li>
-            <li><button type="button" class="player__s" data-step="2">2</button></li>
-            <li><button type="button" class="player__s" data-step="3">3</button></li>
-            <li><button type="button" class="player__s" data-step="4">4</button></li>
-            <li><button type="button" class="player__s" data-step="5">5</button></li>
-            <li><button type="button" class="player__s" data-step="6">6</button></li>
-          </ol>
-          <p class="player__cap" id="playerCap">Kremniy taglik</p>
-          <span class="player__bar" aria-hidden="true"><i></i></span>
-        </div>
-      </div>
-      <a class="hero__scroll" href="#research"><span class="hero__scroll-line" aria-hidden="true"></span><span>Tadqiqot bilan tanishing</span></a>
-    </section>
-
-    <!-- Research: the six steps the 3D panel plays, as readable text -->
-    <section class="section research" id="research" aria-labelledby="h-research">
-      <div class="research__intro">
-        <h2 class="h2" id="h-research">Memristor qanday ishlaydi</h2>
-        <p class="thesis"><span>Dissertatsiya mavzusi:</span> <strong>Al₂O₃ asosidagi memristorning rezistiv qayta ulanish mexanizmlarini modellashtirish</strong></p>
-        <p>Memristor — qarshiligi o‘zidan o‘tgan zaryadga bog‘liq bo‘lgan, ya’ni o‘z holatini “eslab qoladigan” element. Oksid qatlamida kislorod vakansiyalari yoki metall ionlaridan (masalan, Ag⁺, Cu⁺) o‘tkazuvchi filament hosil bo‘ladi va uziladi. Natijada qurilma yuqori (HRS) va past (LRS) qarshilik holatlari orasida almashadi. Men bu jarayonlarni COMSOL Multiphysics va QuantumATK dasturlarida modellashtiraman. Bunday qurilmalar neyromorf hisoblash va yangi avlod xotira qurilmalari uchun asos bo‘ladi.</p>
-        <p class="step__place">UrDPI · Yarimo‘tkazgichlar fizikasi ixtisosligi</p>
-      </div>
-      <ol class="steps">
-        <li class="step" data-step="1"><span class="step__n">01</span><h3>Kremniy taglik</h3><p>Hammasi tekis kremniy plastinadan boshlanadi. Qurilma uning ustiga qatlamma-qatlam quriladi.</p></li>
-        <li class="step" data-step="2"><span class="step__n">02</span><h3>Pastki elektrod</h3><p>Yupqa metall qatlam — tok qurilmaga shu elektrod orqali kiradi.</p></li>
-        <li class="step" data-step="3"><span class="step__n">03</span><h3>Oksid qatlami</h3><p>Nanometr qalinlikdagi metall oksidi: Al₂O₃, HfO₂, TaOₓ va boshqalar. Odatda u izolyator, lekin ichida kislorod vakansiyalari — kislorod atomi yetishmaydigan nuqsonlar bor.</p></li>
-        <li class="step" data-step="4"><span class="step__n">04</span><h3>Yuqori elektrod</h3><p>Ikkinchi metall qatlam tuzilmani yopadi: metall–dielektrik–metall (MIM) “sendvich” tayyor.</p></li>
-        <li class="step" data-step="5"><span class="step__n">05</span><h3>SET: filament hosil bo‘ladi</h3><p>Kuchlanish chegaraviy qiymatga yetganda (bu o‘lchovda ≈ −1,45 V) vakansiyalar elektrodlarni tutashtiruvchi filament hosil qiladi. Tok birdan sakraydi va tok chegarasi (3 mA) bilan cheklanadi — past qarshilik holati (LRS), mantiqiy “1”.</p></li>
-        <li class="step" data-step="6"><span class="step__n">06</span><h3>RESET: filament uziladi</h3><p>Teskari qutbli kuchlanish (≈ +1 V dan) filamentni bosqichma-bosqich uzadi: tok pog‘onalar bilan kamayadi va qurilma yuqori qarshilikka (HRS, mantiqiy “0”) qaytadi. Har bir RESET boshqa HRS darajasida to‘xtaydi — shu sababli bitta qurilmada bir nechta holatni saqlash mumkin.</p></li>
-      </ol>
-      <p class="step__note">Grafik — haqiqiy o‘lchov: SiOₓ memristorning to‘liq sikli va 14 ta ketma-ket RESET (fonda). Manba: <a href="https://doi.org/10.5281/zenodo.5762184" target="_blank" rel="noopener">N. Barmpatsalos, A. Mehonic (UCL), Zenodo, CC BY 4.0</a>.</p>
+      <figure class="die hero__photo">
+        <picture>
+          <source srcset="assets/portrait.webp" type="image/webp" />
+          <img src="assets/portrait.jpg" alt="Asrorbek Hasanov portreti" width="800" height="1000" fetchpriority="high" />
+        </picture>
+        <figcaption class="mono"><span>Urganch, O‘zbekiston</span><span>41.55°N</span></figcaption>
+      </figure>
+      <a class="hero__scroll" href="#about"><span class="hero__scroll-line" aria-hidden="true"></span><span>Pastga suring</span></a>
     </section>
 
     <!-- About -->
     <section class="section about" id="about" aria-labelledby="h-about">
-      <figure class="die">
-        <picture>
-          <source srcset="assets/portrait.webp" type="image/webp" />
-          <img src="assets/portrait.jpg" alt="Asrorbek Hasanov portreti" width="800" height="1000" loading="lazy" />
-        </picture>
-        <figcaption class="mono"><span>Urganch, O‘zbekiston</span><span>41.55°N</span></figcaption>
-      </figure>
       <div class="about__body">
         <h2 class="h2" id="h-about">Men haqimda</h2>
         <p class="lead">Yarimo‘tkazgichli qurilmalar va memristorlarni kompyuterda modellashtiraman: atom darajasidagi jarayonlardan (DFT, QuantumATK) tortib qurilmaning elektr xarakteristikalarigacha (COMSOL Multiphysics, Sentaurus TCAD).</p>
@@ -265,6 +195,71 @@
           <li>α-Al₂O₃ dagi nuqsonlar: kislorod vakansiyalari va tellur komplekslari (DFT)</li>
         </ul>
       </div>
+    </section>
+
+    <!-- Research: the 3D memristor next to the six steps it plays -->
+    <section class="section research" id="research" aria-labelledby="h-research">
+      <div class="research__intro">
+        <h2 class="h2" id="h-research">Memristor qanday ishlaydi</h2>
+        <p class="thesis"><span>Dissertatsiya mavzusi:</span> <strong>Al₂O₃ asosidagi memristorning rezistiv qayta ulanish mexanizmlarini modellashtirish</strong></p>
+        <p>Memristor — qarshiligi o‘zidan o‘tgan zaryadga bog‘liq bo‘lgan, ya’ni o‘z holatini “eslab qoladigan” element. Oksid qatlamida kislorod vakansiyalari yoki metall ionlaridan (masalan, Ag⁺, Cu⁺) o‘tkazuvchi filament hosil bo‘ladi va uziladi. Natijada qurilma yuqori (HRS) va past (LRS) qarshilik holatlari orasida almashadi. Men bu jarayonlarni COMSOL Multiphysics va QuantumATK dasturlarida modellashtiraman. Bunday qurilmalar neyromorf hisoblash va yangi avlod xotira qurilmalari uchun asos bo‘ladi.</p>
+        <p class="step__place">UrDPI · Yarimo‘tkazgichlar fizikasi ixtisosligi</p>
+      </div>
+      <div class="research__grid">
+        <div class="lab" id="lab">
+          <div class="lab__view" aria-hidden="true">
+            <canvas class="lab__canvas" id="device"></canvas>
+            <div class="lab__labels">
+              <span class="tag3d" data-anchor="te">Yuqori elektrod</span>
+              <span class="tag3d" data-anchor="ox">Oksid</span>
+              <span class="tag3d" data-anchor="be">Pastki elektrod</span>
+              <span class="tag3d" data-anchor="sub">Si taglik</span>
+            </div>
+            <figure class="iv" id="iv">
+              <svg viewBox="0 0 240 174">
+                <line x1="10" y1="162" x2="230" y2="162" class="iv__axis" />
+                <line x1="120" y1="8" x2="120" y2="162" class="iv__axis" />
+                <text x="224" y="156" class="iv__t">V</text>
+                <text x="125" y="16" class="iv__t">|I|</text>
+                <text x="230" y="14" text-anchor="end" class="iv__t">10 mA</text>
+                <text x="230" y="138" text-anchor="end" class="iv__t">10 nA</text>
+                <text x="12" y="20" class="iv__t">I<tspan dy="2" font-size="7">CC</tspan><tspan dy="-2"> 3 mA</tspan></text>
+                <text x="12" y="173" class="iv__t">−2.5</text>
+                <text x="208" y="173" class="iv__t">+2.5</text>
+                <path id="ivGhost" class="iv__ghost" d="" />
+                <path id="ivPath" class="iv__path" d="" />
+                <circle id="ivDot" r="4.5" class="iv__dot" cx="120" cy="85" />
+              </svg>
+              <figcaption class="iv__read"><span>V = <b id="ivV">+0.00</b> V · <b id="ivI">—</b></span><b id="ivState" class="iv__state">HRS</b></figcaption>
+              <p class="iv__src">SiOₓ memristor · o‘lchov: Mehonic lab (UCL), CC BY 4.0</p>
+            </figure>
+          </div>
+          <div class="matpick" role="group" aria-label="Oksid materiali">
+            <span class="matpick__l">Oksid materiali</span>
+            <button type="button" class="matpick__b" data-mat="al" aria-pressed="true">Al₂O₃</button>
+            <button type="button" class="matpick__b" data-mat="hf" aria-pressed="false">HfO₂</button>
+            <button type="button" class="matpick__b" data-mat="ta" aria-pressed="false">TaOₓ</button>
+          </div>
+          <p class="hero__hint" aria-hidden="true"><svg class="icon"><use href="#i-rotate" /></svg><span>Sichqoncha bilan aylantiring</span></p>
+          <div class="player" role="group" aria-label="Memristor animatsiyasi">
+            <button type="button" class="player__pp" aria-pressed="true" aria-label="To‘xtatish" data-play="Davom ettirish">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><g class="player__pause"><rect x="6.5" y="5" width="3.6" height="14" rx="1" /><rect x="13.9" y="5" width="3.6" height="14" rx="1" /></g><path class="player__play" d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z" /></svg>
+            </button>
+            <p class="player__count"><b id="playerN">1</b> / 6</p>
+            <p class="player__cap" id="playerCap">Kremniy taglik</p>
+            <span class="player__bar" aria-hidden="true"><i></i></span>
+          </div>
+        </div>
+        <ol class="steps">
+          <li class="step" data-step="1"><h3><button type="button" class="step__go" data-step="1" aria-expanded="true"><span class="step__n">01</span><span>Kremniy taglik</span></button></h3><div class="step__body"><p>Hammasi tekis kremniy plastinadan boshlanadi. Qurilma uning ustiga qatlamma-qatlam quriladi.</p></div></li>
+          <li class="step" data-step="2"><h3><button type="button" class="step__go" data-step="2" aria-expanded="true"><span class="step__n">02</span><span>Pastki elektrod</span></button></h3><div class="step__body"><p>Yupqa metall qatlam — tok qurilmaga shu elektrod orqali kiradi.</p></div></li>
+          <li class="step" data-step="3"><h3><button type="button" class="step__go" data-step="3" aria-expanded="true"><span class="step__n">03</span><span>Oksid qatlami</span></button></h3><div class="step__body"><p>Nanometr qalinlikdagi metall oksidi: Al₂O₃, HfO₂, TaOₓ va boshqalar. Odatda u izolyator, lekin ichida kislorod vakansiyalari — kislorod atomi yetishmaydigan nuqsonlar bor.</p></div></li>
+          <li class="step" data-step="4"><h3><button type="button" class="step__go" data-step="4" aria-expanded="true"><span class="step__n">04</span><span>Yuqori elektrod</span></button></h3><div class="step__body"><p>Ikkinchi metall qatlam tuzilmani yopadi: metall–dielektrik–metall (MIM) “sendvich” tayyor.</p></div></li>
+          <li class="step" data-step="5"><h3><button type="button" class="step__go" data-step="5" aria-expanded="true"><span class="step__n">05</span><span>SET: filament hosil bo‘ladi</span></button></h3><div class="step__body"><p>Kuchlanish chegaraviy qiymatga yetganda (bu o‘lchovda ≈ −1,45 V) vakansiyalar elektrodlarni tutashtiruvchi filament hosil qiladi. Tok birdan sakraydi va tok chegarasi (3 mA) bilan cheklanadi — past qarshilik holati (LRS), mantiqiy “1”.</p></div></li>
+          <li class="step" data-step="6"><h3><button type="button" class="step__go" data-step="6" aria-expanded="true"><span class="step__n">06</span><span>RESET: filament uziladi</span></button></h3><div class="step__body"><p>Teskari qutbli kuchlanish (≈ +1 V dan) filamentni bosqichma-bosqich uzadi: tok pog‘onalar bilan kamayadi va qurilma yuqori qarshilikka (HRS, mantiqiy “0”) qaytadi. Har bir RESET boshqa HRS darajasida to‘xtaydi — shu sababli bitta qurilmada bir nechta holatni saqlash mumkin.</p></div></li>
+        </ol>
+      </div>
+      <p class="step__note">Grafik — haqiqiy o‘lchov: SiOₓ memristorning to‘liq sikli va 14 ta ketma-ket RESET (fonda). Manba: <a href="https://doi.org/10.5281/zenodo.5762184" target="_blank" rel="noopener">N. Barmpatsalos, A. Mehonic (UCL), Zenodo, CC BY 4.0</a>.</p>
     </section>
 
     <!-- Publications: a lot traveler -->

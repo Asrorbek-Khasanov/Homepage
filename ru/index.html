@@ -130,8 +130,8 @@
     <div class="nav__menu" id="navmenu">
       <nav aria-label="Главное меню">
         <ul class="nav__links">
-          <li><a href="#research">Исследование</a></li>
           <li><a href="#about">Обо мне</a></li>
+          <li><a href="#research">Исследование</a></li>
           <li><a href="#publications">Публикации</a></li>
           <li><a href="#experience">Опыт</a></li>
           <li><a href="#contact">Контакты</a></li>
@@ -146,7 +146,7 @@
   </header>
 
   <main id="main">
-    <!-- Hero: name on the left, the 3D memristor in its own panel on the right -->
+    <!-- Hero: who I am, with the portrait -->
     <div class="sky" aria-hidden="true"><span class="sky__sun"></span><span class="sky__stars"></span><span class="sky__stars sky__stars--b"></span></div>
     <section class="hero" id="top" aria-labelledby="h-name">
       <div class="hero__text">
@@ -170,88 +170,18 @@
         </dl>
       </div>
 
-      <div class="lab" id="lab">
-        <div class="lab__view" aria-hidden="true">
-          <canvas class="lab__canvas" id="device"></canvas>
-          <div class="lab__labels">
-            <span class="tag3d" data-anchor="te">Верхний электрод</span>
-            <span class="tag3d" data-anchor="ox">Оксид</span>
-            <span class="tag3d" data-anchor="be">Нижний электрод</span>
-            <span class="tag3d" data-anchor="sub">Si подложка</span>
-          </div>
-          <figure class="iv" id="iv">
-            <svg viewBox="0 0 240 174">
-              <line x1="10" y1="162" x2="230" y2="162" class="iv__axis" />
-              <line x1="120" y1="8" x2="120" y2="162" class="iv__axis" />
-              <text x="224" y="156" class="iv__t">V</text>
-              <text x="125" y="16" class="iv__t">|I|</text>
-              <text x="230" y="14" text-anchor="end" class="iv__t">10 mA</text>
-              <text x="230" y="138" text-anchor="end" class="iv__t">10 nA</text>
-              <text x="12" y="20" class="iv__t">I<tspan dy="2" font-size="7">CC</tspan><tspan dy="-2"> 3 mA</tspan></text>
-              <text x="12" y="173" class="iv__t">−2.5</text>
-              <text x="208" y="173" class="iv__t">+2.5</text>
-              <path id="ivGhost" class="iv__ghost" d="" />
-              <path id="ivPath" class="iv__path" d="" />
-              <circle id="ivDot" r="4.5" class="iv__dot" cx="120" cy="85" />
-            </svg>
-            <figcaption class="iv__read"><span>V = <b id="ivV">+0.00</b> V · <b id="ivI">—</b></span><b id="ivState" class="iv__state">HRS</b></figcaption>
-            <p class="iv__src">Мемристор SiOₓ · измерения: лаборатория Mehonic (UCL), CC BY 4.0</p>
-          </figure>
-        </div>
-        <div class="matpick" role="group" aria-label="Материал оксида">
-          <span class="matpick__l">Материал оксида</span>
-          <button type="button" class="matpick__b" data-mat="al" aria-pressed="true">Al₂O₃</button>
-          <button type="button" class="matpick__b" data-mat="hf" aria-pressed="false">HfO₂</button>
-          <button type="button" class="matpick__b" data-mat="ta" aria-pressed="false">TaOₓ</button>
-        </div>
-        <p class="hero__hint" aria-hidden="true"><svg class="icon"><use href="#i-rotate" /></svg><span>Потяните, чтобы повернуть</span></p>
-        <div class="player" role="group" aria-label="Анимация мемристора">
-          <button type="button" class="player__pp" aria-pressed="true" aria-label="Пауза" data-play="Воспроизвести">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><g class="player__pause"><rect x="6.5" y="5" width="3.6" height="14" rx="1" /><rect x="13.9" y="5" width="3.6" height="14" rx="1" /></g><path class="player__play" d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z" /></svg>
-          </button>
-          <ol class="player__steps">
-            <li><button type="button" class="player__s" data-step="1">1</button></li>
-            <li><button type="button" class="player__s" data-step="2">2</button></li>
-            <li><button type="button" class="player__s" data-step="3">3</button></li>
-            <li><button type="button" class="player__s" data-step="4">4</button></li>
-            <li><button type="button" class="player__s" data-step="5">5</button></li>
-            <li><button type="button" class="player__s" data-step="6">6</button></li>
-          </ol>
-          <p class="player__cap" id="playerCap">Кремниевая подложка</p>
-          <span class="player__bar" aria-hidden="true"><i></i></span>
-        </div>
-      </div>
-      <a class="hero__scroll" href="#research"><span class="hero__scroll-line" aria-hidden="true"></span><span>Узнать об исследовании</span></a>
-    </section>
-
-    <!-- Research: the six steps the 3D panel plays, as readable text -->
-    <section class="section research" id="research" aria-labelledby="h-research">
-      <div class="research__intro">
-        <h2 class="h2" id="h-research">Как работает мемристор</h2>
-        <p class="thesis"><span>Тема диссертации:</span> <strong>Моделирование механизмов резистивного переключения мемристоров на основе Al₂O₃</strong></p>
-        <p>Мемристор — это элемент, сопротивление которого зависит от прошедшего через него заряда, то есть он «запоминает» своё состояние. В оксидном слое образуется и разрывается проводящая нить из кислородных вакансий или ионов металла (например, Ag⁺, Cu⁺), и устройство переключается между высокоомным (HRS) и низкоомным (LRS) состояниями. Я моделирую эти процессы в COMSOL Multiphysics и QuantumATK. Такие устройства — основа нейроморфных вычислений и памяти нового поколения.</p>
-        <p class="step__place">УрГПИ · Физика полупроводников</p>
-      </div>
-      <ol class="steps">
-        <li class="step" data-step="1"><span class="step__n">01</span><h3>Кремниевая подложка</h3><p>Всё начинается с плоской кремниевой пластины. Прибор строится на ней слой за слоем.</p></li>
-        <li class="step" data-step="2"><span class="step__n">02</span><h3>Нижний электрод</h3><p>Тонкая металлическая плёнка: через этот электрод ток входит в прибор.</p></li>
-        <li class="step" data-step="3"><span class="step__n">03</span><h3>Оксидный слой</h3><p>Плёнка оксида металла толщиной в нанометры: Al₂O₃, HfO₂, TaOₓ и другие. Обычно это изолятор, но в нём есть кислородные вакансии — дефекты, где не хватает атома кислорода.</p></li>
-        <li class="step" data-step="4"><span class="step__n">04</span><h3>Верхний электрод</h3><p>Второй металлический слой закрывает структуру: «сэндвич» металл–диэлектрик–металл (МДМ) готов.</p></li>
-        <li class="step" data-step="5"><span class="step__n">05</span><h3>SET: образуется нить</h3><p>Когда напряжение достигает порога (≈ −1,45 В в этом измерении), вакансии образуют нить, соединяющую электроды. Ток резко скачет и ограничивается на уровне 3 мА — низкоомное состояние (LRS), логическая «1».</p></li>
-        <li class="step" data-step="6"><span class="step__n">06</span><h3>RESET: нить разрывается</h3><p>Напряжение обратной полярности (от ≈ +1 В) разрывает нить ступенями: ток падает скачками, и прибор возвращается в высокоомное состояние (HRS, логический «0»). Каждый RESET останавливается на немного другом уровне HRS — поэтому один прибор может хранить несколько состояний.</p></li>
-      </ol>
-      <p class="step__note">График — реальные измерения: полный цикл мемристора SiOₓ и 14 последовательных RESET (на фоне). Источник: <a href="https://doi.org/10.5281/zenodo.5762184" target="_blank" rel="noopener">N. Barmpatsalos, A. Mehonic (UCL), Zenodo, CC BY 4.0</a>.</p>
+      <figure class="die hero__photo">
+        <picture>
+          <source srcset="../assets/portrait.webp" type="image/webp" />
+          <img src="../assets/portrait.jpg" alt="Портрет Асрорбека Хасанова" width="800" height="1000" fetchpriority="high" />
+        </picture>
+        <figcaption class="mono"><span>Ургенч, Узбекистан</span><span>41.55°N</span></figcaption>
+      </figure>
+      <a class="hero__scroll" href="#about"><span class="hero__scroll-line" aria-hidden="true"></span><span>Прокрутите вниз</span></a>
     </section>
 
     <!-- About -->
     <section class="section about" id="about" aria-labelledby="h-about">
-      <figure class="die">
-        <picture>
-          <source srcset="../assets/portrait.webp" type="image/webp" />
-          <img src="../assets/portrait.jpg" alt="Портрет Асрорбека Хасанова" width="800" height="1000" loading="lazy" />
-        </picture>
-        <figcaption class="mono"><span>Ургенч, Узбекистан</span><span>41.55°N</span></figcaption>
-      </figure>
       <div class="about__body">
         <h2 class="h2" id="h-about">Обо мне</h2>
         <p class="lead">Занимаюсь компьютерным моделированием полупроводниковых приборов и мемристоров: от процессов на атомном уровне (DFT, QuantumATK) до электрических характеристик устройства (COMSOL Multiphysics, Sentaurus TCAD).</p>
@@ -265,6 +195,71 @@
           <li>Дефекты в α-Al₂O₃: кислородные вакансии и комплексы теллура (DFT)</li>
         </ul>
       </div>
+    </section>
+
+    <!-- Research: the 3D memristor next to the six steps it plays -->
+    <section class="section research" id="research" aria-labelledby="h-research">
+      <div class="research__intro">
+        <h2 class="h2" id="h-research">Как работает мемристор</h2>
+        <p class="thesis"><span>Тема диссертации:</span> <strong>Моделирование механизмов резистивного переключения мемристоров на основе Al₂O₃</strong></p>
+        <p>Мемристор — это элемент, сопротивление которого зависит от прошедшего через него заряда, то есть он «запоминает» своё состояние. В оксидном слое образуется и разрывается проводящая нить из кислородных вакансий или ионов металла (например, Ag⁺, Cu⁺), и устройство переключается между высокоомным (HRS) и низкоомным (LRS) состояниями. Я моделирую эти процессы в COMSOL Multiphysics и QuantumATK. Такие устройства — основа нейроморфных вычислений и памяти нового поколения.</p>
+        <p class="step__place">УрГПИ · Физика полупроводников</p>
+      </div>
+      <div class="research__grid">
+        <div class="lab" id="lab">
+          <div class="lab__view" aria-hidden="true">
+            <canvas class="lab__canvas" id="device"></canvas>
+            <div class="lab__labels">
+              <span class="tag3d" data-anchor="te">Верхний электрод</span>
+              <span class="tag3d" data-anchor="ox">Оксид</span>
+              <span class="tag3d" data-anchor="be">Нижний электрод</span>
+              <span class="tag3d" data-anchor="sub">Si подложка</span>
+            </div>
+            <figure class="iv" id="iv">
+              <svg viewBox="0 0 240 174">
+                <line x1="10" y1="162" x2="230" y2="162" class="iv__axis" />
+                <line x1="120" y1="8" x2="120" y2="162" class="iv__axis" />
+                <text x="224" y="156" class="iv__t">V</text>
+                <text x="125" y="16" class="iv__t">|I|</text>
+                <text x="230" y="14" text-anchor="end" class="iv__t">10 mA</text>
+                <text x="230" y="138" text-anchor="end" class="iv__t">10 nA</text>
+                <text x="12" y="20" class="iv__t">I<tspan dy="2" font-size="7">CC</tspan><tspan dy="-2"> 3 mA</tspan></text>
+                <text x="12" y="173" class="iv__t">−2.5</text>
+                <text x="208" y="173" class="iv__t">+2.5</text>
+                <path id="ivGhost" class="iv__ghost" d="" />
+                <path id="ivPath" class="iv__path" d="" />
+                <circle id="ivDot" r="4.5" class="iv__dot" cx="120" cy="85" />
+              </svg>
+              <figcaption class="iv__read"><span>V = <b id="ivV">+0.00</b> V · <b id="ivI">—</b></span><b id="ivState" class="iv__state">HRS</b></figcaption>
+              <p class="iv__src">Мемристор SiOₓ · измерения: лаборатория Mehonic (UCL), CC BY 4.0</p>
+            </figure>
+          </div>
+          <div class="matpick" role="group" aria-label="Материал оксида">
+            <span class="matpick__l">Материал оксида</span>
+            <button type="button" class="matpick__b" data-mat="al" aria-pressed="true">Al₂O₃</button>
+            <button type="button" class="matpick__b" data-mat="hf" aria-pressed="false">HfO₂</button>
+            <button type="button" class="matpick__b" data-mat="ta" aria-pressed="false">TaOₓ</button>
+          </div>
+          <p class="hero__hint" aria-hidden="true"><svg class="icon"><use href="#i-rotate" /></svg><span>Потяните, чтобы повернуть</span></p>
+          <div class="player" role="group" aria-label="Анимация мемристора">
+            <button type="button" class="player__pp" aria-pressed="true" aria-label="Пауза" data-play="Воспроизвести">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><g class="player__pause"><rect x="6.5" y="5" width="3.6" height="14" rx="1" /><rect x="13.9" y="5" width="3.6" height="14" rx="1" /></g><path class="player__play" d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z" /></svg>
+            </button>
+            <p class="player__count"><b id="playerN">1</b> / 6</p>
+            <p class="player__cap" id="playerCap">Кремниевая подложка</p>
+            <span class="player__bar" aria-hidden="true"><i></i></span>
+          </div>
+        </div>
+        <ol class="steps">
+          <li class="step" data-step="1"><h3><button type="button" class="step__go" data-step="1" aria-expanded="true"><span class="step__n">01</span><span>Кремниевая подложка</span></button></h3><div class="step__body"><p>Всё начинается с плоской кремниевой пластины. Прибор строится на ней слой за слоем.</p></div></li>
+          <li class="step" data-step="2"><h3><button type="button" class="step__go" data-step="2" aria-expanded="true"><span class="step__n">02</span><span>Нижний электрод</span></button></h3><div class="step__body"><p>Тонкая металлическая плёнка: через этот электрод ток входит в прибор.</p></div></li>
+          <li class="step" data-step="3"><h3><button type="button" class="step__go" data-step="3" aria-expanded="true"><span class="step__n">03</span><span>Оксидный слой</span></button></h3><div class="step__body"><p>Плёнка оксида металла толщиной в нанометры: Al₂O₃, HfO₂, TaOₓ и другие. Обычно это изолятор, но в нём есть кислородные вакансии — дефекты, где не хватает атома кислорода.</p></div></li>
+          <li class="step" data-step="4"><h3><button type="button" class="step__go" data-step="4" aria-expanded="true"><span class="step__n">04</span><span>Верхний электрод</span></button></h3><div class="step__body"><p>Второй металлический слой закрывает структуру: «сэндвич» металл–диэлектрик–металл (МДМ) готов.</p></div></li>
+          <li class="step" data-step="5"><h3><button type="button" class="step__go" data-step="5" aria-expanded="true"><span class="step__n">05</span><span>SET: образуется нить</span></button></h3><div class="step__body"><p>Когда напряжение достигает порога (≈ −1,45 В в этом измерении), вакансии образуют нить, соединяющую электроды. Ток резко скачет и ограничивается на уровне 3 мА — низкоомное состояние (LRS), логическая «1».</p></div></li>
+          <li class="step" data-step="6"><h3><button type="button" class="step__go" data-step="6" aria-expanded="true"><span class="step__n">06</span><span>RESET: нить разрывается</span></button></h3><div class="step__body"><p>Напряжение обратной полярности (от ≈ +1 В) разрывает нить ступенями: ток падает скачками, и прибор возвращается в высокоомное состояние (HRS, логический «0»). Каждый RESET останавливается на немного другом уровне HRS — поэтому один прибор может хранить несколько состояний.</p></div></li>
+        </ol>
+      </div>
+      <p class="step__note">График — реальные измерения: полный цикл мемристора SiOₓ и 14 последовательных RESET (на фоне). Источник: <a href="https://doi.org/10.5281/zenodo.5762184" target="_blank" rel="noopener">N. Barmpatsalos, A. Mehonic (UCL), Zenodo, CC BY 4.0</a>.</p>
     </section>
 
     <!-- Publications: a lot traveler -->
