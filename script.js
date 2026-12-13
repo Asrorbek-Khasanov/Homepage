@@ -40,7 +40,7 @@ const spy = new IntersectionObserver((entries) => {
 }, { rootMargin: '-45% 0px -50% 0px' });
 links.forEach((_, id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
 
-/* Day / night. The head script already set data-theme before paint; this keeps the switch,
+/* Day / night (night is the default). The head script already set data-theme before paint; this keeps the switch,
    the browser chrome colour and the 3D scene in step, and animates the change. */
 const themeBtn = $('.theme');
 const themeListeners = [];
@@ -66,11 +66,6 @@ themeBtn.addEventListener('click', (e) => {
       { duration: 750, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' },
     );
   }).catch(() => {});
-});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-  let saved = null;
-  try { saved = localStorage.getItem('theme'); } catch (err) { /* private mode */ }
-  if (!saved) applyTheme(e.matches ? 'dark' : 'light');
 });
 
 /* Publication filter (the list is complete without script; the buttons only narrow it) */

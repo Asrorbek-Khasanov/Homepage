@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{lang}}">
+<html lang="{{lang}}" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,9 +7,9 @@
   <meta name="description" data-i18n-attr="content:meta.desc" content="" />
   <meta name="author" data-i18n-attr="content:name.full" content="" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#ffffff" />
-  <meta name="color-scheme" content="light dark" />
-  <script>try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;if(t==='dark')document.querySelector('meta[name=theme-color]').content='#0a0d13';}catch(e){}</script>
+  <meta name="theme-color" content="#0a0d13" />
+  <meta name="color-scheme" content="dark light" />
+  <script>try{var t=localStorage.getItem('theme');if(t!=='light')t='dark';document.documentElement.dataset.theme=t;if(t==='light')document.querySelector('meta[name=theme-color]').content='#ffffff';}catch(e){document.documentElement.dataset.theme='dark';}</script>
   <link rel="canonical" href="{{url}}" />
   <link rel="alternate" hreflang="uz" href="https://asrorbek-khasanov.github.io/Homepage/" />
   <link rel="alternate" hreflang="en" href="https://asrorbek-khasanov.github.io/Homepage/en/" />
