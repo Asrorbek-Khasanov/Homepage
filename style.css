@@ -603,6 +603,8 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 .tool__logo { height: 2.75rem; width: auto; margin-bottom: 0.4rem; }
 .tool__logo--comsol { width: 9.5rem; height: 2.75rem; }
 .tool__logo--sq { width: 2.75rem; height: 2.75rem; }
+.tool__logo--syn { width: 7.5rem; height: 2.75rem; }
+.tool__logo--ml { width: 3.4rem; height: 2.75rem; }
 .tool__ic {
   display: grid;
   place-items: center;
