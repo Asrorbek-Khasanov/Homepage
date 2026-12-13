@@ -24,14 +24,14 @@ A computational device physicist who models from atomic scale (DFT, QuantumATK) 
 Opened from email signatures, CVs, conference slides, Google search and social profiles; often on phones. Shared by link with `?lang=uz|en|ru`.
 
 ## Capabilities and Constraints
-- Static site on GitHub Pages (`.nojekyll`), no build step: plain HTML, CSS, JS. CDN scripts allowed.
-- Three languages (UZ default, EN, RU) via `i18n.js` keys bound to `data-i18n`; choice persisted in localStorage and `?lang=`.
+- Static site on GitHub Pages (`.nojekyll`): plain HTML, CSS, JS; `build.py` generates the three language pages from `template.html` + `i18n.json`. Libraries are vendored in `assets/vendor/`.
+- Three languages as static pages: UZ at `/`, EN at `/en/`, RU at `/ru/`.
 - English spelling of surname is "Khasanov"; UZ/RU pages use "Hasanov".
 - SEO metadata, JSON-LD (Person, ScholarlyArticle), sitemap and Google verification file must be kept.
 - Interactive memristor model (pinched hysteresis I–V + filament formation of oxygen vacancies / metal ions) is an existing, valued explanatory asset.
 
 ## Brand Commitments
-- Standing preference (confirmed 2026-12-13, chosen over bolder directions): a conventional, clean academic personal homepage, the category standard played straight. Craft bar: the al-folio academic theme and personal pages of MIT / Stanford researchers.
+- Visual direction (confirmed 2026-12-13, replacing an earlier plain academic version the owner found too plain and boring): "Yellow room": the page lit like a photolithography cleanroom, with a 3D memristor built layer by layer on scroll (Three.js + GSAP). Content and credibility rules stay academic.
 - Name spellings: Hasanov (UZ, RU), Khasanov (EN).
 
 ## Evidence on Hand

@@ -1,107 +1,72 @@
 ---
-name: Asrorbek Hasanov — academic homepage
-description: Clean university-style researcher page; one cobalt accent, serif headings, a working scientific figure.
+name: Asrorbek Hasanov — Yellow room
+description: Semiconductor cleanroom under amber safelight. A 3D memristor is fabricated layer by layer as the visitor scrolls, then switched; the rest of the page reads like a fab traveler and a mask-layer legend.
 colors:
-  paper: "#ffffff"
-  paper-soft: "#f5f6f8"
-  ink: "#1b1d21"
-  ink-muted: "#5a5f68"
-  rule: "#e2e4e8"
-  cobalt: "#1f4fbf"
-  cobalt-deep: "#163a8f"
-  cobalt-wash: "#edf2fc"
-  ion-rust: "#b4451a"
-  night: "#121418"
-  night-soft: "#1a1d23"
-  night-ink: "#e6e7ea"
-  night-muted: "#a1a6b0"
-  night-rule: "#2b2f37"
-  cobalt-night: "#8eaefc"
+  amber: "#f2b21b"
+  amber-deep: "#e6a30e"
+  amber-pale: "#f8cc5c"
+  ink: "#23180a"
+  ink-soft: "#4a3510"
+  line: "rgba(35, 24, 10, 0.26)"
+  line-strong: "rgba(35, 24, 10, 0.7)"
+  signal: "#b8290f"
+  signal-text: "#fff4d6"
+  night: "#1c1408"
+  night-text: "#f6dfa5"
+  night-muted: "#c9ae6c"
+  night-line: "rgba(246, 223, 165, 0.25)"
 typography:
   display:
-    fontFamily: "Source Serif 4, Iowan Old Style, Georgia, serif"
-    fontSize: "clamp(2.25rem, 1.6rem + 2.6vw, 3.25rem)"
-    fontWeight: 600
-    lineHeight: 1.08
-    letterSpacing: "-0.015em"
+    fontFamily: "Geologica, system-ui, sans-serif"
+    fontSize: "clamp(2.6rem, 1.2rem + 6vw, 6rem)"
+    fontWeight: 800
+    lineHeight: 0.95
   headline:
-    fontFamily: "Source Serif 4, Georgia, serif"
-    fontSize: "1.625rem"
-    fontWeight: 600
-    lineHeight: 1.2
+    fontFamily: "Geologica, system-ui, sans-serif"
+    fontSize: "clamp(2.1rem, 1.4rem + 3vw, 3.6rem)"
+    fontWeight: 700
   title:
-    fontFamily: "Source Serif 4, Georgia, serif"
+    fontFamily: "Geologica, system-ui, sans-serif"
     fontSize: "1.25rem"
     fontWeight: 600
-    lineHeight: 1.45
   body:
-    fontFamily: "Source Sans 3, system-ui, sans-serif"
-    fontSize: "1.0625rem"
+    fontFamily: "Geologica, system-ui, sans-serif"
+    fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.6
-  label:
-    fontFamily: "Source Sans 3, system-ui, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 500
-    lineHeight: 1.5
-rounded:
-  sm: "3px"
-  md: "4px"
+  data:
+    fontFamily: "Martian Mono, ui-monospace, monospace"
+    fontSize: "0.72rem"
+    fontWeight: 400
 spacing:
-  xs: "8px"
-  sm: "16px"
-  md: "24px"
-  lg: "40px"
-  xl: "72px"
-components:
-  button-outline:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.cobalt}"
-    rounded: "{rounded.sm}"
-    padding: "3px 10px"
-  button-outline-hover:
-    backgroundColor: "{colors.cobalt}"
-    textColor: "{colors.paper}"
-  venue-label:
-    textColor: "{colors.ink-muted}"
-    rounded: "{rounded.sm}"
-    padding: "2px 7px"
-  venue-label-journal:
-    backgroundColor: "{colors.cobalt}"
-    textColor: "{colors.paper}"
-  tag:
-    backgroundColor: "{colors.paper-soft}"
-    rounded: "{rounded.sm}"
-    padding: "2px 9px"
+  gutter: "clamp(1.25rem, 4vw, 3rem)"
+  section: "clamp(5rem, 10vw, 8.5rem)"
+  max-width: "78rem"
+  nav-height: "3.5rem"
+rounded:
+  none: "0"
 ---
 
-# DESIGN.md
+# Yellow room
 
-## Overview
-Creative north star (inferred, not yet confirmed by the owner): **"The Faculty Page"**. The category standard played straight at the craft level of al-folio and MIT / Stanford researcher pages. Calm, precise and credible. The one expressive element is Figure 1, a working memristor model, because understanding the research is the visitor's first job. Anti-references: the previous dark neon "creative portfolio" look, preloaders, custom cursors and marquees.
+## World
+Photolithography bays are lit amber so resist is not exposed. The whole page lives in that light: one saturated amber field, dark-brown ink, hairline rules, reticle crosses at corners. There are no cards with radii, no gradients, no shadows. Red (`signal`) is reserved for the switching event: the filament, the I–V operating point, the LRS state, the journal stamp, and the author's own name underline.
 
-## Colors
-Restrained: white paper, near-black ink, one cobalt accent for links, buttons, the author's own name in author lists and the oxygen-vacancy particles. `ion-rust` appears only in Figure 1 for metal ions. Dark theme (system preference or toggle) swaps to the `night-*` set with `cobalt-night`. Secondary text is always `ink-muted`, never lighter.
+## Story
+1. **Hero** — name in heavy Geologica; the bare device stack sits beside it.
+2. **Process** — the stack is lifted away, then re-deposited step by step (bottom electrode, Al₂O₃, top electrode), then SET grows a red vacancy filament and RESET dissolves it. An I–V inset traces the pinched hysteresis loop from the same state variable that drives the 3D filament (ion-drift model, Strukov 2008).
+3. **About** — portrait framed as a die with coordinates.
+4. **Publications** — a fab "traveler" table: number, work, material, year. The international journal paper carries a red stamp.
+5. **Expertise** — mask-layer legend: each competence has a hatch swatch.
+6. **Experience** — mono date column, single rule rows.
+7. **Contact** — the only dark band (`night`), like leaving the yellow room.
 
-## Typography
-Source Serif 4 for the name and section headings; Source Sans 3 for everything else. Self-hosted WOFF2 (latin, latin-ext, cyrillic) in `assets/fonts/`. Numbers in dates and readouts use tabular figures. No monospace.
+## Type
+Geologica (300–800) for all reading text; Martian Mono for data, coordinates, numbers, tags. Mono never below 0.72rem.
 
-## Layout
-Single column, max width 62rem, 1.25rem gutters. About: text plus a 15.5rem portrait column, which stacks below 44rem with the contact links moved directly under the name. Sections start 72px apart with a serif heading over a hairline rule. Bibliography, expertise and experience share one two-column "label | content" row pattern that collapses to one column below 40rem.
+## Motion
+GSAP ScrollTrigger scrubs one state value `s` (0–6) across the process steps. Three.js renders only while the stage is on screen. Reduced motion or no WebGL: the stage is hidden and the steps read as a plain list.
 
-## Elevation & Depth
-Flat. Hairline rules (`rule`) and the `paper-soft` tint separate content; there are no shadows. The sticky nav uses a light backdrop blur only to keep text legible while scrolling.
-
-## Shapes
-Small radii only (3–4px) on buttons, labels, tags, the figure frame and the portrait.
-
-## Components
-- **Nav:** name on the left, section links, UZ/EN/RU links to the three static pages, theme toggle. Collapses into a "Menu" button below 54rem.
-- **Bibliography entry:** venue/material label, bold title, authors with the owner underlined in cobalt, italic venue, outline buttons for PDF and DOI.
-- **Figure 1:** I–V panel and device cross-section side by side, then play/pause, cycle slider and state readout, then legend and numbered caption with a note that the data is an illustrative model. Driven by one looping GSAP timeline (5.2s per voltage period), paused off-screen and under reduced motion.
-
-## Do's and Don'ts
-- Do add new papers as bibliography entries under their year; mark journals with `abbr--journal`.
-- Do put every visible string in `i18n.json` and run `python build.py`.
-- Don't add eyebrow labels, section numbers, stat counters, gradients or decorative animation.
-- Don't present illustrative model output as measured data.
+## Layout rules
+- The sticky 3D view lives in `.stage__track` (absolute, full stage height) so it can never overrun the sections after the stage.
+- ≤56rem: steps become opaque amber cards; the I–V inset moves to the bottom of the viewport and 3D labels hide while it is visible.

@@ -7,20 +7,20 @@ related_targets: []
 
 # Surface: homepage (index.html)
 
-Scope: whole single-page site. Mode: Experience (personal academic homepage), rendered as the category standard by user choice.
+Scope: whole single-page site (UZ /, EN /en/, RU /ru/). Mode: Experience.
 Audience and job: see PRODUCT.md. First job: understand the dissertation research.
-Constraints: static GitHub Pages, UZ/EN/RU via i18n.js, keep SEO/JSON-LD, keep the interactive memristor figure.
+Constraints: static GitHub Pages, build.py generates the three language pages, keep SEO/JSON-LD.
 
 ## Direction contract
 
-THESIS: A researcher's homepage that reads like the best university faculty pages: name, affiliation, a clear research statement with one working scientific figure, and a bibliography you can cite from. Refuses the dark neon "creative portfolio" treatment the site had.
+THESIS: The page is the yellow room where a memristor is made: the visitor watches the device being deposited layer by layer and then switching, and so understands the research before reading a single paper. Refuses both the neon dark "creative developer" portfolio and the plain white faculty page.
 
-OWN-WORLD: White page (near-black in dark mode), near-black text, one deep cobalt accent for links and the author's own name in author lists. Source Serif 4 for name and section headings, Source Sans 3 for everything else. Hairline rules, bibliography entries with a small boxed venue/material label, plain lists. No cards, no gradients, no mono costume.
+OWN-WORLD: Lithography amber ground over the whole page, dark resist-brown ink, one vermilion signal reserved for current and the conducting filament. Mask-layout language: hairline scribe lines, corner alignment crosses, hatched layer swatches, die coordinates. Geologica for all text, Martian Mono only for measurements, coordinates, dates and DOIs. One dark ink band for contact and footer.
 
-STORY: Visitor learns who he is and where (first screen), understands what a memristor is and what he models by playing the figure (voltage slider, play/pause), scans publications grouped by year with PDF/DOI buttons, sees methods, experience and education, and writes an email.
+STORY: Visitor meets name and role next to a 3D memristor stack, scrolls through six fabrication and switching steps (substrate, bottom electrode, Al₂O₃, top electrode, SET, RESET) with the I–V curve tracing alongside, then reads bio, the publication traveler with PDF/DOI, expertise as a layer legend, experience, and writes an email.
 
-FIRST VIEWPORT: Top nav (name left; About, Research, Publications, Experience, Contact; UZ/EN/RU; theme). Left 2/3: "Asrorbek Hasanov" in serif, role line, affiliation, two short bio paragraphs, research interests, icon row of contacts. Right 1/3: portrait with affiliation caption. Primary action: email link in the icon row and Contact.
+FIRST VIEWPORT: Full-height reticle frame with corner crosses. Name huge across the upper left, role and affiliation under it, 3D stack occupying the right ~55% and bleeding behind the text on mobile, one-line intro and a scroll cue at the bottom. Primary action: Email in nav and hero.
 
-FORM: Category standard (canon) taken by the user from the direction round; seed: 9f9f188e3149e6c8 (degraded roll, no challengers).
+FORM: Grounded candidate 6 of 7 (cleanroom / mask layout), seed: 9f9f188e3149e6c8.
 
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"

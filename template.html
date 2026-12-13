@@ -7,9 +7,7 @@
   <meta name="description" data-i18n-attr="content:meta.desc" content="" />
   <meta name="author" data-i18n-attr="content:name.full" content="" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f2b21b" />
   <link rel="canonical" href="{{url}}" />
   <link rel="alternate" hreflang="uz" href="https://asrorbek-khasanov.github.io/Homepage/" />
   <link rel="alternate" hreflang="en" href="https://asrorbek-khasanov.github.io/Homepage/en/" />
@@ -44,7 +42,7 @@
     "alternateName": ["Asrorbek Hasanov", "Hasanov Asrorbek", "Khasanov Asrorbek", "A. Hasanov", "A. Khasanov", "Асрорбек Хасанов", "Хасанов Асрорбек"],
     "url": "https://asrorbek-khasanov.github.io/Homepage/",
     "image": "https://asrorbek-khasanov.github.io/Homepage/assets/portrait.jpg",
-    "email": "mailto:asrorbekkhasanov02@gmail.com",
+    "email": ["mailto:asrorbekkhasanov02@gmail.com", "mailto:asrorbek02@yahoo.com"],
     "jobTitle": "PhD Researcher (Basic Doctoral Student), Semiconductor Physics",
     "affiliation": {
       "@type": "CollegeOrUniversity",
@@ -81,318 +79,303 @@
   </script>
 
   <link rel="icon" href="{{base}}assets/favicon.svg" type="image/svg+xml" />
-  <link rel="preload" href="{{base}}assets/fonts/SourceSerif4-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="{{base}}assets/fonts/SourceSans3-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="{{base}}assets/fonts/Geologica-300-800-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="{{base}}assets/fonts.css" />
   <link rel="stylesheet" href="{{base}}style.css" />
-  <script>
-    try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t; } catch (e) {}
-  </script>
 </head>
 <body>
 <!--SPRITE-->
   <a class="skip" href="#main" data-i18n="skip">Asosiy mazmunga o‘tish</a>
 
   <header class="nav">
-    <div class="nav__inner wrap">
-      <a class="nav__name" href="#about" data-i18n="name.full">Asrorbek Hasanov</a>
-
-      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="navmenu">
-        <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
-        <span data-i18n="nav.menu">Menyu</span>
-      </button>
-
-      <div class="nav__menu" id="navmenu">
-        <nav data-i18n-attr="aria-label:nav.label" aria-label="">
-          <ul class="nav__links">
-            <li><a href="#about" data-i18n="nav.about">Men haqimda</a></li>
-            <li><a href="#research" data-i18n="nav.research">Tadqiqot</a></li>
-            <li><a href="#publications" data-i18n="nav.pubs">Nashrlar</a></li>
-            <li><a href="#experience" data-i18n="nav.cv">Tajriba</a></li>
-            <li><a href="#contact" data-i18n="nav.contact">Aloqa</a></li>
-          </ul>
-        </nav>
-        <div class="nav__tools">
-          <ul class="lang" data-i18n-attr="aria-label:lang.label" aria-label="">
-            <li><a href="{{home_uz}}" hreflang="uz" lang="uz" {{cur_uz}}>UZ</a></li>
-            <li><a href="{{home_en}}" hreflang="en" lang="en" {{cur_en}}>EN</a></li>
-            <li><a href="{{home_ru}}" hreflang="ru" lang="ru" {{cur_ru}}>RU</a></li>
-          </ul>
-          <button class="theme" type="button" id="themeToggle" data-i18n-attr="aria-label:theme.label;title:theme.label" aria-label="">
-            <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun" /></svg>
-            <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon" /></svg>
-          </button>
-        </div>
-      </div>
+    <a class="nav__name" href="#top"><span class="nav__mark" aria-hidden="true"></span><span data-i18n="name.full">Asrorbek Hasanov</span></a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="navmenu">
+      <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
+      <span data-i18n="nav.menu">Menyu</span>
+    </button>
+    <div class="nav__menu" id="navmenu">
+      <nav data-i18n-attr="aria-label:nav.label" aria-label="">
+        <ul class="nav__links">
+          <li><a href="#research" data-i18n="nav.research">Tadqiqot</a></li>
+          <li><a href="#about" data-i18n="nav.about">Men haqimda</a></li>
+          <li><a href="#publications" data-i18n="nav.pubs">Nashrlar</a></li>
+          <li><a href="#experience" data-i18n="nav.cv">Tajriba</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Aloqa</a></li>
+        </ul>
+      </nav>
+      <ul class="lang" data-i18n-attr="aria-label:lang.label" aria-label="">
+        <li><a href="{{home_uz}}" hreflang="uz" lang="uz" {{cur_uz}}>UZ</a></li>
+        <li><a href="{{home_en}}" hreflang="en" lang="en" {{cur_en}}>EN</a></li>
+        <li><a href="{{home_ru}}" hreflang="ru" lang="ru" {{cur_ru}}>RU</a></li>
+      </ul>
     </div>
   </header>
 
-  <main id="main" class="wrap">
+  <main id="main">
+    <!-- Stage: one sticky 3D view behind the hero and the six process steps -->
+    <div class="stage" id="top">
+      <div class="stage__track" aria-hidden="true"><div class="stage__view">
+        <canvas class="stage__canvas" id="device"></canvas>
+        <div class="stage__labels">
+          <span class="tag3d" data-anchor="te" data-i18n="lab.te">Yuqori elektrod</span>
+          <span class="tag3d" data-anchor="ox" data-i18n="lab.ox">Al₂O₃</span>
+          <span class="tag3d" data-anchor="be" data-i18n="lab.be">Pastki elektrod</span>
+          <span class="tag3d" data-anchor="sub" data-i18n="lab.sub">Si taglik</span>
+        </div>
+        <figure class="iv" id="iv">
+          <svg viewBox="0 0 240 170">
+            <line x1="10" y1="85" x2="230" y2="85" class="iv__axis" />
+            <line x1="120" y1="8" x2="120" y2="162" class="iv__axis" />
+            <text x="222" y="100" class="iv__t">V</text>
+            <text x="126" y="18" class="iv__t">I</text>
+            <path id="ivGhost" class="iv__ghost" d="" />
+            <path id="ivPath" class="iv__path" d="" />
+            <circle id="ivDot" r="4.5" class="iv__dot" cx="120" cy="85" />
+          </svg>
+          <figcaption class="iv__read"><span>V = <b id="ivV">+0.00</b> V</span><b id="ivState" class="iv__state">HRS</b></figcaption>
+        </figure>
+      </div></div>
+
+      <section class="hero" aria-labelledby="h-name">
+        <div class="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="hero__text">
+          <p class="hero__coord mono">41.55°N 60.63°E</p>
+          <h1 class="hero__name" id="h-name" data-i18n="name.full">Asrorbek Hasanov</h1>
+          <p class="hero__role"><span data-i18n="about.role">Tayanch doktorant · Yarimo‘tkazgichlar fizikasi</span><br /><span data-i18n="about.org">Urganch davlat pedagogika instituti</span></p>
+          <p class="hero__intro" data-i18n="hero.intro"></p>
+          <p class="hero__actions">
+            <a class="btn btn--solid" href="mailto:asrorbekkhasanov02@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg><span data-i18n="hero.write">Xat yozish</span></a>
+            <a class="btn" href="#publications"><span data-i18n="nav.pubs">Nashrlar</span></a>
+          </p>
+        </div>
+        <a class="hero__scroll" href="#research"><span class="hero__scroll-line" aria-hidden="true"></span><span data-i18n="hero.scroll"></span></a>
+      </section>
+
+      <section class="process" id="research" aria-labelledby="h-research">
+        <div class="step step--intro" data-step="0">
+          <h2 class="h2" id="h-research" data-i18n="proc.h">Memristor qanday ishlaydi</h2>
+          <p class="thesis"><span data-i18n="research.topic">Dissertatsiya mavzusi:</span> <strong data-i18n="research.title"></strong></p>
+          <p data-i18n="research.desc"></p>
+          <p class="step__place mono" data-i18n="research.place"></p>
+        </div>
+        <ol class="steps">
+          <li class="step" data-step="1"><span class="step__n mono">01</span><h3 data-i18n="proc.1.t"></h3><p data-i18n="proc.1.x"></p></li>
+          <li class="step" data-step="2"><span class="step__n mono">02</span><h3 data-i18n="proc.2.t"></h3><p data-i18n="proc.2.x"></p></li>
+          <li class="step" data-step="3"><span class="step__n mono">03</span><h3 data-i18n="proc.3.t"></h3><p data-i18n="proc.3.x"></p></li>
+          <li class="step" data-step="4"><span class="step__n mono">04</span><h3 data-i18n="proc.4.t"></h3><p data-i18n="proc.4.x"></p></li>
+          <li class="step" data-step="5"><span class="step__n mono">05</span><h3 data-i18n="proc.5.t"></h3><p data-i18n="proc.5.x"></p></li>
+          <li class="step" data-step="6"><span class="step__n mono">06</span><h3 data-i18n="proc.6.t"></h3><p data-i18n="proc.6.x"></p><p class="step__note" data-i18n="fig.note"></p></li>
+        </ol>
+      </section>
+    </div>
 
     <!-- About -->
-    <section class="about" id="about">
-      <div class="about__text">
-        <h1 class="about__name" data-i18n="name.full">Asrorbek Hasanov</h1>
-        <p class="about__role" data-i18n="about.role">Tayanch doktorant · Yarimo‘tkazgichlar fizikasi</p>
-        <p class="about__org"><span data-i18n="about.org">Urganch davlat pedagogika instituti</span><span class="sep" aria-hidden="true">·</span><span data-i18n="about.loc">Urganch, O‘zbekiston</span></p>
-
-        <div class="prose">
-          <p data-i18n="about.p1"></p>
-          <p data-i18n="about.p2"></p>
-        </div>
-
-        <h2 class="h-small" data-i18n="interests.title">Tadqiqot yo‘nalishlari</h2>
+    <section class="section about" id="about" aria-labelledby="h-about">
+      <figure class="die">
+        <picture>
+          <source srcset="{{base}}assets/portrait.webp" type="image/webp" />
+          <img src="{{base}}assets/portrait.jpg" data-i18n-attr="alt:about.photo" alt="" width="800" height="1000" loading="lazy" />
+        </picture>
+        <figcaption class="mono"><span data-i18n="about.loc">Urganch, O‘zbekiston</span><span>41.55°N</span></figcaption>
+      </figure>
+      <div class="about__body">
+        <h2 class="h2" id="h-about" data-i18n="nav.about">Men haqimda</h2>
+        <p class="lead" data-i18n="about.p1"></p>
+        <p data-i18n="about.p2"></p>
+        <h3 class="h3" data-i18n="interests.title">Tadqiqot yo‘nalishlari</h3>
         <ul class="interests">
           <li data-i18n="int.1"></li>
           <li data-i18n="int.2"></li>
           <li data-i18n="int.3"></li>
           <li data-i18n="int.4"></li>
         </ul>
-
-        <ul class="socials">
-          <li><a href="mailto:asrorbekkhasanov02@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg><span>asrorbekkhasanov02@gmail.com</span></a></li>
-          <li><a href="https://t.me/Asrorbek_physicist" rel="me noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-telegram" /></svg><span>Telegram</span></a></li>
-          <li><a href="https://www.youtube.com/@Comsoltutorials" rel="me noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-youtube" /></svg><span>YouTube</span></a></li>
-          <li><a href="https://github.com/Asrorbek-Khasanov" rel="me noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg><span>GitHub</span></a></li>
-{{scholar_link}}
-        </ul>
       </div>
-
-      <figure class="about__photo">
-        <picture>
-          <source srcset="{{base}}assets/portrait.webp" type="image/webp" />
-          <img src="{{base}}assets/portrait.jpg" data-i18n-attr="alt:about.photo" alt="" width="800" height="1000" fetchpriority="high" />
-        </picture>
-      </figure>
     </section>
 
-    <!-- Research -->
-    <section class="section" id="research" aria-labelledby="h-research">
-      <h2 class="h-section" id="h-research" data-i18n="nav.research">Tadqiqot</h2>
-
-      <p class="thesis"><span data-i18n="research.topic">Dissertatsiya mavzusi:</span> <strong data-i18n="research.title"></strong></p>
-      <p class="muted small" data-i18n="research.place"></p>
-      <div class="prose">
-        <p data-i18n="research.desc"></p>
+    <!-- Publications: a lot traveler -->
+    <section class="section pubs" id="publications" aria-labelledby="h-pubs">
+      <div class="pubs__head">
+        <h2 class="h2" id="h-pubs" data-i18n="nav.pubs">Nashrlar</h2>
+        <p class="mono pubs__range">2024 — 2026</p>
       </div>
-
-      <figure class="fig" id="fig1" data-i18n-attr="data-play:fig.play;data-pause:fig.pause">
-        <div class="fig__panels">
-          <svg class="fig__iv" viewBox="0 0 400 260" role="img" data-i18n-attr="aria-label:fig.iv" aria-label="">
-            <line x1="20" y1="130" x2="380" y2="130" class="axis" />
-            <line x1="200" y1="10" x2="200" y2="250" class="axis" />
-            <text x="372" y="148" class="tick">V</text>
-            <text x="208" y="22" class="tick">I</text>
-            <text x="300" y="44" class="tick tick--em">SET</text>
-            <text x="54" y="226" class="tick tick--em">RESET</text>
-            <path id="ivGhost" class="iv-ghost" d="" />
-            <path id="ivPath" class="iv-path" d="" />
-            <circle id="ivDot" r="5.5" class="iv-dot" cx="200" cy="130" />
-          </svg>
-
-          <svg class="fig__device" viewBox="0 0 400 260" role="img" data-i18n-attr="aria-label:fig.device" aria-label="">
-            <defs>
-              <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <line x1="0" y1="0" x2="0" y2="6" class="hatch-line" />
-              </pattern>
-            </defs>
-            <rect x="40" y="46" width="320" height="26" class="electrode" />
-            <rect x="40" y="72" width="320" height="120" class="oxide" />
-            <rect x="40" y="192" width="320" height="26" class="electrode" />
-            <text x="200" y="64" text-anchor="middle" class="dev-label" data-i18n="research.top">Yuqori elektrod</text>
-            <text x="50" y="92" class="dev-oxide">Al₂O₃</text>
-            <text x="200" y="210" text-anchor="middle" class="dev-label" data-i18n="research.bottom">Pastki elektrod</text>
-            <g id="particles"></g>
-            <text x="360" y="36" text-anchor="end" class="dev-v">V = <tspan id="figV">+0.00</tspan> V</text>
-          </svg>
+      <div class="trav" role="table" aria-labelledby="h-pubs">
+        <div class="trav__row trav__row--head mono" role="row">
+          <span role="columnheader" data-i18n="pubs.col.n">№</span>
+          <span role="columnheader" data-i18n="pubs.col.work">Ish</span>
+          <span role="columnheader" data-i18n="pubs.col.mat">Material</span>
+          <span role="columnheader" data-i18n="pubs.col.year">Yil</span>
         </div>
-
-        <div class="fig__controls">
-          <button class="fig__play" type="button" id="figPlay" aria-pressed="false">
-            <svg class="icon icon--play" aria-hidden="true"><use href="#i-play" /></svg>
-            <svg class="icon icon--pause" aria-hidden="true"><use href="#i-pause" /></svg>
-            <span class="fig__play-label" data-i18n="fig.play">Ijro etish</span>
-          </button>
-          <label class="fig__range">
-            <span class="visually-hidden" data-i18n="fig.phase">Kuchlanish sikli</span>
-            <input type="range" id="figRange" min="0" max="1000" value="300" step="1" />
-          </label>
-          <span class="fig__state"><span data-i18n="fig.state">Holat</span>: <b id="figState">HRS</b></span>
+        <div class="trav__row trav__row--journal" role="row">
+          <span class="trav__n mono" role="cell">01</span>
+          <div class="trav__work" role="cell">
+            <p class="trav__title">First-Principles Investigation of the Electronic Properties of Monolayer MoS₂ Using DFT-Based QuantumATK Simulations</p>
+            <p class="trav__authors">M. Khalilloev, B. Jabbarova, <b>A. Hasanov</b>, G. Ibodullaev, A. Atamuratov</p>
+            <p class="trav__venue"><em>East European Journal of Physics</em>, No. 1, pp. 221–227 (2026)</p>
+            <p class="trav__links">
+              <a class="btn btn--sm" href="{{base}}papers/2026-EEJP-MoS2-DFT-QuantumATK.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pdf" /></svg>PDF</a>
+              <a class="btn btn--sm mono" href="https://doi.org/10.26565/2312-4334-2026-1-23" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-link" /></svg>DOI 10.26565/2312-4334-2026-1-23</a>
+            </p>
+            <span class="stamp" data-i18n="pubs.journal">Xalqaro jurnal</span>
+          </div>
+          <span class="trav__mat mono" role="cell">MoS₂ · DFT</span>
+          <span class="trav__y mono" role="cell">2026</span>
         </div>
-
-        <div class="fig__legend">
-          <span class="legend legend--vac"><i aria-hidden="true"></i><span data-i18n="research.vac">Kislorod vakansiyalari</span></span>
-          <span class="legend legend--ion"><i aria-hidden="true"></i><span data-i18n="research.ion">Metall ionlari</span></span>
+        <div class="trav__row" role="row">
+          <span class="trav__n mono" role="cell">02</span>
+          <div class="trav__work" role="cell">
+            <p class="trav__title">Parametric Sensitivity of HfO₂-Based Memristors: COMSOL–MATLAB Modeling of I–V Characteristics</p>
+            <p class="trav__authors"><b>A. Hasanov</b>, Z. A. Avezmuratova, D. R. Rajapov, E. Sh. Khaitbayev, D. Q. Ismoilov</p>
+            <p class="trav__venue"><em>Int. Conf. “Recent achievements in photonics and quantum optics”</em>, Urgench</p>
+          </div>
+          <span class="trav__mat mono" role="cell">HfO₂</span>
+          <span class="trav__y mono" role="cell">2024</span>
         </div>
-
-        <figcaption>
-          <span data-i18n="fig.caption"></span>
-          <span class="fig__note" data-i18n="fig.note"></span>
-        </figcaption>
-      </figure>
+        <div class="trav__row" role="row">
+          <span class="trav__n mono" role="cell">03</span>
+          <div class="trav__work" role="cell">
+            <p class="trav__title">The Impact of Electrical Conductivity on HfO Memristor Performance</p>
+            <p class="trav__authors"><b>A. Hasanov</b>, D. Rajapov, A. Abdikarimov, E. Khaitbaev</p>
+            <p class="trav__venue"><em>1st Int. Conf. on Low Dimensional Materials</em></p>
+          </div>
+          <span class="trav__mat mono" role="cell">HfOₓ</span>
+          <span class="trav__y mono" role="cell">2024</span>
+        </div>
+        <div class="trav__row" role="row">
+          <span class="trav__n mono" role="cell">04</span>
+          <div class="trav__work" role="cell">
+            <p class="trav__title">Impact of Different SiO₂ and HfO₂ Thickness Combinations on Short-Channel Effects in Nanosheet Transistors with an EOT of 0.7 nm: A Sentaurus Process Simulation Study</p>
+            <p class="trav__authors"><b>A. Hasanov</b>, M. M. Khalilloyev, D. R. Rajapov, Z. A. Avezmuratova, E. Sh. Khaitbaev</p>
+            <p class="trav__venue"><em>Int. Conf. “Recent achievements in photonics and quantum optics”</em>, Urgench</p>
+          </div>
+          <span class="trav__mat mono" role="cell">SiO₂/HfO₂</span>
+          <span class="trav__y mono" role="cell">2024</span>
+        </div>
+        <div class="trav__row" role="row">
+          <span class="trav__n mono" role="cell">05</span>
+          <div class="trav__work" role="cell">
+            <p class="trav__title">Investigation of Self-Heating Phenomena in Nanosheet FETs Through TCAD-Based Process Simulations</p>
+            <p class="trav__authors"><b>A. Hasanov</b>, A. E. Atamuratov, D. R. Rajapov, H. Sh. Matyoqubov, Z. A. Avezmuratova, E. Sh. Khaitbaev</p>
+            <p class="trav__venue"><em>Int. Conf. “Recent achievements in photonics and quantum optics”</em>, Urgench</p>
+          </div>
+          <span class="trav__mat mono" role="cell">NSFET</span>
+          <span class="trav__y mono" role="cell">2024</span>
+        </div>
+        <div class="trav__row" role="row">
+          <span class="trav__n mono" role="cell">06</span>
+          <div class="trav__work" role="cell">
+            <p class="trav__title">Using COMSOL Multiphysics to Study the Effect of MOSFET Gate Dielectric Thickness and External Temperature on Its Output Characteristics</p>
+            <p class="trav__authors"><b>A. Hasanov</b>, D. Rajapov, M. Khalilloev, E. Khaitbaev</p>
+            <p class="trav__venue"><em>1st Int. Conf. on Low Dimensional Materials</em></p>
+          </div>
+          <span class="trav__mat mono" role="cell">MOSFET</span>
+          <span class="trav__y mono" role="cell">2024</span>
+        </div>
+        <div class="trav__row" role="row">
+          <span class="trav__n mono" role="cell">07</span>
+          <div class="trav__work" role="cell">
+            <p class="trav__title">Using COMSOL Multiphysics to Study the Effect of 2-Channel Nanosheet Gate Insulator Material and External Temperature on Its Output Characteristics</p>
+            <p class="trav__authors"><b>A. Hasanov</b>, D. Rajapov, M. Khalilloev, E. Khaitbaev</p>
+            <p class="trav__venue"><em>Int. Conf. on Fundamental and Applied Research in Physics</em>, Tashkent</p>
+          </div>
+          <span class="trav__mat mono" role="cell">2-CH NS</span>
+          <span class="trav__y mono" role="cell">2024</span>
+        </div>
+        <div class="trav__row" role="row">
+          <span class="trav__n mono" role="cell">08</span>
+          <div class="trav__work" role="cell">
+            <p class="trav__title">Design and Analysis of a Photonic Crystal Fiber-Based Biosensor for Refractive Index Detection</p>
+            <p class="trav__authors"><b>A. Hasanov</b>, D. R. Jumanazarov, A. R. Khaydarboyev, B. U. Allaberganova, N. N. Ismailova</p>
+            <p class="trav__venue"><em>Int. Conf. “Recent achievements in photonics and quantum optics”</em>, Urgench</p>
+          </div>
+          <span class="trav__mat mono" role="cell">PCF</span>
+          <span class="trav__y mono" role="cell">2024</span>
+        </div>
+        <div class="trav__row" role="row">
+          <span class="trav__n mono" role="cell">09</span>
+          <div class="trav__work" role="cell">
+            <p class="trav__title">Theoretical Analysis of Charge Transfer and Work Function Modulation at MoS₂/Graphene Heterointerface</p>
+            <p class="trav__authors"><b>A. Hasanov</b>, Sh. Eshimmetova, D. Ismoilov</p>
+            <p class="trav__venue"><em>Open Science Framework (OSF)</em></p>
+          </div>
+          <span class="trav__mat mono" role="cell">MoS₂/Gr</span>
+          <span class="trav__y mono" role="cell">2024</span>
+        </div>
+      </div>
+      <p class="pubs__note" data-i18n="pubs.note"></p>
     </section>
 
-    <!-- Publications -->
-    <section class="section" id="publications" aria-labelledby="h-pubs">
-      <h2 class="h-section" id="h-pubs" data-i18n="nav.pubs">Nashrlar</h2>
-      <p class="muted" data-i18n="pubs.sub">Tanlangan nashrlar, 2024–2026</p>
-
-      <div class="bib-year">
-        <h3 class="bib-year__y">2026</h3>
-        <ol class="bib">
-          <li class="bib__item">
-            <span class="abbr abbr--journal">EEJP</span>
-            <div class="bib__body">
-              <p class="bib__title">First-Principles Investigation of the Electronic Properties of Monolayer MoS₂ Using DFT-Based QuantumATK Simulations</p>
-              <p class="bib__authors">M. Khalilloev, B. Jabbarova, <b>A. Hasanov</b>, G. Ibodullaev, A. Atamuratov</p>
-              <p class="bib__venue"><em>East European Journal of Physics</em>, No. 1, pp. 221–227, 2026 · <span data-i18n="pubs.journal">Xalqaro jurnal</span></p>
-              <p class="bib__links">
-                <a class="btn" href="{{base}}papers/2026-EEJP-MoS2-DFT-QuantumATK.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pdf" /></svg>PDF</a>
-                <a class="btn" href="https://doi.org/10.26565/2312-4334-2026-1-23" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-link" /></svg>DOI 10.26565/2312-4334-2026-1-23</a>
-              </p>
-            </div>
-          </li>
-        </ol>
-      </div>
-
-      <div class="bib-year">
-        <h3 class="bib-year__y">2024</h3>
-        <ol class="bib">
-          <li class="bib__item">
-            <span class="abbr">HfO₂</span>
-            <div class="bib__body">
-              <p class="bib__title">Parametric Sensitivity of HfO₂-Based Memristors: COMSOL–MATLAB Modeling of I–V Characteristics</p>
-              <p class="bib__authors"><b>A. Hasanov</b>, Z. A. Avezmuratova, D. R. Rajapov, E. Sh. Khaitbayev, D. Q. Ismoilov</p>
-              <p class="bib__venue"><em>Int. Conf. “Recent achievements in photonics and quantum optics”</em>, Urgench</p>
-            </div>
-          </li>
-          <li class="bib__item">
-            <span class="abbr">HfOₓ</span>
-            <div class="bib__body">
-              <p class="bib__title">The Impact of Electrical Conductivity on HfO Memristor Performance</p>
-              <p class="bib__authors"><b>A. Hasanov</b>, D. Rajapov, A. Abdikarimov, E. Khaitbaev</p>
-              <p class="bib__venue"><em>1st Int. Conf. on Low Dimensional Materials</em></p>
-            </div>
-          </li>
-          <li class="bib__item">
-            <span class="abbr">NSFET</span>
-            <div class="bib__body">
-              <p class="bib__title">Impact of Different SiO₂ and HfO₂ Thickness Combinations on Short-Channel Effects in Nanosheet Transistors with an EOT of 0.7 nm: A Sentaurus Process Simulation Study</p>
-              <p class="bib__authors"><b>A. Hasanov</b>, M. M. Khalilloyev, D. R. Rajapov, Z. A. Avezmuratova, E. Sh. Khaitbaev</p>
-              <p class="bib__venue"><em>Int. Conf. “Recent achievements in photonics and quantum optics”</em>, Urgench</p>
-            </div>
-          </li>
-          <li class="bib__item">
-            <span class="abbr">NSFET</span>
-            <div class="bib__body">
-              <p class="bib__title">Investigation of Self-Heating Phenomena in Nanosheet FETs Through TCAD-Based Process Simulations</p>
-              <p class="bib__authors"><b>A. Hasanov</b>, A. E. Atamuratov, D. R. Rajapov, H. Sh. Matyoqubov, Z. A. Avezmuratova, E. Sh. Khaitbaev</p>
-              <p class="bib__venue"><em>Int. Conf. “Recent achievements in photonics and quantum optics”</em>, Urgench</p>
-            </div>
-          </li>
-          <li class="bib__item">
-            <span class="abbr">MOSFET</span>
-            <div class="bib__body">
-              <p class="bib__title">Using COMSOL Multiphysics to Study the Effect of MOSFET Gate Dielectric Thickness and External Temperature on Its Output Characteristics</p>
-              <p class="bib__authors"><b>A. Hasanov</b>, D. Rajapov, M. Khalilloev, E. Khaitbaev</p>
-              <p class="bib__venue"><em>1st Int. Conf. on Low Dimensional Materials</em></p>
-            </div>
-          </li>
-          <li class="bib__item">
-            <span class="abbr">NSFET</span>
-            <div class="bib__body">
-              <p class="bib__title">Using COMSOL Multiphysics to Study the Effect of 2-Channel Nanosheet Gate Insulator Material and External Temperature on Its Output Characteristics</p>
-              <p class="bib__authors"><b>A. Hasanov</b>, D. Rajapov, M. Khalilloev, E. Khaitbaev</p>
-              <p class="bib__venue"><em>Int. Conf. on Fundamental and Applied Research in Physics</em>, Tashkent</p>
-            </div>
-          </li>
-          <li class="bib__item">
-            <span class="abbr">PCF</span>
-            <div class="bib__body">
-              <p class="bib__title">Design and Analysis of a Photonic Crystal Fiber-Based Biosensor for Refractive Index Detection</p>
-              <p class="bib__authors"><b>A. Hasanov</b>, D. R. Jumanazarov, A. R. Khaydarboyev, B. U. Allaberganova, N. N. Ismailova</p>
-              <p class="bib__venue"><em>Int. Conf. “Recent achievements in photonics and quantum optics”</em>, Urgench</p>
-            </div>
-          </li>
-          <li class="bib__item">
-            <span class="abbr">MoS₂/Gr</span>
-            <div class="bib__body">
-              <p class="bib__title">Theoretical Analysis of Charge Transfer and Work Function Modulation at MoS₂/Graphene Heterointerface</p>
-              <p class="bib__authors"><b>A. Hasanov</b>, Sh. Eshimmetova, D. Ismoilov</p>
-              <p class="bib__venue"><em>Open Science Framework (OSF)</em></p>
-            </div>
-          </li>
-        </ol>
-      </div>
-
-      <p class="note" data-i18n="pubs.note"></p>
-    </section>
-
-    <!-- Expertise -->
+    <!-- Expertise: a layer legend -->
     <section class="section" id="expertise" aria-labelledby="h-skills">
-      <h2 class="h-section" id="h-skills" data-i18n="skills.h">Ko‘nikmalar</h2>
-      <dl class="rows">
-        <div class="row">
-          <dt data-i18n="skills.c1.title">Modellashtirish</dt>
-          <dd>
+      <h2 class="h2" id="h-skills" data-i18n="skills.h">Ko‘nikmalar</h2>
+      <ul class="legend">
+        <li class="layer">
+          <span class="layer__swatch layer__swatch--a" aria-hidden="true"></span>
+          <div>
+            <h3 class="h3" data-i18n="skills.c1.title">Modellashtirish</h3>
             <p data-i18n="skills.c1.text"></p>
-            <ul class="tags"><li>COMSOL Multiphysics</li><li>QuantumATK</li><li>Sentaurus TCAD</li><li>MATLAB</li></ul>
-            <p><a class="link-icon" href="https://www.youtube.com/@Comsoltutorials" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-youtube" /></svg><span data-i18n="yt.title">COMSOL bo‘yicha video darslar</span></a> <span class="muted">· @Comsoltutorials</span></p>
-          </dd>
-        </div>
-        <div class="row">
-          <dt data-i18n="skills.c2.title">Tadqiqot</dt>
-          <dd>
+            <ul class="tags mono"><li>COMSOL Multiphysics</li><li>QuantumATK</li><li>Sentaurus TCAD</li><li>MATLAB</li></ul>
+            <a class="yt" href="https://www.youtube.com/@Comsoltutorials" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-youtube" /></svg><span data-i18n="yt.title">COMSOL bo‘yicha video darslar</span><span class="mono">@Comsoltutorials</span></a>
+          </div>
+        </li>
+        <li class="layer">
+          <span class="layer__swatch layer__swatch--b" aria-hidden="true"></span>
+          <div>
+            <h3 class="h3" data-i18n="skills.c2.title">Tadqiqot</h3>
             <p data-i18n="skills.c2.text"></p>
-            <ul class="tags"><li>Memristor</li><li>Al₂O₃ · HfO₂</li><li>Nanosheet FET</li><li>MoS₂ / Graphene</li></ul>
-          </dd>
-        </div>
-        <div class="row">
-          <dt data-i18n="skills.c3.title">Pedagogika</dt>
-          <dd>
+            <ul class="tags mono"><li>Memristor</li><li>Al₂O₃ · HfO₂</li><li>Nanosheet FET</li><li>MoS₂ / Graphene</li></ul>
+          </div>
+        </li>
+        <li class="layer">
+          <span class="layer__swatch layer__swatch--c" aria-hidden="true"></span>
+          <div>
+            <h3 class="h3" data-i18n="skills.c3.title">Pedagogika</h3>
             <p data-i18n="skills.c3.text"></p>
-            <ul class="tags"><li data-i18n="tag.physics">Fizika</li><li data-i18n="tag.astro">Astronomiya</li><li data-i18n="tag.lab">Laboratoriya ishlari</li><li data-i18n="tag.exp">Tajribalar</li></ul>
-          </dd>
-        </div>
-      </dl>
+            <ul class="tags mono"><li data-i18n="tag.physics">Fizika</li><li data-i18n="tag.astro">Astronomiya</li><li data-i18n="tag.lab">Laboratoriya ishlari</li><li data-i18n="tag.exp">Tajribalar</li></ul>
+          </div>
+        </li>
+      </ul>
     </section>
 
     <!-- Experience -->
     <section class="section" id="experience" aria-labelledby="h-cv">
-      <h2 class="h-section" id="h-cv" data-i18n="cv.h">Tajriba va ta’lim</h2>
+      <h2 class="h2" id="h-cv" data-i18n="cv.h">Tajriba va ta’lim</h2>
       <ol class="cv">
-        <li><span class="cv__when">2025 — <span data-i18n="now">h.v.</span></span><div><h3 class="cv__what" data-i18n="j1.title"></h3><p class="cv__where" data-i18n="j1.place"></p></div></li>
-        <li><span class="cv__when">2025 — 2026</span><div><h3 class="cv__what" data-i18n="j3.title"></h3><p class="cv__where" data-i18n="j3.place"></p></div></li>
-        <li><span class="cv__when">2024 — 2025</span><div><h3 class="cv__what" data-i18n="j4.title"></h3><p class="cv__where" data-i18n="j4.place"></p></div></li>
-        <li><span class="cv__when">2023 — 2025</span><div><h3 class="cv__what" data-i18n="j5.title"></h3><p class="cv__where" data-i18n="j5.place"></p></div></li>
-        <li><span class="cv__when">2019 — 2023</span><div><h3 class="cv__what" data-i18n="j6.title"></h3><p class="cv__where" data-i18n="j6.place"></p></div></li>
+        <li class="cv__now"><span class="cv__when mono">2025 — <span data-i18n="now">h.v.</span></span><div><h3 class="cv__what" data-i18n="j1.title"></h3><p class="cv__where" data-i18n="j1.place"></p></div></li>
+        <li><span class="cv__when mono">2025 — 2026</span><div><h3 class="cv__what" data-i18n="j3.title"></h3><p class="cv__where" data-i18n="j3.place"></p></div></li>
+        <li><span class="cv__when mono">2024 — 2025</span><div><h3 class="cv__what" data-i18n="j4.title"></h3><p class="cv__where" data-i18n="j4.place"></p></div></li>
+        <li><span class="cv__when mono">2023 — 2025</span><div><h3 class="cv__what" data-i18n="j5.title"></h3><p class="cv__where" data-i18n="j5.place"></p></div></li>
+        <li><span class="cv__when mono">2019 — 2023</span><div><h3 class="cv__what" data-i18n="j6.title"></h3><p class="cv__where" data-i18n="j6.place"></p></div></li>
       </ol>
-    </section>
-
-    <!-- Contact -->
-    <section class="section contact" id="contact" aria-labelledby="h-contact">
-      <h2 class="h-section" id="h-contact" data-i18n="nav.contact">Aloqa</h2>
-      <p data-i18n="contact.text"></p>
-      <p class="contact__mail"><a href="mailto:asrorbekkhasanov02@gmail.com">asrorbekkhasanov02@gmail.com</a></p>
-      <ul class="contact__list">
-        <li><svg class="icon" aria-hidden="true"><use href="#i-telegram" /></svg><a href="https://t.me/Asrorbek_physicist" rel="me noopener" target="_blank">Telegram</a> <span class="muted">@Asrorbek_physicist</span></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-youtube" /></svg><a href="https://www.youtube.com/@Comsoltutorials" rel="me noopener" target="_blank">YouTube</a> <span class="muted">@Comsoltutorials</span></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg><a href="https://www.instagram.com/asrorbek_khasanov_02/" rel="me noopener" target="_blank">Instagram</a> <span class="muted">@asrorbek_khasanov_02</span></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-facebook" /></svg><a href="https://www.facebook.com/profile.php?id=100086307325586" rel="me noopener" target="_blank">Facebook</a> <span class="muted" data-i18n="name.full">Asrorbek Hasanov</span></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg><a href="https://github.com/Asrorbek-Khasanov" rel="me noopener" target="_blank">GitHub</a> <span class="muted">Asrorbek-Khasanov</span></li>
-      </ul>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer__inner">
-      <span>© 2026 <span data-i18n="name.full">Asrorbek Hasanov</span></span>
-      <span data-i18n="footer.updated">Oxirgi yangilanish: 2026-yil dekabr</span>
-      <a href="#main" data-i18n="footer.top">Tepaga</a>
+  <!-- Contact + footer: the one dark band -->
+  <footer class="band" id="contact">
+    <div class="band__inner">
+      <h2 class="band__title" data-i18n="contact.h">Keling, birga ishlaylik</h2>
+      <p class="band__text" data-i18n="contact.text"></p>
+      <p class="band__mails">
+        <a class="band__mail" href="mailto:asrorbekkhasanov02@gmail.com">asrorbekkhasanov02@gmail.com</a>
+        <a class="band__mail band__mail--alt" href="mailto:asrorbek02@yahoo.com">asrorbek02@yahoo.com</a>
+      </p>
+      <ul class="band__links">
+        <li><a href="https://t.me/Asrorbek_physicist" rel="me noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-telegram" /></svg><span>Telegram</span><span class="mono">@Asrorbek_physicist</span></a></li>
+        <li><a href="https://www.youtube.com/@Comsoltutorials" rel="me noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-youtube" /></svg><span>YouTube</span><span class="mono">@Comsoltutorials</span></a></li>
+        <li><a href="https://www.instagram.com/asrorbek_khasanov_02/" rel="me noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg><span>Instagram</span><span class="mono">@asrorbek_khasanov_02</span></a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=100086307325586" rel="me noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-facebook" /></svg><span>Facebook</span><span class="mono" data-i18n="name.full">Asrorbek Hasanov</span></a></li>
+        <li><a href="https://github.com/Asrorbek-Khasanov" rel="me noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg><span>GitHub</span><span class="mono">Asrorbek-Khasanov</span></a></li>
+{{scholar_link}}
+      </ul>
+      <div class="band__foot mono">
+        <span>© 2026 <span data-i18n="name.full">Asrorbek Hasanov</span></span>
+        <span data-i18n="footer.updated">Oxirgi yangilanish: 2026-yil dekabr</span>
+        <a href="#top" data-i18n="footer.top">Tepaga</a>
+      </div>
     </div>
   </footer>
 
   <script src="{{base}}assets/vendor/gsap.min.js" defer></script>
-  <script src="{{base}}script.js" defer></script>
+  <script src="{{base}}assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script type="module" src="{{base}}script.js"></script>
 </body>
 </html>
