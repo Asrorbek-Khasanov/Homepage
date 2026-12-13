@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "source": "DESIGN.md",
+  "extensions": {
+    "breakpoints": { "nav-collapse": "54rem", "about-stack": "44rem", "rows-stack": "40rem" },
+    "motion": { "figure-cycle": "5.2s linear loop (GSAP timeline), paused off-screen and for prefers-reduced-motion", "link-transition": "0.15s ease" },
+    "focus": "2px solid accent, 2px offset",
+    "themes": ["light (default)", "dark via prefers-color-scheme or data-theme"]
+  }
+}
