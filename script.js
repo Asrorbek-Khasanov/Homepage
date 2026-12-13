@@ -199,12 +199,41 @@ function start3D(THREE) {
   const GREY = new THREE.Color(0x5a6372);
   const m4 = new THREE.Matrix4();
 
-  const glow = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.17, 0.17, OX_TOP - OX_BOTTOM, 24, 1, true),
-    new THREE.MeshBasicMaterial({ color: ACCENT, transparent: true, opacity: 0, depthWrite: false }),
-  );
-  glow.position.set(FIL.x, (OX_TOP + OX_BOTTOM) / 2, FIL.z);
+  // Conductive filament: a cone that grows from the bottom electrode, with a soft halo
+  // and charge carriers running through it while it conducts.
+  const FH = OX_TOP - OX_BOTTOM;
+  const coneGeo = new THREE.CylinderGeometry(0.055, 0.13, FH, 32, 1);
+  coneGeo.translate(0, FH / 2, 0);
+  const filament = new THREE.Mesh(coneGeo, new THREE.MeshStandardMaterial({
+    color: ACCENT, emissive: ACCENT, emissiveIntensity: 0.55, roughness: 0.3, metalness: 0.1, transparent: true, opacity: 0,
+  }));
+  filament.position.set(FIL.x, OX_BOTTOM, FIL.z);
+  device.add(filament);
+  const haloGeo = new THREE.CylinderGeometry(0.16, 0.26, FH, 32, 1, true);
+  haloGeo.translate(0, FH / 2, 0);
+  const glow = new THREE.Mesh(haloGeo, new THREE.MeshBasicMaterial({ color: ACCENT, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
+  glow.position.copy(filament.position);
   device.add(glow);
+  const CARRIERS = 7;
+  const carriers = new THREE.InstancedMesh(new THREE.SphereGeometry(0.055, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 }), CARRIERS);
+  device.add(carriers);
+
+  // Oxide materials the visitor can switch between (same physics, different film)
+  const OXIDES = {
+    al: { name: 'Al₂O₃', color: 0xbfd2ff },
+    hf: { name: 'HfO₂', color: 0xbfeedd },
+    ta: { name: 'TaOₓ', color: 0xffdcb0 },
+  };
+  const oxTag = $('.tag3d[data-anchor="ox"]');
+  const oxWord = oxTag ? oxTag.textContent : '';
+  const setOxide = (key) => {
+    const o = OXIDES[key];
+    layers.ox.userData.base.set(o.color);
+    if (oxTag) oxTag.textContent = `${oxWord} · ${o.name}`;
+    $$('.matpick__b').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mat === key)));
+  };
+  $$('.matpick__b').forEach((b) => b.addEventListener('click', () => setOxide(b.dataset.mat)));
+  setOxide('al');
 
   const tags = $$('.tag3d').map((el) => ({ el, layer: layers[el.dataset.anchor] }));
   const v3 = new THREE.Vector3();
@@ -258,8 +287,11 @@ function start3D(THREE) {
     const s = state.s;
     const spread = spreadAt(s);
 
+    // sw: 0 while the layers are explained, 1 during SET/RESET (filament in focus)
+    const sw = smooth((s - 3.7) / 0.5);
+
     if (!dragging) {
-      spin += vel + autoSpeed * dt;
+      spin += vel + autoSpeed * (1 - 0.7 * sw) * dt;
       vel *= 0.94;
     }
     device.rotation.y = spin;
@@ -269,7 +301,8 @@ function start3D(THREE) {
       const f = focusAt(s, u.idx);
       layers[name].position.y = u.y + u.idx * 0.75 * spread;
       u.mesh.material.color.copy(u.base).lerp(ACCENT, f * 0.6);
-      u.mesh.material.opacity = name === 'ox' ? u.baseOpacity + f * 0.2 : 1;
+      u.mesh.material.opacity = name === 'ox' ? u.baseOpacity + f * 0.2 - sw * 0.12 : name === 'te' ? 1 - sw * 0.55 : 1;
+      u.mesh.material.depthWrite = !(name === 'ox' || (name === 'te' && sw > 0.05));
       u.edges.material.color.copy(EDGE).lerp(ACCENT, f);
       u.edges.material.opacity = 0.22 + f * 0.7;
     }
@@ -288,10 +321,30 @@ function start3D(THREE) {
     }
     vac.instanceMatrix.needsUpdate = true;
     if (vac.instanceColor) vac.instanceColor.needsUpdate = true;
-    glow.position.y = (OX_TOP + OX_BOTTOM) / 2 + oxLift;
-    glow.material.opacity += ((conducting && s >= 4 ? 0.35 : 0) - glow.material.opacity) * 0.1;
+    vac.material.opacity = 1 - 0.62 * sw;
 
-    camera.position.set(target.x + camDist * 0.5, target.y + camDist * 0.3 + (wide ? 0 : 2.1) + spread * 0.6, camDist * 0.81);
+    // Filament: height follows the model's state variable, full colour once it bridges the electrodes
+    const grow = s < 4 ? 0 : clamp(k * 1.08, 0.001, 1);
+    filament.scale.set(1, grow, 1);
+    filament.position.y = OX_BOTTOM + oxLift;
+    const fOn = sw * (grow > 0.02 ? 1 : 0);
+    filament.material.opacity += (fOn * (conducting ? 1 : 0.75) - filament.material.opacity) * 0.15;
+    filament.material.emissiveIntensity = conducting ? 0.75 : 0.3;
+    glow.scale.set(1, grow, 1);
+    glow.position.y = filament.position.y;
+    glow.material.opacity += ((conducting ? 0.22 : 0.06) * fOn - glow.material.opacity) * 0.12;
+    const cOn = conducting && !reduced ? fOn : 0;
+    carriers.material.opacity += (cOn * 0.95 - carriers.material.opacity) * 0.15;
+    for (let i = 0; i < CARRIERS; i++) {
+      const u = (t * 0.55 + i / CARRIERS) % 1;
+      const r = 0.2 - 0.12 * u;
+      m4.makeTranslation(FIL.x + Math.sin(i * 2.4 + t * 3) * r * 0.35, OX_BOTTOM + oxLift + u * FH * grow, FIL.z + Math.cos(i * 2.4 + t * 3) * r * 0.35);
+      carriers.setMatrixAt(i, m4);
+    }
+    carriers.instanceMatrix.needsUpdate = true;
+
+    const dist = camDist * (1 - 0.16 * sw);
+    camera.position.set(target.x + dist * 0.5, target.y + dist * 0.26 + (wide ? 0 : 2.1) + spread * 0.6 - sw * 0.6, dist * 0.81);
     camera.lookAt(target.x, target.y + spread * 1.1, target.z);
     renderer.render(scene, camera);
 
