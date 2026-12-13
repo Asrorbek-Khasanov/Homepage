@@ -50,31 +50,47 @@ if (filter) {
   });
 }
 
-/* ---------- 2. Memristor model ---------- */
+/* ---------- 2. Memristor model ----------
+   Bipolar resistive switching as measured with a triangular sweep 0 → +1 → 0 → −1 → 0 V:
+   abrupt SET at V_set with a current compliance, LRS ohmic, RESET in several steps through
+   intermediate states, and a different HRS level and V_set from cycle to cycle.
+   Plotted as |I| on a log scale, the way switching curves are usually shown. */
 const N = 400;
-const model = (() => {
-  const Ron = 1, Roff = 14, mu = 2.2, pts = [];
-  let x = 0.08;
-  for (let period = 0; period < 4; period++) {
-    for (let i = 0; i < N; i++) {
-      const V = Math.sin((i / N) * Math.PI * 2);
-      x += mu * V * (x * (1 - x) + 0.004) * ((Math.PI * 2) / N);
-      x = clamp(x, 0.02, 0.98);
-      if (period === 3) pts.push({ V, I: V / (Roff - (Roff - Ron) * x), x });
-    }
+const Q = N / 4;
+const RON = 1e3, ICC = 1e-4, LOG_MIN = -10, LOG_MAX = -3;
+const prng = (seed) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const sweepV = (i) => (i < Q ? i / Q : i < 2 * Q ? 2 - i / Q : i < 3 * Q ? -(i - 2 * Q) / Q : -1 + (i - 3 * Q) / Q);
+const makeCycle = (seed) => {
+  const r = prng(seed);
+  const vSet = 0.55 + r() * 0.2;
+  const vReset = -(0.42 + r() * 0.12);
+  const rOff = 10 ** (6 + r() * 1.4); // HRS level differs every cycle
+  const steps = [vReset, vReset - 0.1 - r() * 0.06, vReset - 0.24 - r() * 0.08]; // RESET in steps
+  const levels = [0.62 + r() * 0.1, 0.3 + r() * 0.1, 0];
+  const lr = (k) => 10 ** (Math.log10(RON) * k + Math.log10(rOff) * (1 - k));
+  let k = 0, step = 0;
+  const pts = [];
+  for (let i = 0; i < N; i++) {
+    const V = sweepV(i);
+    if (i < Q && V >= vSet) k = 1; // SET: abrupt jump to LRS
+    if (i >= 2 * Q && i < 3 * Q) while (step < 3 && V <= steps[step]) k = levels[step++];
+    const R = lr(k);
+    let I = (V / R) * (1 + (k < 0.5 ? 2.5 * V * V : 0));
+    if (V > 0 && k === 1) I = Math.min(I, ICC); // compliance during the positive sweep
+    pts.push({ V, I, k });
   }
-  const Imax = Math.max(...pts.map((p) => Math.abs(p.I)));
-  const xs = pts.map((p) => p.x);
-  const lo = Math.min(...xs), hi = Math.max(...xs);
-  pts.forEach((p) => {
-    p.px = 120 + p.V * 100;
-    p.py = 85 - (p.I / Imax) * 72;
-    p.k = (p.x - lo) / (hi - lo || 1); // filament length 0..1
-  });
   return pts;
-})();
+};
+const toXY = (p) => {
+  p.px = 120 + p.V * 100;
+  const l = Math.log10(Math.max(Math.abs(p.I), 10 ** LOG_MIN));
+  p.py = 162 - ((l - LOG_MIN) / (LOG_MAX - LOG_MIN)) * 150;
+  return p;
+};
+const ghosts = [11, 29, 47].map((sd) => makeCycle(sd).map(toXY));
+const model = makeCycle(83).map(toXY);
 const pathOf = (arr) => arr.map((p, i) => (i ? 'L' : 'M') + p.px.toFixed(1) + ' ' + p.py.toFixed(1)).join('');
-$('#ivGhost').setAttribute('d', pathOf(model) + 'Z');
+$('#ivGhost').setAttribute('d', ghosts.map(pathOf).join(''));
 
 const iv = { box: $('#iv'), path: $('#ivPath'), dot: $('#ivDot'), v: $('#ivV'), state: $('#ivState'), last: -1 };
 // s: 0..6 along the six steps. Steps 1–4 explain the layers, SET is s 4..5, RESET is s 5..6.
