@@ -2,9 +2,9 @@
   "schema": 1,
   "source": "DESIGN.md",
   "extensions": {
-    "breakpoints": { "steps-to-cards": "56rem", "nav-collapse": "48rem", "rows-stack": "40rem" },
-    "motion": { "process": "GSAP ScrollTrigger scrub 0.6 over .steps, state s 0→6 drives Three.js stack + I–V inset", "fallback": "no WebGL / reduced motion → static list" },
-    "focus": "2px solid ink, 2px offset",
-    "themes": ["amber field (single theme), night band for contact"]
+    "breakpoints": { "steps-to-cards": "56rem", "about-stack": "48rem", "rows-stack": "40rem" },
+    "motion": { "device": "slow auto-turn 0.12 rad/s, drag to rotate (mouse)", "process": "GSAP ScrollTrigger scrub over .steps drives state s 0→6", "fallback": "no WebGL → static list" },
+    "focus": "2px solid accent, 3px offset",
+    "themes": ["light only"]
   }
 }

@@ -7,7 +7,7 @@
   <meta name="description" data-i18n-attr="content:meta.desc" content="" />
   <meta name="author" data-i18n-attr="content:name.full" content="" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#f2b21b" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="canonical" href="{{url}}" />
   <link rel="alternate" hreflang="uz" href="https://asrorbek-khasanov.github.io/Homepage/" />
   <link rel="alternate" hreflang="en" href="https://asrorbek-khasanov.github.io/Homepage/en/" />
@@ -79,7 +79,7 @@
   </script>
 
   <link rel="icon" href="{{base}}assets/favicon.svg" type="image/svg+xml" />
-  <link rel="preload" href="{{base}}assets/fonts/Geologica-300-800-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="{{base}}assets/fonts/Onest-300-800-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="{{base}}assets/fonts.css" />
   <link rel="stylesheet" href="{{base}}style.css" />
 </head>
@@ -137,17 +137,22 @@
       </div></div>
 
       <section class="hero" aria-labelledby="h-name">
-        <div class="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <div class="hero__text">
-          <p class="hero__coord mono">41.55°N 60.63°E</p>
+          <p class="hero__eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="about.role">Tayanch doktorant · Yarimo‘tkazgichlar fizikasi</span></p>
           <h1 class="hero__name" id="h-name" data-i18n="name.full">Asrorbek Hasanov</h1>
-          <p class="hero__role"><span data-i18n="about.role">Tayanch doktorant · Yarimo‘tkazgichlar fizikasi</span><br /><span data-i18n="about.org">Urganch davlat pedagogika instituti</span></p>
+          <p class="hero__org" data-i18n="about.org">Urganch davlat pedagogika instituti</p>
           <p class="hero__intro" data-i18n="hero.intro"></p>
           <p class="hero__actions">
             <a class="btn btn--solid" href="mailto:asrorbekkhasanov02@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg><span data-i18n="hero.write">Xat yozish</span></a>
             <a class="btn" href="#publications"><span data-i18n="nav.pubs">Nashrlar</span></a>
           </p>
+          <dl class="stats">
+            <div><dt data-i18n="stat.1">ilmiy nashr</dt><dd>40</dd></div>
+            <div><dt data-i18n="stat.2">xalqaro jurnalda maqola</dt><dd>17</dd></div>
+            <div><dt data-i18n="stat.3">modellashtirish dasturi</dt><dd>6</dd></div>
+          </dl>
         </div>
+        <p class="hero__hint" aria-hidden="true"><svg class="icon"><use href="#i-rotate" /></svg><span data-i18n="hero.drag">Sichqoncha bilan aylantiring</span></p>
         <a class="hero__scroll" href="#research"><span class="hero__scroll-line" aria-hidden="true"></span><span data-i18n="hero.scroll"></span></a>
       </section>
 
@@ -188,6 +193,7 @@
           <li data-i18n="int.2"></li>
           <li data-i18n="int.3"></li>
           <li data-i18n="int.4"></li>
+          <li data-i18n="int.5"></li>
         </ul>
       </div>
     </section>
@@ -196,111 +202,9 @@
     <section class="section pubs" id="publications" aria-labelledby="h-pubs">
       <div class="pubs__head">
         <h2 class="h2" id="h-pubs" data-i18n="nav.pubs">Nashrlar</h2>
-        <p class="mono pubs__range">2024 — 2026</p>
+        <p class="pubs__range">2023 — 2026</p>
       </div>
-      <div class="trav" role="table" aria-labelledby="h-pubs">
-        <div class="trav__row trav__row--head mono" role="row">
-          <span role="columnheader" data-i18n="pubs.col.n">№</span>
-          <span role="columnheader" data-i18n="pubs.col.work">Ish</span>
-          <span role="columnheader" data-i18n="pubs.col.mat">Material</span>
-          <span role="columnheader" data-i18n="pubs.col.year">Yil</span>
-        </div>
-        <div class="trav__row trav__row--journal" role="row">
-          <span class="trav__n mono" role="cell">01</span>
-          <div class="trav__work" role="cell">
-            <p class="trav__title">First-Principles Investigation of the Electronic Properties of Monolayer MoS₂ Using DFT-Based QuantumATK Simulations</p>
-            <p class="trav__authors">M. Khalilloev, B. Jabbarova, <b>A. Hasanov</b>, G. Ibodullaev, A. Atamuratov</p>
-            <p class="trav__venue"><em>East European Journal of Physics</em>, No. 1, pp. 221–227 (2026)</p>
-            <p class="trav__links">
-              <a class="btn btn--sm" href="{{base}}papers/2026-EEJP-MoS2-DFT-QuantumATK.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pdf" /></svg>PDF</a>
-              <a class="btn btn--sm mono" href="https://doi.org/10.26565/2312-4334-2026-1-23" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-link" /></svg>DOI 10.26565/2312-4334-2026-1-23</a>
-            </p>
-            <span class="stamp" data-i18n="pubs.journal">Xalqaro jurnal</span>
-          </div>
-          <span class="trav__mat mono" role="cell">MoS₂ · DFT</span>
-          <span class="trav__y mono" role="cell">2026</span>
-        </div>
-        <div class="trav__row" role="row">
-          <span class="trav__n mono" role="cell">02</span>
-          <div class="trav__work" role="cell">
-            <p class="trav__title">Parametric Sensitivity of HfO₂-Based Memristors: COMSOL–MATLAB Modeling of I–V Characteristics</p>
-            <p class="trav__authors"><b>A. Hasanov</b>, Z. A. Avezmuratova, D. R. Rajapov, E. Sh. Khaitbayev, D. Q. Ismoilov</p>
-            <p class="trav__venue"><em>Int. Conf. “Recent achievements in photonics and quantum optics”</em>, Urgench</p>
-          </div>
-          <span class="trav__mat mono" role="cell">HfO₂</span>
-          <span class="trav__y mono" role="cell">2024</span>
-        </div>
-        <div class="trav__row" role="row">
-          <span class="trav__n mono" role="cell">03</span>
-          <div class="trav__work" role="cell">
-            <p class="trav__title">The Impact of Electrical Conductivity on HfO Memristor Performance</p>
-            <p class="trav__authors"><b>A. Hasanov</b>, D. Rajapov, A. Abdikarimov, E. Khaitbaev</p>
-            <p class="trav__venue"><em>1st Int. Conf. on Low Dimensional Materials</em></p>
-          </div>
-          <span class="trav__mat mono" role="cell">HfOₓ</span>
-          <span class="trav__y mono" role="cell">2024</span>
-        </div>
-        <div class="trav__row" role="row">
-          <span class="trav__n mono" role="cell">04</span>
-          <div class="trav__work" role="cell">
-            <p class="trav__title">Impact of Different SiO₂ and HfO₂ Thickness Combinations on Short-Channel Effects in Nanosheet Transistors with an EOT of 0.7 nm: A Sentaurus Process Simulation Study</p>
-            <p class="trav__authors"><b>A. Hasanov</b>, M. M. Khalilloyev, D. R. Rajapov, Z. A. Avezmuratova, E. Sh. Khaitbaev</p>
-            <p class="trav__venue"><em>Int. Conf. “Recent achievements in photonics and quantum optics”</em>, Urgench</p>
-          </div>
-          <span class="trav__mat mono" role="cell">SiO₂/HfO₂</span>
-          <span class="trav__y mono" role="cell">2024</span>
-        </div>
-        <div class="trav__row" role="row">
-          <span class="trav__n mono" role="cell">05</span>
-          <div class="trav__work" role="cell">
-            <p class="trav__title">Investigation of Self-Heating Phenomena in Nanosheet FETs Through TCAD-Based Process Simulations</p>
-            <p class="trav__authors"><b>A. Hasanov</b>, A. E. Atamuratov, D. R. Rajapov, H. Sh. Matyoqubov, Z. A. Avezmuratova, E. Sh. Khaitbaev</p>
-            <p class="trav__venue"><em>Int. Conf. “Recent achievements in photonics and quantum optics”</em>, Urgench</p>
-          </div>
-          <span class="trav__mat mono" role="cell">NSFET</span>
-          <span class="trav__y mono" role="cell">2024</span>
-        </div>
-        <div class="trav__row" role="row">
-          <span class="trav__n mono" role="cell">06</span>
-          <div class="trav__work" role="cell">
-            <p class="trav__title">Using COMSOL Multiphysics to Study the Effect of MOSFET Gate Dielectric Thickness and External Temperature on Its Output Characteristics</p>
-            <p class="trav__authors"><b>A. Hasanov</b>, D. Rajapov, M. Khalilloev, E. Khaitbaev</p>
-            <p class="trav__venue"><em>1st Int. Conf. on Low Dimensional Materials</em></p>
-          </div>
-          <span class="trav__mat mono" role="cell">MOSFET</span>
-          <span class="trav__y mono" role="cell">2024</span>
-        </div>
-        <div class="trav__row" role="row">
-          <span class="trav__n mono" role="cell">07</span>
-          <div class="trav__work" role="cell">
-            <p class="trav__title">Using COMSOL Multiphysics to Study the Effect of 2-Channel Nanosheet Gate Insulator Material and External Temperature on Its Output Characteristics</p>
-            <p class="trav__authors"><b>A. Hasanov</b>, D. Rajapov, M. Khalilloev, E. Khaitbaev</p>
-            <p class="trav__venue"><em>Int. Conf. on Fundamental and Applied Research in Physics</em>, Tashkent</p>
-          </div>
-          <span class="trav__mat mono" role="cell">2-CH NS</span>
-          <span class="trav__y mono" role="cell">2024</span>
-        </div>
-        <div class="trav__row" role="row">
-          <span class="trav__n mono" role="cell">08</span>
-          <div class="trav__work" role="cell">
-            <p class="trav__title">Design and Analysis of a Photonic Crystal Fiber-Based Biosensor for Refractive Index Detection</p>
-            <p class="trav__authors"><b>A. Hasanov</b>, D. R. Jumanazarov, A. R. Khaydarboyev, B. U. Allaberganova, N. N. Ismailova</p>
-            <p class="trav__venue"><em>Int. Conf. “Recent achievements in photonics and quantum optics”</em>, Urgench</p>
-          </div>
-          <span class="trav__mat mono" role="cell">PCF</span>
-          <span class="trav__y mono" role="cell">2024</span>
-        </div>
-        <div class="trav__row" role="row">
-          <span class="trav__n mono" role="cell">09</span>
-          <div class="trav__work" role="cell">
-            <p class="trav__title">Theoretical Analysis of Charge Transfer and Work Function Modulation at MoS₂/Graphene Heterointerface</p>
-            <p class="trav__authors"><b>A. Hasanov</b>, Sh. Eshimmetova, D. Ismoilov</p>
-            <p class="trav__venue"><em>Open Science Framework (OSF)</em></p>
-          </div>
-          <span class="trav__mat mono" role="cell">MoS₂/Gr</span>
-          <span class="trav__y mono" role="cell">2024</span>
-        </div>
-      </div>
+<!--PUBS-->
       <p class="pubs__note" data-i18n="pubs.note"></p>
     </section>
 
@@ -350,9 +254,9 @@
   </main>
 
   <!-- Contact + footer: the one dark band -->
-  <footer class="band" id="contact">
+  <footer class="band" id="contact" aria-labelledby="h-contact">
     <div class="band__inner">
-      <h2 class="band__title" data-i18n="contact.h">Keling, birga ishlaylik</h2>
+      <h2 class="band__title" id="h-contact" data-i18n="contact.h">Keling, birga ishlaylik</h2>
       <p class="band__text" data-i18n="contact.text"></p>
       <p class="band__mails">
         <a class="band__mail" href="mailto:asrorbekkhasanov02@gmail.com">asrorbekkhasanov02@gmail.com</a>

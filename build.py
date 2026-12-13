@@ -43,6 +43,54 @@ def strip_tags(s):
     return re.sub(r"<[^>]+>", "", s)
 
 
+CATS = ["art", "intl", "rep", "book"]
+
+
+def h(s):
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def pubs_html(base):
+    """Publication list from publications.json, grouped by category, newest first."""
+    pubs = json.loads((ROOT / "publications.json").read_text(encoding="utf-8"))
+    out = ['      <div class="pfilter" role="group" data-i18n-attr="aria-label:pubs.filter" aria-label="" hidden>',
+           f'        <button type="button" class="pfilter__b" data-filter="all" aria-pressed="true"><span data-i18n="pubs.all">Hammasi</span> <span class="pfilter__n">{len(pubs)}</span></button>']
+    for c in CATS:
+        n = sum(1 for p in pubs if p["cat"] == c)
+        out.append(f'        <button type="button" class="pfilter__b" data-filter="{c}" aria-pressed="false"><span data-i18n="pubs.cat.{c}">{c}</span> <span class="pfilter__n">{n}</span></button>')
+    out.append("      </div>")
+    for c in CATS:
+        items = sorted((p for p in pubs if p["cat"] == c), key=lambda p: (-(p["year"] or 0), p["n"]))
+        items.sort(key=lambda p: not p.get("featured"))
+        out.append(f'      <section class="pgroup" data-cat="{c}" aria-labelledby="pg-{c}">')
+        out.append(f'        <h3 class="pgroup__h" id="pg-{c}"><span data-i18n="pubs.cat.{c}">{c}</span><span class="pgroup__n">{len(items)}</span></h3>')
+        out.append('        <ol class="plist">')
+        for p in items:
+            cls = "pub pub--feature" if p.get("featured") else "pub"
+            year = str(p["year"]) if p["year"] else "—"
+            lines = [f'          <li class="{cls}">', f'            <span class="pub__y">{year}</span>', '            <div class="pub__body">']
+            if p.get("featured"):
+                lines.append('              <span class="stamp" data-i18n="pubs.journal">Xalqaro jurnal</span>')
+            lines.append(f'              <p class="pub__title">{h(p["title"])}</p>')
+            if p.get("authors"):
+                a = h(p["authors"]).replace("A. Hasanov", "<b>A. Hasanov</b>")
+                lines.append(f'              <p class="pub__authors">{a}</p>')
+            elif p["coauthors"]:
+                lines.append(f'              <p class="pub__authors"><span data-i18n="pubs.co">Hammualliflar:</span> {h(p["coauthors"])}</p>')
+            lines.append(f'              <p class="pub__venue">{h(p["venue"])}</p>')
+            links = []
+            if p.get("pdf"):
+                links.append(f'<a class="btn btn--sm" href="{base}{p["pdf"]}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pdf" /></svg>PDF</a>')
+            if p.get("doi"):
+                links.append(f'<a class="btn btn--sm" href="https://doi.org/{p["doi"]}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-link" /></svg>DOI {p["doi"]}</a>')
+            if links:
+                lines.append('              <p class="pub__links">' + " ".join(links) + "</p>")
+            lines += ["            </div>", "          </li>"]
+            out += lines
+        out += ["        </ol>", "      </section>"]
+    return "\n".join(out)
+
+
 def render(template, dict_, lang):
     conf = LANGS[lang]
     base = "../" if conf["dir"] else ""
@@ -89,6 +137,7 @@ def render(template, dict_, lang):
                 tagtext = re.sub(r"(\s*/?>)$", f' {name}="{val}"\\1', tagtext, count=1)
         return re.sub(r'\sdata-i18n-attr="[^"]+"', "", tagtext)
 
+    template = template.replace("<!--PUBS-->", pubs_html(base))
     html = ELEMENT.sub(el, template)
     html = ELEMENT.sub(el, html)  # second pass for nested keys
     html = ATTRS.sub(attrs, html)

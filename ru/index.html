@@ -7,7 +7,7 @@
   <meta name="description" content="Асрорбек Хасанов (Asrorbek Hasanov) — базовый докторант Ургенчского государственного педагогического института. Моделирование мемристоров на основе Al₂O₃ в COMSOL Multiphysics, QuantumATK и Sentaurus TCAD. Публикации, исследования и контакты." />
   <meta name="author" content="Асрорбек Хасанов" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#f2b21b" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="canonical" href="https://asrorbek-khasanov.github.io/Homepage/ru/" />
   <link rel="alternate" hreflang="uz" href="https://asrorbek-khasanov.github.io/Homepage/" />
   <link rel="alternate" hreflang="en" href="https://asrorbek-khasanov.github.io/Homepage/en/" />
@@ -79,7 +79,7 @@
   </script>
 
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
-  <link rel="preload" href="../assets/fonts/Geologica-300-800-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/Onest-300-800-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../assets/fonts.css" />
   <link rel="stylesheet" href="../style.css" />
 </head>
@@ -97,6 +97,7 @@
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8.25 8.25 0 0 1 9.4 4a8.25 8.25 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z" fill="currentColor"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4.5v4.25h-4.25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="i-scholar" viewBox="0 0 24 24"><path fill="currentColor" d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></symbol>
 </svg>
@@ -152,17 +153,22 @@
       </div></div>
 
       <section class="hero" aria-labelledby="h-name">
-        <div class="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <div class="hero__text">
-          <p class="hero__coord mono">41.55°N 60.63°E</p>
+          <p class="hero__eyebrow"><span class="dot" aria-hidden="true"></span><span>Базовый докторант · Физика полупроводников</span></p>
           <h1 class="hero__name" id="h-name">Асрорбек Хасанов</h1>
-          <p class="hero__role"><span>Базовый докторант · Физика полупроводников</span><br /><span>Ургенчский государственный педагогический институт</span></p>
+          <p class="hero__org">Ургенчский государственный педагогический институт</p>
           <p class="hero__intro">Моделирую мемристоры и полупроводниковые приборы на компьютере — от атомов до электрических характеристик устройства.</p>
           <p class="hero__actions">
             <a class="btn btn--solid" href="mailto:asrorbekkhasanov02@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg><span>Написать</span></a>
             <a class="btn" href="#publications"><span>Публикации</span></a>
           </p>
+          <dl class="stats">
+            <div><dt>научных работ</dt><dd>40</dd></div>
+            <div><dt>докладов на международных конференциях</dt><dd>17</dd></div>
+            <div><dt>научных статей</dt><dd>6</dd></div>
+          </dl>
         </div>
+        <p class="hero__hint" aria-hidden="true"><svg class="icon"><use href="#i-rotate" /></svg><span>Потяните, чтобы повернуть</span></p>
         <a class="hero__scroll" href="#research"><span class="hero__scroll-line" aria-hidden="true"></span><span>Прокрутите: как создаётся и работает мемристор</span></a>
       </section>
 
@@ -203,6 +209,7 @@
           <li>Нанолистовые транзисторы: короткоканальные эффекты и саморазогрев (TCAD)</li>
           <li>Двумерные материалы: MoS₂, MoS₂/графен (DFT)</li>
           <li>Биосенсоры на фотонно-кристаллических волокнах</li>
+          <li>Дефекты в α-Al₂O₃: кислородные вакансии и комплексы теллура (DFT)</li>
         </ul>
       </div>
     </section>
@@ -211,112 +218,359 @@
     <section class="section pubs" id="publications" aria-labelledby="h-pubs">
       <div class="pubs__head">
         <h2 class="h2" id="h-pubs">Публикации</h2>
-        <p class="mono pubs__range">2024 — 2026</p>
+        <p class="pubs__range">2023 — 2026</p>
       </div>
-      <div class="trav" role="table" aria-labelledby="h-pubs">
-        <div class="trav__row trav__row--head mono" role="row">
-          <span role="columnheader">№</span>
-          <span role="columnheader">Работа</span>
-          <span role="columnheader">Материал</span>
-          <span role="columnheader">Год</span>
-        </div>
-        <div class="trav__row trav__row--journal" role="row">
-          <span class="trav__n mono" role="cell">01</span>
-          <div class="trav__work" role="cell">
-            <p class="trav__title">First-Principles Investigation of the Electronic Properties of Monolayer MoS₂ Using DFT-Based QuantumATK Simulations</p>
-            <p class="trav__authors">M. Khalilloev, B. Jabbarova, <b>A. Hasanov</b>, G. Ibodullaev, A. Atamuratov</p>
-            <p class="trav__venue"><em>East European Journal of Physics</em>, No. 1, pp. 221–227 (2026)</p>
-            <p class="trav__links">
-              <a class="btn btn--sm" href="../papers/2026-EEJP-MoS2-DFT-QuantumATK.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pdf" /></svg>PDF</a>
-              <a class="btn btn--sm mono" href="https://doi.org/10.26565/2312-4334-2026-1-23" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-link" /></svg>DOI 10.26565/2312-4334-2026-1-23</a>
-            </p>
-            <span class="stamp">Международный журнал</span>
-          </div>
-          <span class="trav__mat mono" role="cell">MoS₂ · DFT</span>
-          <span class="trav__y mono" role="cell">2026</span>
-        </div>
-        <div class="trav__row" role="row">
-          <span class="trav__n mono" role="cell">02</span>
-          <div class="trav__work" role="cell">
-            <p class="trav__title">Parametric Sensitivity of HfO₂-Based Memristors: COMSOL–MATLAB Modeling of I–V Characteristics</p>
-            <p class="trav__authors"><b>A. Hasanov</b>, Z. A. Avezmuratova, D. R. Rajapov, E. Sh. Khaitbayev, D. Q. Ismoilov</p>
-            <p class="trav__venue"><em>Int. Conf. “Recent achievements in photonics and quantum optics”</em>, Urgench</p>
-          </div>
-          <span class="trav__mat mono" role="cell">HfO₂</span>
-          <span class="trav__y mono" role="cell">2024</span>
-        </div>
-        <div class="trav__row" role="row">
-          <span class="trav__n mono" role="cell">03</span>
-          <div class="trav__work" role="cell">
-            <p class="trav__title">The Impact of Electrical Conductivity on HfO Memristor Performance</p>
-            <p class="trav__authors"><b>A. Hasanov</b>, D. Rajapov, A. Abdikarimov, E. Khaitbaev</p>
-            <p class="trav__venue"><em>1st Int. Conf. on Low Dimensional Materials</em></p>
-          </div>
-          <span class="trav__mat mono" role="cell">HfOₓ</span>
-          <span class="trav__y mono" role="cell">2024</span>
-        </div>
-        <div class="trav__row" role="row">
-          <span class="trav__n mono" role="cell">04</span>
-          <div class="trav__work" role="cell">
-            <p class="trav__title">Impact of Different SiO₂ and HfO₂ Thickness Combinations on Short-Channel Effects in Nanosheet Transistors with an EOT of 0.7 nm: A Sentaurus Process Simulation Study</p>
-            <p class="trav__authors"><b>A. Hasanov</b>, M. M. Khalilloyev, D. R. Rajapov, Z. A. Avezmuratova, E. Sh. Khaitbaev</p>
-            <p class="trav__venue"><em>Int. Conf. “Recent achievements in photonics and quantum optics”</em>, Urgench</p>
-          </div>
-          <span class="trav__mat mono" role="cell">SiO₂/HfO₂</span>
-          <span class="trav__y mono" role="cell">2024</span>
-        </div>
-        <div class="trav__row" role="row">
-          <span class="trav__n mono" role="cell">05</span>
-          <div class="trav__work" role="cell">
-            <p class="trav__title">Investigation of Self-Heating Phenomena in Nanosheet FETs Through TCAD-Based Process Simulations</p>
-            <p class="trav__authors"><b>A. Hasanov</b>, A. E. Atamuratov, D. R. Rajapov, H. Sh. Matyoqubov, Z. A. Avezmuratova, E. Sh. Khaitbaev</p>
-            <p class="trav__venue"><em>Int. Conf. “Recent achievements in photonics and quantum optics”</em>, Urgench</p>
-          </div>
-          <span class="trav__mat mono" role="cell">NSFET</span>
-          <span class="trav__y mono" role="cell">2024</span>
-        </div>
-        <div class="trav__row" role="row">
-          <span class="trav__n mono" role="cell">06</span>
-          <div class="trav__work" role="cell">
-            <p class="trav__title">Using COMSOL Multiphysics to Study the Effect of MOSFET Gate Dielectric Thickness and External Temperature on Its Output Characteristics</p>
-            <p class="trav__authors"><b>A. Hasanov</b>, D. Rajapov, M. Khalilloev, E. Khaitbaev</p>
-            <p class="trav__venue"><em>1st Int. Conf. on Low Dimensional Materials</em></p>
-          </div>
-          <span class="trav__mat mono" role="cell">MOSFET</span>
-          <span class="trav__y mono" role="cell">2024</span>
-        </div>
-        <div class="trav__row" role="row">
-          <span class="trav__n mono" role="cell">07</span>
-          <div class="trav__work" role="cell">
-            <p class="trav__title">Using COMSOL Multiphysics to Study the Effect of 2-Channel Nanosheet Gate Insulator Material and External Temperature on Its Output Characteristics</p>
-            <p class="trav__authors"><b>A. Hasanov</b>, D. Rajapov, M. Khalilloev, E. Khaitbaev</p>
-            <p class="trav__venue"><em>Int. Conf. on Fundamental and Applied Research in Physics</em>, Tashkent</p>
-          </div>
-          <span class="trav__mat mono" role="cell">2-CH NS</span>
-          <span class="trav__y mono" role="cell">2024</span>
-        </div>
-        <div class="trav__row" role="row">
-          <span class="trav__n mono" role="cell">08</span>
-          <div class="trav__work" role="cell">
-            <p class="trav__title">Design and Analysis of a Photonic Crystal Fiber-Based Biosensor for Refractive Index Detection</p>
-            <p class="trav__authors"><b>A. Hasanov</b>, D. R. Jumanazarov, A. R. Khaydarboyev, B. U. Allaberganova, N. N. Ismailova</p>
-            <p class="trav__venue"><em>Int. Conf. “Recent achievements in photonics and quantum optics”</em>, Urgench</p>
-          </div>
-          <span class="trav__mat mono" role="cell">PCF</span>
-          <span class="trav__y mono" role="cell">2024</span>
-        </div>
-        <div class="trav__row" role="row">
-          <span class="trav__n mono" role="cell">09</span>
-          <div class="trav__work" role="cell">
-            <p class="trav__title">Theoretical Analysis of Charge Transfer and Work Function Modulation at MoS₂/Graphene Heterointerface</p>
-            <p class="trav__authors"><b>A. Hasanov</b>, Sh. Eshimmetova, D. Ismoilov</p>
-            <p class="trav__venue"><em>Open Science Framework (OSF)</em></p>
-          </div>
-          <span class="trav__mat mono" role="cell">MoS₂/Gr</span>
-          <span class="trav__y mono" role="cell">2024</span>
-        </div>
+      <div class="pfilter" role="group" aria-label="Фильтр публикаций" hidden>
+        <button type="button" class="pfilter__b" data-filter="all" aria-pressed="true"><span>Все</span> <span class="pfilter__n">40</span></button>
+        <button type="button" class="pfilter__b" data-filter="art" aria-pressed="false"><span>Научные статьи</span> <span class="pfilter__n">6</span></button>
+        <button type="button" class="pfilter__b" data-filter="intl" aria-pressed="false"><span>Международные конференции</span> <span class="pfilter__n">17</span></button>
+        <button type="button" class="pfilter__b" data-filter="rep" aria-pressed="false"><span>Республиканские конференции</span> <span class="pfilter__n">14</span></button>
+        <button type="button" class="pfilter__b" data-filter="book" aria-pressed="false"><span>Учебные пособия и программы</span> <span class="pfilter__n">3</span></button>
       </div>
-      <p class="pubs__note">В 2024–2025 учебном году опубликовано 18 статей в материалах республиканских конференций и 1 статья в международном журнале.</p>
+      <section class="pgroup" data-cat="art" aria-labelledby="pg-art">
+        <h3 class="pgroup__h" id="pg-art"><span>Научные статьи</span><span class="pgroup__n">6</span></h3>
+        <ol class="plist">
+          <li class="pub pub--feature">
+            <span class="pub__y">2026</span>
+            <div class="pub__body">
+              <span class="stamp">Международный журнал</span>
+              <p class="pub__title">First-principles investigation of the electronic properties of monolayer MoS₂ using DFT-based QuantumATK simulations</p>
+              <p class="pub__authors">M. M. Khalilloev, B. O. Jabbarova, <b>A. Hasanov</b>, G‘. A. Ibodullaev, A. E. Atamuratov</p>
+              <p class="pub__venue">East European Journal of Physics. – 2026. – № 1. – P. 221–227. – ISSN 2312-4334</p>
+              <p class="pub__links"><a class="btn btn--sm" href="../papers/2026-EEJP-MoS2-DFT-QuantumATK.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pdf" /></svg>PDF</a> <a class="btn btn--sm" href="https://doi.org/10.26565/2312-4334-2026-1-23" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-link" /></svg>DOI 10.26565/2312-4334-2026-1-23</a></p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2026</span>
+            <div class="pub__body">
+              <p class="pub__title">Configuration-dependent electronic structure of oxygen-vacancy- and Te-related defects in α-Al₂O₃: a first-principles study</p>
+              <p class="pub__venue">Electronic Journal of Actual Problems of Modern Science, Education and Training. – 2026. – Vol. 10, № 10. – B. 89–96. – ISSN 2181-9750</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2026</span>
+            <div class="pub__body">
+              <p class="pub__title">Yorug‘lik tezligi va uni o‘lchash usullari</p>
+              <p class="pub__authors"><span>Соавторы:</span> Ibodullayev G‘.A., Sa’dullayeva Sh.M</p>
+              <p class="pub__venue">Modern education and development. – 2026. – Vol. 49, № 5. – B. 431–435</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2026</span>
+            <div class="pub__body">
+              <p class="pub__title">Developing students’ scientific thinking through the application of problem-based teaching technologies in physics education</p>
+              <p class="pub__authors"><span>Соавторы:</span> Ibodullayev G‘.A., Duramaddinova Yo</p>
+              <p class="pub__venue">Modern education and development. – 2026. – Vol. 49, № 6</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2025</span>
+            <div class="pub__body">
+              <p class="pub__title">Theoretical analysis of charge transfer and work function modulation at MoS₂/Graphene heterointerface</p>
+              <p class="pub__authors"><span>Соавторы:</span> Eshimmetova Sh., Ismoilov D</p>
+              <p class="pub__venue">Open Science Framework (OSF Preprints). – 2025</p>
+              <p class="pub__links"><a class="btn btn--sm" href="https://doi.org/10.1149/osf.io/mva4r_v1" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-link" /></svg>DOI 10.1149/osf.io/mva4r_v1</a></p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2024</span>
+            <div class="pub__body">
+              <p class="pub__title">Comsol Multiphysics 6.2 yordamida modellashtirish orqali p-n o‘tishli diodning elektr zanjirini yig‘ish metodi</p>
+              <p class="pub__authors"><span>Соавторы:</span> Aminboyeva N., Ro‘zimatova S</p>
+              <p class="pub__venue">Journal of Science-Innovative Research in Uzbekistan. – 2024. – Vol. 2, Issue 2. – B. 464–467. – ISSN 2992-8869</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="pgroup" data-cat="intl" aria-labelledby="pg-intl">
+        <h3 class="pgroup__h" id="pg-intl"><span>Международные конференции</span><span class="pgroup__n">17</span></h3>
+        <ol class="plist">
+          <li class="pub">
+            <span class="pub__y">2026</span>
+            <div class="pub__body">
+              <p class="pub__title">Influence of gate dielectric stack composition on short-channel effects in a 2D MoS₂-based MOSFET</p>
+              <p class="pub__authors"><span>Соавторы:</span> Saparov X.Sh., Raxmonova Sh., Xaitbayev E.Sh., Atamuratov A.E</p>
+              <p class="pub__venue">SEMICONUZ-2026 xalqaro ilmiy konferensiyasi materiallari. – Toshkent, 2026-yil 28-sentabr – 1-oktabr</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2026</span>
+            <div class="pub__body">
+              <p class="pub__title">Al₂O₃ asosidagi memristorning yuqori va past qarshilikli holatlarini o‘rganish</p>
+              <p class="pub__authors"><span>Соавторы:</span> Abdullayeva B., Ismoilov D., Aminbayev J., Atamuratov A.E</p>
+              <p class="pub__venue">«Kristallarda mikro va nanoelektronikaning dolzarb muammolari» xalqaro ilmiy-amaliy konferensiyasi materiallari. – Qarshi: QarDU, 2026-yil 8–9-oktabr. – B. 30–32</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2026</span>
+            <div class="pub__body">
+              <p class="pub__title">Al₂O₃ asosidagi memristorning volt-amper xarakteristikasini modellashtirish</p>
+              <p class="pub__authors"><span>Соавторы:</span> Ismoilov D., Aminbayev J</p>
+              <p class="pub__venue">«Innovatsion pedagogika: tabiiy va aniq fanlarni o‘qitishda global tajriba va mahalliy yechimlar» xalqaro ilmiy-amaliy konferensiyasi materiallari to‘plami. 2-tom. – Urganch: UrDPI, 2026-yil 12-oktabr. – ISBN 978-9910-335-69-3. – B. 229–230</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2026</span>
+            <div class="pub__body">
+              <p class="pub__title">Modern approaches to teaching physics: peer instruction, simulations and blended learning</p>
+              <p class="pub__authors"><span>Соавторы:</span> Khaitbaev E., Qodirberganova O</p>
+              <p class="pub__venue">«Innovatsion pedagogika: tabiiy va aniq fanlarni o‘qitishda global tajriba va mahalliy yechimlar» xalqaro ilmiy-amaliy konferensiyasi materiallari to‘plami. 2-tom. – Urganch: UrDPI, 2026-yil 12-oktabr. – ISBN 978-9910-335-69-3. – B. 243–244</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2026</span>
+            <div class="pub__body">
+              <p class="pub__title">Band gap narrowing and metallization of α-Al₂O₃ by tellurium–oxygen-vacancy complexes: a first-principles study</p>
+              <p class="pub__authors"><span>Соавторы:</span> Amatova Shahlo, Abdisharipova Xolisa, Abdullayeva Shahnoza</p>
+              <p class="pub__venue">«Kondensirlangan holatlar fizikasi: zamonaviy tendensiyalar, muammolar va ilmiy innovatsion yechimlar» xalqaro ilmiy-amaliy anjumani materiallari to‘plami. – Andijon: ADU, 2026-yil 4–5-dekabr. – B. 59–61</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2026</span>
+            <div class="pub__body">
+              <p class="pub__title">Formation energy and local geometry of an interstitial tellurium atom surrounded by oxygen vacancies in α-Al₂O₃</p>
+              <p class="pub__authors"><span>Соавторы:</span> Omonboyeva Nilufar, Abdisharipova Xolisa, Abdullayeva Shahnoza</p>
+              <p class="pub__venue">«Kondensirlangan holatlar fizikasi: zamonaviy tendensiyalar, muammolar va ilmiy innovatsion yechimlar» xalqaro ilmiy-amaliy anjumani materiallari to‘plami. – Andijon: ADU, 2026-yil 4–5-dekabr. – B. 333–335</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2025</span>
+            <div class="pub__body">
+              <p class="pub__title">Parametric sensitivity of HfO₂-based memristors: COMSOL–MATLAB modeling of I–V characteristics</p>
+              <p class="pub__authors"><span>Соавторы:</span> Avezmuratova Z.A., Rajapov D.R., Xaitbayev E.Sh., Ismoilov D.Q</p>
+              <p class="pub__venue">«Recent advances in photonics and quantum optics: new optoelectronic technologies, quantum communications, and quantum computers» xalqaro ilmiy-amaliy konferensiyasi materiallari. – Urganch: UrDPI, 2025-yil 29–30-sentabr. – B. 58–61</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2025</span>
+            <div class="pub__body">
+              <p class="pub__title">Design and analysis of a photonic crystal fiber-based biosensor for refractive index detection</p>
+              <p class="pub__authors"><span>Соавторы:</span> Jumanazarov D.R., Khaydarboyev A.R., Allaberganova B.U., Ismailova N.N</p>
+              <p class="pub__venue">«Recent advances in photonics and quantum optics: new optoelectronic technologies, quantum communications, and quantum computers» xalqaro ilmiy-amaliy konferensiyasi materiallari. – Urganch: UrDPI, 2025-yil 29–30-sentabr. – B. 75–78</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2025</span>
+            <div class="pub__body">
+              <p class="pub__title">Modeling and analysis of TaOₓ-based resistive switching: a space-charge limited current perspective</p>
+              <p class="pub__authors"><span>Соавторы:</span> Atamuratov A.E., Ismoilov D.Q., Yo‘ldosheva O.A., Aminboyev J.Z</p>
+              <p class="pub__venue">«Recent advances in photonics and quantum optics: new optoelectronic technologies, quantum communications, and quantum computers» xalqaro ilmiy-amaliy konferensiyasi materiallari. – Urganch: UrDPI, 2025-yil 29–30-sentabr. – B. 106–109</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2025</span>
+            <div class="pub__body">
+              <p class="pub__title">Impact of different SiO₂ and HfO₂ thickness combinations on short-channel effects in nanosheet transistors with an effective oxide thickness of 0.7 nm: a Sentaurus process simulation study</p>
+              <p class="pub__authors"><span>Соавторы:</span> Xalilloyev M.M., Rajapov D.R., Avezmuratova Z.A., Khaitbaev E.Sh., Payzullayeva X.R</p>
+              <p class="pub__venue">«Recent advances in photonics and quantum optics: new optoelectronic technologies, quantum communications, and quantum computers» xalqaro ilmiy-amaliy konferensiyasi materiallari. – Urganch: UrDPI, 2025-yil 29–30-sentabr. – B. 110–113</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2025</span>
+            <div class="pub__body">
+              <p class="pub__title">Investigation of self-heating phenomena in nanosheet FETs through TCAD-based process simulations</p>
+              <p class="pub__authors"><span>Соавторы:</span> Atamuratov A.E., Rajapov D.R., Matyoqubov H.Sh., Avezmuratova Z.A., Khaitbaev E.Sh</p>
+              <p class="pub__venue">«Recent advances in photonics and quantum optics: new optoelectronic technologies, quantum communications, and quantum computers» xalqaro ilmiy-amaliy konferensiyasi materiallari. – Urganch: UrDPI, 2025-yil 29–30-sentabr. – B. 114–118</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2025</span>
+            <div class="pub__body">
+              <p class="pub__title">Моделирование вольтамперной характеристики мемристора на основе Al₂O₃</p>
+              <p class="pub__authors"><span>Соавторы:</span> Atamuratov A.E., Xalilloyev M.M., Ismoilov D.Q., Aminboyev J.Z., Ro‘zmetova A.K</p>
+              <p class="pub__venue">Akademik S.Z. Zaynabidinov tavalludining 80 yilligiga bag‘ishlangan «Zamonaviy yarimo‘tkazgichli mikroelektronika va fotovoltaikada nanoo‘lchamli tizimlardan foydalanish» xalqaro ilmiy-amaliy anjumani materiallari. – Andijon: ADU, 2025-yil 19–20-dekabr. – B. 90–92</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2024</span>
+            <div class="pub__body">
+              <p class="pub__title">Using Comsol Multiphysics to study the effect of MOSFET gate dielectric thickness and external temperature on its output characteristics</p>
+              <p class="pub__authors"><span>Соавторы:</span> Rajapov D., Khalilloev M., Khaitbaev E</p>
+              <p class="pub__venue">First International Conference on Low-Dimensional Materials (ICLODAM-24): Book of Abstracts. – Toshkent, 2024</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2024</span>
+            <div class="pub__body">
+              <p class="pub__title">The impact of electrical conductivity on HfO memristor performance</p>
+              <p class="pub__authors"><span>Соавторы:</span> Rajapov D., Abdikarimov A., Khaitbaev E</p>
+              <p class="pub__venue">First International Conference on Low-Dimensional Materials (ICLODAM-24): Book of Abstracts. – Toshkent, 2024</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2024</span>
+            <div class="pub__body">
+              <p class="pub__title">Evaluating the influence of temperature and solar irradiance on solar I-V characteristics using Matlab Simulink</p>
+              <p class="pub__authors"><span>Соавторы:</span> Khaitbaev E., Rajapov D., Jumaboyev B</p>
+              <p class="pub__venue">First International Conference on Low-Dimensional Materials (ICLODAM-24): Book of Abstracts. – Toshkent, 2024. – P. 86–87</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2024</span>
+            <div class="pub__body">
+              <p class="pub__title">Влияние материала подзатворного и обратного оксидного слоёв на эффект саморазогрева в вертикальных беспереходных полевых транзисторах с изолированным затвором</p>
+              <p class="pub__authors"><span>Соавторы:</span> Джаббарова Б.О., Хаитбаев Э.Ш., Раджапов Д.Р., Пайзуллаева Х</p>
+              <p class="pub__venue">Материалы XXXII международной научно-практической конференции аспирантов, магистрантов и студентов. – Гродно: ГрГУ им. Янки Купалы, 4–5 апреля 2024 г. – С. 178–181</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2024</span>
+            <div class="pub__body">
+              <p class="pub__title">Using Comsol Multiphysics to study the effect of 2 channel nanosheet gate insulator material and external temperature on its output characteristics</p>
+              <p class="pub__authors"><span>Соавторы:</span> Rajapov D., Khalilloev M., Khaitbaev E</p>
+              <p class="pub__venue">«Fizikada fundamental va amaliy tadqiqotlar» xalqaro konferensiyasi materiallari. – Toshkent: O‘zMU, 2024-yil 24–25-may. – B. 184–186</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="pgroup" data-cat="rep" aria-labelledby="pg-rep">
+        <h3 class="pgroup__h" id="pg-rep"><span>Республиканские конференции</span><span class="pgroup__n">14</span></h3>
+        <ol class="plist">
+          <li class="pub">
+            <span class="pub__y">2026</span>
+            <div class="pub__body">
+              <p class="pub__title">Geometrik optika qonunlari</p>
+              <p class="pub__authors"><span>Соавторы:</span> Allaberganova Y.S</p>
+              <p class="pub__venue">Ko‘p tarmoqli respublika ilm-fan va innovatsion tadqiqotlar ilmiy-amaliy konferensiyasi. – 2026. – Vol. 2, Issue 2 (May). – B. 35–40</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2026</span>
+            <div class="pub__body">
+              <p class="pub__title">Mandelshtam–Brillyuen majburiy sochilishi</p>
+              <p class="pub__authors"><span>Соавторы:</span> Masharipova S.Q</p>
+              <p class="pub__venue">Zamonaviy ilm-fan va innovatsion tadqiqotlar instituti ko‘p tarmoqli respublika ilmiy-amaliy konferensiyasi. – 2026. – B. 476–481</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2026</span>
+            <div class="pub__body">
+              <p class="pub__title">Al₂O₃ dielektrik panjarasida Te atomining o‘zaro ta’sirlashishini zichlik funksionali nazariyasi asosida o‘rganish</p>
+              <p class="pub__authors"><span>Соавторы:</span> Ismoilov D., Aminbayev J</p>
+              <p class="pub__venue">Akademik P.K. Habibullayev tavalludining 90 yilligiga bag‘ishlangan respublika ilmiy-amaliy konferensiyasi materiallari. – Urganch: UrDU, UrDPI, 2026-yil 14–15-oktabr. – B. 148–151</p>
+              <p class="pub__links"><a class="btn btn--sm" href="https://doi.org/10.47689/APKHTYB-2026-vol1-iss1" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-link" /></svg>DOI 10.47689/APKHTYB-2026-vol1-iss1</a></p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2025</span>
+            <div class="pub__body">
+              <p class="pub__title">Memristor xarakteristikasini Comsol Multiphysics va MATLAB dasturlari uyg‘unligida modellashtirish</p>
+              <p class="pub__authors"><span>Соавторы:</span> Abdikarimov A</p>
+              <p class="pub__venue">«Uzluksiz ta’limda aniq fanlarni o‘qitishga oid zamonaviy yondashuvlar va innovatsiyalar» respublika ilmiy-amaliy konferensiyasi materiallari. – Guliston: GDPI, 2025-yil 30–31-may. – B. 48–50</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2025</span>
+            <div class="pub__body">
+              <p class="pub__title">Numerical simulation approach for determining free-fall acceleration on planets using COMSOL Multiphysics</p>
+              <p class="pub__authors"><span>Соавторы:</span> Egamova B.B., Boboxonova G.K., Boltayeva S.I., Khurramov O.A</p>
+              <p class="pub__venue">Материалы республиканской научно-практической конференции «Современные проблемы физики полупроводников» (СПФП-2025). – Нукус: ККГУ, 7–8 ноября 2025 г. – С. 414–417</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2025</span>
+            <div class="pub__body">
+              <p class="pub__title">Umumiy o‘rta ta’limda fizika va astronomiya fanlarini o‘qitishda STEM, STEAM va STREAM yondashuvlardan foydalanish metodikasi</p>
+              <p class="pub__authors"><span>Соавторы:</span> Rajabbayeva Y.U., Norboyeva X.D</p>
+              <p class="pub__venue">«Uzluksiz ta’limda zamonaviy tendensiya va strategiyalarni joriy etish: muammolar va rivojlanish istiqbollari» respublika ilmiy-amaliy anjumani materiallari. – Qarshi: Osiyo texnologiyalar universiteti, 2025-yil 14–15-noyabr. – B. 834–837</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2025</span>
+            <div class="pub__body">
+              <p class="pub__title">Akademik litseylar va umumta’lim maktablarida «Elektromagnit to‘lqinlarning xossalari» mavzusini o‘qitish metodikasi</p>
+              <p class="pub__authors"><span>Соавторы:</span> Dushamova O‘.M., Raxmonova S.N., Sapabayeva G.M</p>
+              <p class="pub__venue">«Fan va ta’lim mazmunini takomillashtirishda xorijiy tajribalardan foydalanish: muammo va yechimlar» respublika ilmiy-amaliy onlayn konferensiyasi materiallari. – Jizzax, 2025-yil 19–20-noyabr. – B. 689–692</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2025</span>
+            <div class="pub__body">
+              <p class="pub__title">Evristik ta’lim texnologiyalari asosida o‘qitish</p>
+              <p class="pub__authors"><span>Соавторы:</span> Ibodullayev G‘., Yo‘ldosheva Sh., Jumanazarova F</p>
+              <p class="pub__venue">«Ijtimoiy-gumanitar va texnik bilimlar evolutsiyasi: qadimgi davrdan zamonaviy ilmiy tizimgacha» respublika ilmiy-amaliy konferensiyasi materiallari. – Olmaliq: Ipak yo‘li innovatsiyalar universiteti, 2025-yil 18-dekabr. – B. 179–182</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2024</span>
+            <div class="pub__body">
+              <p class="pub__title">Simulation of Ta₂O₅ memristor behavior in Comsol Multiphysics</p>
+              <p class="pub__authors"><span>Соавторы:</span> Abdikarimov A., Yusupov A., Atamuratov A., Rajapov D</p>
+              <p class="pub__venue">Yosh olimlar va fizik talabalarning IV respublika ilmiy anjumani (YoOFTRIA-IV) materiallari. – Toshkent: O‘zMU, 2024-yil 25-may. – B. 82–84</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2024</span>
+            <div class="pub__body">
+              <p class="pub__title">Возможности использования программы Comsol Multiphysics для моделирования характеристик мемристора и электрических цепей, содержащих мемристор</p>
+              <p class="pub__authors"><span>Соавторы:</span> Атамуратов А.Э., Юсупов А., Халиллоев М.М., Аминбоев Ж., Власукова Л.А</p>
+              <p class="pub__venue">Professor A. Teshaboyev tavalludining 100 yilligiga bag‘ishlangan «Yarimo‘tkazgichlar fizikasining rivojlanishi va istiqbollari» respublika ilmiy-amaliy seminari materiallari. – Andijon: ADU, 2024. – B. 40–42</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2023</span>
+            <div class="pub__body">
+              <p class="pub__title">Oksid qatlamida qamralgan lokal zaryadning zatvor bilan o‘ralgan maydoniy tranzistorning bo‘sag‘a kuchlanishiga ta’siri</p>
+              <p class="pub__authors"><span>Соавторы:</span> Karimov I., Foziljonov M., Allashukurova O., Olimboyev M</p>
+              <p class="pub__venue">«Fizika va elektronikaning dolzarb muammolari» mavzusidagi respublika ilmiy-amaliy anjumani materiallari. – Toshkent: TDTU, 2023-yil 3–4-noyabr</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2023</span>
+            <div class="pub__body">
+              <p class="pub__title">Istok va stok sohalarining zatvor osti oksid bilan qoplanish darajasini maydoniy tranzistorlarning qizish temperaturasiga ta’siri</p>
+              <p class="pub__authors"><span>Соавторы:</span> Abdikarimov X., Olimboyev M</p>
+              <p class="pub__venue">«Kondensatlangan muhitlar fizikasining rivojlanish tendensiyalari» konferensiyasi materiallari. – Farg‘ona, 2023. – B. 277–280</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">—</span>
+            <div class="pub__body">
+              <p class="pub__title">Comsol Multiphysics 6.1 dasturida 3D o‘lchamli diodni modellashtirish metodi</p>
+              <p class="pub__authors"><span>Соавторы:</span> Rajapov D., Yaqubov O</p>
+              <p class="pub__venue">«Fan va ta’lim integratsiyasining nazariy-amaliy muammolari» anjumani materiallari. – Urganch</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">—</span>
+            <div class="pub__body">
+              <p class="pub__title">Comsol Multiphysics 6.1 dasturida bipolyar tranzistorni modellashtirish metodi</p>
+              <p class="pub__authors"><span>Соавторы:</span> Rajapov D., Yaqubov O</p>
+              <p class="pub__venue">«Fan va ta’lim integratsiyasining nazariy-amaliy muammolari» anjumani materiallari. – Urganch</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="pgroup" data-cat="book" aria-labelledby="pg-book">
+        <h3 class="pgroup__h" id="pg-book"><span>Учебные пособия и программы</span><span class="pgroup__n">3</span></h3>
+        <ol class="plist">
+          <li class="pub">
+            <span class="pub__y">2026</span>
+            <div class="pub__body">
+              <p class="pub__title">Atom fizikasi fanidan virtual va amaliy laboratoriya mashg‘ulotlarini tashkil etish (o‘quv qo‘llanma)</p>
+              <p class="pub__authors"><span>Соавторы:</span> Matyoqubov H.Sh</p>
+              <p class="pub__venue">O‘zR Oliy ta’lim, fan va innovatsiyalar vazirligi ekspertizasidan o‘tgan, nashrga tavsiya etilgan. – Ma’lumotnoma № 4877-956a-d5b9-d130-7cd5-2806-2460, 19.10.2026 (ariza № 340645377). – Ta’lim yo‘nalishi: Fizika, Astronomiya</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2026</span>
+            <div class="pub__body">
+              <p class="pub__title">Fizika (o‘quv qo‘llanma)</p>
+              <p class="pub__authors"><span>Соавторы:</span> Saparov X.Sh., Allaberganova B.U</p>
+              <p class="pub__venue">Abu Rayhon Beruniy nomidagi Urganch davlat universiteti rektorining 2026-yil 2-noyabrdagi 533-son buyrug‘i asosida nashrga ruxsat etilgan. – Nashr ruxsatnomasi ro‘yxat raqami: 419. – 60530600 – Mexanika va matematik modellashtirish</p>
+            </div>
+          </li>
+          <li class="pub">
+            <span class="pub__y">2026</span>
+            <div class="pub__body">
+              <p class="pub__title">Vodorod spektri virtual laboratoriyasi</p>
+              <p class="pub__authors"><span>Соавторы:</span> Xalilloyev M.M</p>
+              <p class="pub__venue">O‘zbekiston Respublikasi Adliya vazirligi. – № DGU 59793, 12.02.2026</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <p class="pubs__note">Список составлен по официальной форме 3.4 по состоянию на 13 декабря 2026 г. Названия работ и сборников приведены на языке оригинала.</p>
     </section>
 
     <!-- Expertise: a layer legend -->
@@ -365,9 +619,9 @@
   </main>
 
   <!-- Contact + footer: the one dark band -->
-  <footer class="band" id="contact">
+  <footer class="band" id="contact" aria-labelledby="h-contact">
     <div class="band__inner">
-      <h2 class="band__title">Давайте работать вместе</h2>
+      <h2 class="band__title" id="h-contact">Давайте работать вместе</h2>
       <p class="band__text">Пишите по вопросам научного сотрудничества, конференций или по любым другим вопросам.</p>
       <p class="band__mails">
         <a class="band__mail" href="mailto:asrorbekkhasanov02@gmail.com">asrorbekkhasanov02@gmail.com</a>

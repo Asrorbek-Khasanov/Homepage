@@ -31,7 +31,7 @@ Opened from email signatures, CVs, conference slides, Google search and social p
 - Interactive memristor model (pinched hysteresis I–V + filament formation of oxygen vacancies / metal ions) is an existing, valued explanatory asset.
 
 ## Brand Commitments
-- Visual direction (confirmed 2026-12-13, replacing an earlier plain academic version the owner found too plain and boring): "Yellow room": the page lit like a photolithography cleanroom, with a 3D memristor built layer by layer on scroll (Three.js + GSAP). Content and credibility rules stay academic.
+- Visual direction (confirmed 2026-12-13 after the owner rejected both a plain academic version and an amber "Yellow room" version): "White lab": clean white page, one cobalt accent, Onest type, a 3D memristor that is always visible, turns slowly, can be dragged, and is explained and switched on scroll. The full list of 40 works (official form 3.4) is shown, grouped by category.
 - Name spellings: Hasanov (UZ, RU), Khasanov (EN).
 
 ## Evidence on Hand

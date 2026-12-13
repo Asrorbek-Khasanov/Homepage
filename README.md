@@ -11,11 +11,12 @@ Oddiy HTML, CSS va JavaScript; GitHub Pages'da ishlaydi.
 
 | Fayl | Vazifasi |
 | --- | --- |
-| `template.html` | Sahifa tuzilmasi (nashrlar ro‘yxati shu yerda) |
+| `template.html` | Sahifa tuzilmasi |
+| `publications.json` | Barcha ilmiy ishlar ro‘yxati (sahifadagi “Nashrlar” bo‘limi shundan yaratiladi) |
 | `i18n.json` | Barcha matnlar 3 tilda |
 | `build.py` | `index.html`, `en/index.html`, `ru/index.html` sahifalarini yaratadi |
 | `style.css` | Dizayn; ranglar va o‘lchamlar `:root` tokenlarida |
-| `script.js` | Mavzu, mobil menyu, 1-rasm (memristor modeli, GSAP) |
+| `script.js` | Menyu, nashrlar filtri, 3D memristor (Three.js + GSAP) |
 | `assets/` | Portret, shriftlar, ikonkalar, GSAP |
 | `papers/` | Maqolalarning PDF fayllari |
 | `PRODUCT.md`, `DESIGN.md` | Sayt maqsadi va dizayn qoidalari |
@@ -30,10 +31,22 @@ Ko‘rish uchun: `python -m http.server 8000`, keyin http://localhost:8000
 
 ## Yangi nashr qo‘shish
 
-1. PDF faylni `papers/` papkasiga qo‘ying.
-2. `template.html` dagi tegishli yil (`bib-year`) ichiga mavjud `<li class="bib__item">` blokini nusxalang. Yangi yil bo‘lsa, butun `bib-year` blokini nusxalang.
-3. Sarlavha, mualliflar (`<b>A. Hasanov</b>`), jurnal/konferensiya, PDF va DOI havolasini almashtiring. Jurnal maqolasi uchun belgiga `abbr--journal` klassini qo‘shing.
-4. `python build.py`, keyin `sitemap.xml` dagi `lastmod` sanasini yangilang.
+1. `publications.json` ga yangi yozuv qo‘shing:
+
+```json
+{
+ "n": 41,
+ "cat": "intl",
+ "title": "Ishning nomi",
+ "venue": "To‘plam yoki jurnal. – Shahar, 2027. – B. 10–12.",
+ "year": 2027,
+ "coauthors": "Familiya I.O., Familiya I.O."
+}
+```
+
+   `cat`: `art` — maqola, `intl` — xalqaro konferensiya, `rep` — respublika konferensiyasi, `book` — o‘quv qo‘llanma yoki dastur.
+   Ixtiyoriy maydonlar: `"doi": "10.xxxx/..."`, `"pdf": "papers/fayl.pdf"` (PDF ni `papers/` ga qo‘ying).
+2. `python build.py`, keyin `template.html` dagi statistika sonlarini (40 / 17 / 6) va `sitemap.xml` dagi `lastmod` sanasini yangilang.
 
 ## Google Scholar
 

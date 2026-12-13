@@ -1,72 +1,56 @@
 ---
-name: Asrorbek Hasanov — Yellow room
-description: Semiconductor cleanroom under amber safelight. A 3D memristor is fabricated layer by layer as the visitor scrolls, then switched; the rest of the page reads like a fab traveler and a mask-layer legend.
+name: Asrorbek Hasanov — White lab
+description: Clean white researcher page with one cobalt accent. A 3D memristor turns in the first view, can be dragged, and is explained layer by layer and switched (SET/RESET) on scroll.
 colors:
-  amber: "#f2b21b"
-  amber-deep: "#e6a30e"
-  amber-pale: "#f8cc5c"
-  ink: "#23180a"
-  ink-soft: "#4a3510"
-  line: "rgba(35, 24, 10, 0.26)"
-  line-strong: "rgba(35, 24, 10, 0.7)"
-  signal: "#b8290f"
-  signal-text: "#fff4d6"
-  night: "#1c1408"
-  night-text: "#f6dfa5"
-  night-muted: "#c9ae6c"
-  night-line: "rgba(246, 223, 165, 0.25)"
+  bg: "#ffffff"
+  bg-soft: "#f5f7fa"
+  bg-tint: "#f0f4ff"
+  ink: "#0d1117"
+  ink-2: "#3b4350"
+  muted: "#5d6675"
+  line: "#e4e7ec"
+  line-2: "#cfd5de"
+  accent: "#2456e8"
+  accent-deep: "#1a41b8"
+  accent-soft: "#e3ebff"
 typography:
   display:
-    fontFamily: "Geologica, system-ui, sans-serif"
-    fontSize: "clamp(2.6rem, 1.2rem + 6vw, 6rem)"
-    fontWeight: 800
-    lineHeight: 0.95
+    fontFamily: "Onest, system-ui, sans-serif"
+    fontSize: "clamp(3rem, 1.6rem + 5.2vw, 5.75rem)"
+    fontWeight: 650
+    lineHeight: 0.98
   headline:
-    fontFamily: "Geologica, system-ui, sans-serif"
-    fontSize: "clamp(2.1rem, 1.4rem + 3vw, 3.6rem)"
-    fontWeight: 700
+    fontFamily: "Onest, system-ui, sans-serif"
+    fontSize: "clamp(2rem, 1.4rem + 2.4vw, 3.25rem)"
+    fontWeight: 650
   title:
-    fontFamily: "Geologica, system-ui, sans-serif"
-    fontSize: "1.25rem"
+    fontFamily: "Onest, system-ui, sans-serif"
+    fontSize: "1.2rem"
     fontWeight: 600
   body:
-    fontFamily: "Geologica, system-ui, sans-serif"
-    fontSize: "1rem"
+    fontFamily: "Onest, system-ui, sans-serif"
+    fontSize: "1.0625rem"
     fontWeight: 400
-    lineHeight: 1.6
-  data:
-    fontFamily: "Martian Mono, ui-monospace, monospace"
-    fontSize: "0.72rem"
-    fontWeight: 400
+    lineHeight: 1.65
+  small:
+    fontFamily: "Onest, system-ui, sans-serif"
+    fontSize: "0.8rem"
+    fontWeight: 500
 spacing:
   gutter: "clamp(1.25rem, 4vw, 3rem)"
-  section: "clamp(5rem, 10vw, 8.5rem)"
-  max-width: "78rem"
-  nav-height: "3.5rem"
+  section: "clamp(5rem, 10vw, 8rem)"
+  max-width: "76rem"
 rounded:
-  none: "0"
+  pill: "999px"
+  card: "1.25rem"
+  panel: "1.75rem"
 ---
 
-# Yellow room
+# White lab
 
-## World
-Photolithography bays are lit amber so resist is not exposed. The whole page lives in that light: one saturated amber field, dark-brown ink, hairline rules, reticle crosses at corners. There are no cards with radii, no gradients, no shadows. Red (`signal`) is reserved for the switching event: the filament, the I–V operating point, the LRS state, the journal stamp, and the author's own name underline.
+The previous amber "Yellow room" direction was rejected by the owner (colour, type and layout). This direction is white, calm and modern.
 
-## Story
-1. **Hero** — name in heavy Geologica; the bare device stack sits beside it.
-2. **Process** — the stack is lifted away, then re-deposited step by step (bottom electrode, Al₂O₃, top electrode), then SET grows a red vacancy filament and RESET dissolves it. An I–V inset traces the pinched hysteresis loop from the same state variable that drives the 3D filament (ion-drift model, Strukov 2008).
-3. **About** — portrait framed as a die with coordinates.
-4. **Publications** — a fab "traveler" table: number, work, material, year. The international journal paper carries a red stamp.
-5. **Expertise** — mask-layer legend: each competence has a hatch swatch.
-6. **Experience** — mono date column, single rule rows.
-7. **Contact** — the only dark band (`night`), like leaving the yellow room.
-
-## Type
-Geologica (300–800) for all reading text; Martian Mono for data, coordinates, numbers, tags. Mono never below 0.72rem.
-
-## Motion
-GSAP ScrollTrigger scrubs one state value `s` (0–6) across the process steps. Three.js renders only while the stage is on screen. Reduced motion or no WebGL: the stage is hidden and the steps read as a plain list.
-
-## Layout rules
-- The sticky 3D view lives in `.stage__track` (absolute, full stage height) so it can never overrun the sections after the stage.
-- ≤56rem: steps become opaque amber cards; the I–V inset moves to the bottom of the viewport and 3D labels hide while it is visible.
+- One accent (cobalt `#2456e8`) marks action and the switching event: buttons, the active layer, the conducting filament, the I–V curve, the LRS state, the owner's name in author lists.
+- Pill shapes for buttons, filters, tags; 1.25rem radius cards; soft shadow only on floating elements (I–V inset, step cards on mobile, hover).
+- 3D: always rendered (also with reduced motion, without auto-turn). Mouse drag rotates; touch scrolls. Steps 1–4 spread the stack and tint one layer; steps 5–6 close it and run SET/RESET.
+- Publications come from `publications.json`, grouped by category with filter pills; the international journal paper is a tinted featured card.

@@ -1,7 +1,7 @@
 /* Asrorbek Hasanov — page script (ES module)
-   1. Menu, current section, language memory
+   1. Menu, current section, language memory, publication filter
    2. Memristor model (ion drift, Strukov et al. 2008) shared by the 3D view and the I–V inset
-   3. Three.js device built and switched by scroll (GSAP ScrollTrigger) */
+   3. Three.js device: always on screen, slowly turning, drag to rotate; scroll explains and switches it */
 
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -23,6 +23,9 @@ addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
 $$('.lang a').forEach((a) => a.addEventListener('click', () => {
   try { localStorage.setItem('lang', a.hreflang); } catch (e) { /* private mode */ }
 }));
+const onScroll = () => nav.classList.toggle('is-scrolled', scrollY > 8);
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
 
 const links = new Map($$('.nav__links a').map((a) => [a.getAttribute('href').slice(1), a]));
 const spy = new IntersectionObserver((entries) => {
@@ -31,6 +34,21 @@ const spy = new IntersectionObserver((entries) => {
   });
 }, { rootMargin: '-45% 0px -50% 0px' });
 links.forEach((_, id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
+
+/* Publication filter (the list is complete without script; the buttons only narrow it) */
+const filter = $('.pfilter');
+if (filter) {
+  filter.hidden = false;
+  const buttons = $$('.pfilter__b', filter);
+  const groups = $$('.pgroup');
+  filter.addEventListener('click', (e) => {
+    const b = e.target.closest('.pfilter__b');
+    if (!b) return;
+    const f = b.dataset.filter;
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    groups.forEach((g) => { g.hidden = f !== 'all' && g.dataset.cat !== f; });
+  });
+}
 
 /* ---------- 2. Memristor model ---------- */
 const N = 400;
@@ -59,7 +77,7 @@ const pathOf = (arr) => arr.map((p, i) => (i ? 'L' : 'M') + p.px.toFixed(1) + ' 
 $('#ivGhost').setAttribute('d', pathOf(model) + 'Z');
 
 const iv = { box: $('#iv'), path: $('#ivPath'), dot: $('#ivDot'), v: $('#ivV'), state: $('#ivState'), last: -1 };
-// s: 0..6 along the six steps. SET is s 4..5 (positive half-cycle), RESET is s 5..6.
+// s: 0..6 along the six steps. Steps 1–4 explain the layers, SET is s 4..5, RESET is s 5..6.
 const cycleIndex = (s) => Math.round(clamp((s - 4) / 2, 0, 1) * (N - 1));
 const renderIV = (s) => {
   iv.box.classList.toggle('is-on', s > 3.85);
@@ -83,7 +101,7 @@ const hasWebGL = (() => {
 
 const listMode = () => root.classList.add('no-webgl');
 
-if (!hasWebGL || reduced || !window.gsap || !window.ScrollTrigger) {
+if (!hasWebGL || !window.gsap || !window.ScrollTrigger) {
   listMode();
 } else {
   import('./assets/vendor/three.custom.min.js').then(start3D).catch(listMode);
@@ -94,69 +112,75 @@ function start3D(THREE) {
 
   const canvas = $('#device');
   const view = $('.stage__view');
+  const stage = $('.stage');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setClearColor(0x000000, 0);
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+  renderer.setClearColor(0xffffff, 0);
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 100);
 
-  scene.add(new THREE.HemisphereLight(0xfff1c4, 0x6b4a10, 2.2));
-  const key = new THREE.DirectionalLight(0xffe9b0, 2.6);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xd6dce6, 2.4));
+  const key = new THREE.DirectionalLight(0xffffff, 2.2);
   key.position.set(5, 9, 6);
   scene.add(key);
-  const rim = new THREE.DirectionalLight(0xffc24a, 1.2);
-  rim.position.set(-6, 3, -4);
-  scene.add(rim);
+  const fill = new THREE.DirectionalLight(0xdfe8ff, 0.9);
+  fill.position.set(-6, 3, -4);
+  scene.add(fill);
 
   const device = new THREE.Group();
   scene.add(device);
 
-  // Mask-plot hatching for the silicon substrate
-  const hatch = (() => {
+  const ACCENT = new THREE.Color(0x2456e8);
+  const EDGE = new THREE.Color(0x0d1117);
+
+  // Soft contact shadow under the stack
+  const shadow = (() => {
     const c = document.createElement('canvas');
-    c.width = c.height = 128;
+    c.width = c.height = 256;
     const g = c.getContext('2d');
-    g.fillStyle = '#3a3040';
-    g.fillRect(0, 0, 128, 128);
-    g.strokeStyle = 'rgba(242, 178, 27, 0.32)';
-    g.lineWidth = 3;
-    for (let i = -128; i < 256; i += 16) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + 128, 128); g.stroke(); }
+    const grd = g.createRadialGradient(128, 128, 10, 128, 128, 128);
+    grd.addColorStop(0, 'rgba(13,17,23,0.30)');
+    grd.addColorStop(0.55, 'rgba(13,17,23,0.09)');
+    grd.addColorStop(1, 'rgba(13,17,23,0)');
+    g.fillStyle = grd;
+    g.fillRect(0, 0, 256, 256);
     const t = new THREE.CanvasTexture(c);
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.repeat.set(3, 1);
-    return t;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(7.5, 7.5), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
+    m.rotation.x = -Math.PI / 2;
+    m.position.y = -0.95;
+    return m;
   })();
+  scene.add(shadow);
 
   const W = 4.4, D = 3.2;
-  const inkLines = new THREE.LineBasicMaterial({ color: 0x23180a, transparent: true, opacity: 0.85 });
-  const makeLayer = (name, h, y, material) => {
+  const makeLayer = (name, idx, h, y, material) => {
     const geo = new THREE.BoxGeometry(W, h, D);
     const mesh = new THREE.Mesh(geo, material);
-    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), inkLines.clone());
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: EDGE.clone(), transparent: true, opacity: 0.22 }));
     const g = new THREE.Group();
     g.add(mesh, edges);
     g.position.y = y;
-    g.userData = { name, y, h, mesh, edges, baseOpacity: material.opacity ?? 1 };
+    g.userData = { name, idx, y, h, mesh, edges, base: material.color.clone(), baseOpacity: material.opacity };
     device.add(g);
     return g;
   };
-  const metal = () => new THREE.MeshStandardMaterial({ color: 0xd9ccb0, metalness: 0.75, roughness: 0.32, transparent: true });
+  const metal = () => new THREE.MeshStandardMaterial({ color: 0xd3d8e0, metalness: 0.45, roughness: 0.3, transparent: true, opacity: 1 });
   const layers = {
-    sub: makeLayer('sub', 0.9, -0.45, new THREE.MeshStandardMaterial({ map: hatch, roughness: 0.6, metalness: 0.15, transparent: true })),
-    be: makeLayer('be', 0.16, 0.08, metal()),
-    ox: makeLayer('ox', 0.9, 0.61, new THREE.MeshStandardMaterial({ color: 0xfff1c8, roughness: 0.15, transparent: true, opacity: 0.3, depthWrite: false })),
-    te: makeLayer('te', 0.16, 1.14, metal()),
+    sub: makeLayer('sub', 0, 0.9, -0.45, new THREE.MeshStandardMaterial({ color: 0x3a4250, roughness: 0.55, metalness: 0.2, transparent: true, opacity: 1 })),
+    be: makeLayer('be', 1, 0.16, 0.08, metal()),
+    ox: makeLayer('ox', 2, 0.9, 0.61, new THREE.MeshStandardMaterial({ color: 0xbfd2ff, roughness: 0.15, transparent: true, opacity: 0.32, depthWrite: false })),
+    te: makeLayer('te', 3, 0.16, 1.14, metal()),
   };
+  const order = ['sub', 'be', 'ox', 'te'];
 
   // Oxygen vacancies: the first SLOTS instances can join the filament
   const COUNT = 84, SLOTS = 12;
   const OX_BOTTOM = 0.16, OX_TOP = 1.06;
-  const FIL = new THREE.Vector3(0.7, 0, D / 2 - 0.45);
+  const FIL = new THREE.Vector3(0.35, 0, 0.35);
   const vac = new THREE.InstancedMesh(
-    new THREE.SphereGeometry(0.085, 14, 10),
-    new THREE.MeshStandardMaterial({ roughness: 0.4, transparent: true }),
+    new THREE.SphereGeometry(0.085, 16, 12),
+    new THREE.MeshStandardMaterial({ roughness: 0.35, transparent: true }),
     COUNT,
   );
   device.add(vac);
@@ -172,105 +196,129 @@ function start3D(THREE) {
     cur.push(p.clone());
   }
   const slotPos = (j) => new THREE.Vector3(FIL.x + (j % 2 ? 0.05 : -0.05), OX_BOTTOM + 0.04 + (j / (SLOTS - 1)) * (OX_TOP - OX_BOTTOM - 0.08), FIL.z);
-  const INK = new THREE.Color(0x2a1c0a), RED = new THREE.Color(0xc4301a);
+  const GREY = new THREE.Color(0x5a6372);
   const m4 = new THREE.Matrix4();
 
-  // Faint channel that lights up when the filament conducts
   const glow = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.16, 0.16, OX_TOP - OX_BOTTOM, 24, 1, true),
-    new THREE.MeshBasicMaterial({ color: 0xc4301a, transparent: true, opacity: 0, depthWrite: false }),
+    new THREE.CylinderGeometry(0.17, 0.17, OX_TOP - OX_BOTTOM, 24, 1, true),
+    new THREE.MeshBasicMaterial({ color: ACCENT, transparent: true, opacity: 0, depthWrite: false }),
   );
   glow.position.set(FIL.x, (OX_TOP + OX_BOTTOM) / 2, FIL.z);
   device.add(glow);
 
-  // HTML labels pinned to the front-right edge of each layer
   const tags = $$('.tag3d').map((el) => ({ el, layer: layers[el.dataset.anchor] }));
   const v3 = new THREE.Vector3();
+  const corners = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
 
-  const state = { s: 0, k: 0, pointer: 0, presence: { sub: 1, be: 1, ox: 1, te: 1 } };
+  const state = { s: 0 };
 
-  const presenceAt = (s) => ({
-    sub: 1,
-    be: s < 1 ? 1 - smooth(s / 0.3) : smooth((s - 1) / 0.7),
-    ox: s < 2 ? 1 - smooth(s / 0.3) : smooth((s - 2) / 0.7),
-    te: s < 3 ? 1 - smooth(s / 0.3) : smooth((s - 3) / 0.7),
+  // Layers spread apart during steps 1–4 so each one can be seen, then close for SET/RESET
+  const spreadAt = (s) => smooth(s / 0.7) * (1 - smooth((s - 3.6) / 0.6));
+  const focusAt = (s, idx) => (s > 0.2 && s < 4.1 ? clamp(1 - Math.abs(s - (idx + 0.5)) * 1.8, 0, 1) : 0);
+
+  // Rotation: slow turn + drag (mouse only, so touch keeps scrolling)
+  let spin = -0.6, vel = 0, dragging = false, lastX = 0;
+  const autoSpeed = reduced ? 0 : 0.12;
+  stage.classList.add('can-drag');
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    if (e.target.closest('a, button, .hero__text, .step, .iv')) return;
+    dragging = true; lastX = e.clientX; vel = 0;
+    stage.classList.add('is-dragging');
+    e.preventDefault();
   });
+  addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX;
+    lastX = e.clientX;
+    spin += dx * 0.008;
+    vel = dx * 0.008;
+  }, { passive: true });
+  addEventListener('pointerup', () => { dragging = false; stage.classList.remove('is-dragging'); });
 
-  let target = new THREE.Vector3(), camDist = 12, wide = true;
+  const target = new THREE.Vector3();
+  let camDist = 12, wide = true;
   const resize = () => {
     const w = view.clientWidth, h = view.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     wide = w >= 900;
-    // Wide screens: device sits right of the text. Narrow: device in the upper half.
-    target.set(wide ? -2.0 : 0.1, wide ? 0.3 : -3.4, 0);
-    camDist = wide ? 16.5 : clamp(14.5 / camera.aspect, 18, 34);
+    target.set(wide ? -2.4 : 0, wide ? 0.55 : -3.0, 0);
+    camDist = wide ? 19.5 : clamp(15 / camera.aspect, 19, 34);
     camera.updateProjectionMatrix();
   };
   resize();
   addEventListener('resize', resize);
-  addEventListener('pointermove', (e) => { state.pointer = (e.clientX / innerWidth - 0.5) * 2; }, { passive: true });
 
+  let prev = 0;
   const frame = (time) => {
     const t = time / 1000;
+    const dt = Math.min(0.05, prev ? t - prev : 0);
+    prev = t;
     const s = state.s;
-    const pr = presenceAt(s);
+    const spread = spreadAt(s);
 
-    for (const [name, g] of Object.entries(layers)) {
-      const p = pr[name];
-      g.position.y = g.userData.y + (1 - p) * 1.8;
-      g.userData.mesh.material.opacity = g.userData.baseOpacity * p;
-      g.userData.edges.material.opacity = 0.85 * p;
-      g.visible = p > 0.01;
+    if (!dragging) {
+      spin += vel + autoSpeed * dt;
+      vel *= 0.94;
     }
+    device.rotation.y = spin;
 
-    // Filament length follows the model's state variable
+    for (const name of order) {
+      const u = layers[name].userData;
+      const f = focusAt(s, u.idx);
+      layers[name].position.y = u.y + u.idx * 0.75 * spread;
+      u.mesh.material.color.copy(u.base).lerp(ACCENT, f * 0.6);
+      u.mesh.material.opacity = name === 'ox' ? u.baseOpacity + f * 0.2 : 1;
+      u.edges.material.color.copy(EDGE).lerp(ACCENT, f);
+      u.edges.material.opacity = 0.22 + f * 0.7;
+    }
+    const oxLift = layers.ox.position.y - layers.ox.userData.y;
+
     const k = s < 4 ? model[0].k : model[cycleIndex(s)].k;
     const conducting = k > 0.5;
-    const vacOpacity = pr.ox;
-    vac.material.opacity = vacOpacity;
-    vac.visible = vacOpacity > 0.01;
     for (let i = 0; i < COUNT; i++) {
       const inFil = i < SLOTS && i < k * SLOTS;
       const goal = inFil ? slotPos(i) : home[i];
       cur[i].lerp(goal, 0.12);
       const wob = reduced ? 0 : Math.sin(t * 2 + i) * 0.012;
-      m4.makeTranslation(cur[i].x, cur[i].y + wob, cur[i].z);
+      m4.makeTranslation(cur[i].x, cur[i].y + wob + oxLift, cur[i].z);
       vac.setMatrixAt(i, m4);
-      vac.setColorAt(i, inFil && conducting ? RED : INK);
+      vac.setColorAt(i, inFil && conducting ? ACCENT : GREY);
     }
     vac.instanceMatrix.needsUpdate = true;
     if (vac.instanceColor) vac.instanceColor.needsUpdate = true;
-    glow.material.opacity += ((conducting && s >= 4 ? 0.42 : 0) - glow.material.opacity) * 0.1;
+    glow.position.y = (OX_TOP + OX_BOTTOM) / 2 + oxLift;
+    glow.material.opacity += ((conducting && s >= 4 ? 0.35 : 0) - glow.material.opacity) * 0.1;
 
-    device.rotation.y = -0.55 + clamp(s, 0, 6) * 0.09 + (reduced ? 0 : Math.sin(t * 0.4) * 0.05) + state.pointer * 0.08;
-    device.rotation.x = 0;
-    camera.position.set(target.x + camDist * 0.5, target.y + camDist * 0.3 + (wide ? 0 : 2.1), camDist * 0.81);
-    camera.lookAt(target);
-
+    camera.position.set(target.x + camDist * 0.5, target.y + camDist * 0.3 + (wide ? 0 : 2.1) + spread * 0.6, camDist * 0.81);
+    camera.lookAt(target.x, target.y + spread * 1.1, target.z);
     renderer.render(scene, camera);
 
-    // Labels
+    // Labels sit at the right-most top corner of each layer, whatever the rotation
     const w = view.clientWidth, h = view.clientHeight;
     for (const { el, layer } of tags) {
-      const p = pr[layer.userData.name];
-      v3.set(W / 2, layer.position.y, D / 2);
-      device.localToWorld(v3);
-      v3.project(camera);
-      const x = (v3.x * 0.5 + 0.5) * w + 10, y = (-v3.y * 0.5 + 0.5) * h;
-      el.style.transform = `translate(${x.toFixed(1)}px, ${(y - 6).toFixed(1)}px)`;
-      el.style.opacity = p > 0.7 ? '1' : '0';
+      const u = layer.userData;
+      let bx = -Infinity, by = 0;
+      for (const [cx, cz] of corners) {
+        v3.set((cx * W) / 2, layer.position.y + u.h / 2, (cz * D) / 2);
+        device.localToWorld(v3);
+        v3.project(camera);
+        if (v3.x > bx) { bx = v3.x; by = v3.y; }
+      }
+      const x = (bx * 0.5 + 0.5) * w + 12, y = (-by * 0.5 + 0.5) * h;
+      el.style.transform = `translate(${x.toFixed(1)}px, ${(y - 4).toFixed(1)}px)`;
+      el.style.opacity = spread > 0.5 || s < 0.05 ? '1' : '0';
+      el.classList.toggle('is-hot', focusAt(s, u.idx) > 0.5);
     }
   };
 
-  // Render only while the stage is on screen
   let running = false;
   new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && !running) { renderer.setAnimationLoop(frame); running = true; }
+    if (e.isIntersecting && !running) { renderer.setAnimationLoop(frame); running = true; prev = 0; }
     else if (!e.isIntersecting && running) { renderer.setAnimationLoop(null); running = false; }
-  }).observe($('.stage'));
+  }).observe(stage);
 
-  // Scroll drives one timeline across the six steps
   gsap.timeline({
     scrollTrigger: { trigger: '.steps', start: 'top 75%', end: 'bottom bottom', scrub: 0.6 },
     defaults: { ease: 'none' },

@@ -13,9 +13,9 @@ Constraints: static GitHub Pages, build.py generates the three language pages, k
 
 ## Direction contract
 
-THESIS: The page is the yellow room where a memristor is made: the visitor watches the device being deposited layer by layer and then switching, and so understands the research before reading a single paper. Refuses both the neon dark "creative developer" portfolio and the plain white faculty page.
+THESIS: A calm, modern white page where a 3D memristor is always in view: the visitor turns it, scrolls through its layers and sees it switch, then finds the complete record of 40 works. Refuses the amber cleanroom look (rejected by the owner) and the neon dark portfolio.
 
-OWN-WORLD: Lithography amber ground over the whole page, dark resist-brown ink, one vermilion signal reserved for current and the conducting filament. Mask-layout language: hairline scribe lines, corner alignment crosses, hatched layer swatches, die coordinates. Geologica for all text, Martian Mono only for measurements, coordinates, dates and DOIs. One dark ink band for contact and footer.
+OWN-WORLD: White ground, near-black ink, one cobalt accent for action and for current (active layer, filament, I–V curve, LRS). Pill buttons and filters, soft-radius cards, Onest for all text with tabular figures for years and counts. Contact sits in a soft grey panel, not a dark band.
 
 STORY: Visitor meets name and role next to a 3D memristor stack, scrolls through six fabrication and switching steps (substrate, bottom electrode, Al₂O₃, top electrode, SET, RESET) with the I–V curve tracing alongside, then reads bio, the publication traveler with PDF/DOI, expertise as a layer legend, experience, and writes an email.
 
