@@ -123,19 +123,22 @@
           <span class="tag3d" data-anchor="sub" data-i18n="lab.sub">Si taglik</span>
         </div>
         <figure class="iv" id="iv">
-          <svg viewBox="0 0 240 170">
+          <svg viewBox="0 0 240 174">
             <line x1="10" y1="162" x2="230" y2="162" class="iv__axis" />
             <line x1="120" y1="8" x2="120" y2="162" class="iv__axis" />
-            <text x="222" y="156" class="iv__t">V</text>
-            <text x="126" y="18" class="iv__t">|I|</text>
-            <text x="12" y="18" class="iv__t">1 mA</text>
-            <text x="12" y="158" class="iv__t">0.1 nA</text>
-            <text x="196" y="28" class="iv__t iv__cc">I<tspan dy="2" font-size="7">CC</tspan></text>
+            <text x="224" y="156" class="iv__t">V</text>
+            <text x="125" y="16" class="iv__t">|I|</text>
+            <text x="230" y="14" text-anchor="end" class="iv__t">10 mA</text>
+            <text x="230" y="138" text-anchor="end" class="iv__t">10 nA</text>
+            <text x="12" y="20" class="iv__t">I<tspan dy="2" font-size="7">CC</tspan><tspan dy="-2"> 3 mA</tspan></text>
+            <text x="12" y="173" class="iv__t">−2.5</text>
+            <text x="208" y="173" class="iv__t">+2.5</text>
             <path id="ivGhost" class="iv__ghost" d="" />
             <path id="ivPath" class="iv__path" d="" />
             <circle id="ivDot" r="4.5" class="iv__dot" cx="120" cy="85" />
           </svg>
-          <figcaption class="iv__read"><span>V = <b id="ivV">+0.00</b> V</span><b id="ivState" class="iv__state">HRS</b></figcaption>
+          <figcaption class="iv__read"><span>V = <b id="ivV">+0.00</b> V · <b id="ivI">—</b></span><b id="ivState" class="iv__state">HRS</b></figcaption>
+          <p class="iv__src" data-i18n="iv.src">SiOₓ memristor · o‘lchov ma’lumoti</p>
         </figure>
       </div></div>
 

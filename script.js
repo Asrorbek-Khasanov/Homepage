@@ -3,6 +3,8 @@
    2. Memristor model (ion drift, Strukov et al. 2008) shared by the 3D view and the I–V inset
    3. Three.js device: always on screen, slowly turning, drag to rotate; scroll explains and switches it */
 
+import { CYCLE, RESETS } from './assets/iv-data.js';
+
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -50,49 +52,29 @@ if (filter) {
   });
 }
 
-/* ---------- 2. Memristor model ----------
-   Bipolar resistive switching as measured with a triangular sweep 0 → +1 → 0 → −1 → 0 V:
-   abrupt SET at V_set with a current compliance, LRS ohmic, RESET in several steps through
-   intermediate states, and a different HRS level and V_set from cycle to cycle.
-   Plotted as |I| on a log scale, the way switching curves are usually shown. */
-const N = 400;
-const Q = N / 4;
-const RON = 1e3, ICC = 1e-4, LOG_MIN = -10, LOG_MAX = -3;
-const prng = (seed) => () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-const sweepV = (i) => (i < Q ? i / Q : i < 2 * Q ? 2 - i / Q : i < 3 * Q ? -(i - 2 * Q) / Q : -1 + (i - 3 * Q) / Q);
-const makeCycle = (seed) => {
-  const r = prng(seed);
-  const vSet = 0.55 + r() * 0.2;
-  const vReset = -(0.42 + r() * 0.12);
-  const rOff = 10 ** (6 + r() * 1.4); // HRS level differs every cycle
-  const steps = [vReset, vReset - 0.1 - r() * 0.06, vReset - 0.24 - r() * 0.08]; // RESET in steps
-  const levels = [0.62 + r() * 0.1, 0.3 + r() * 0.1, 0];
-  const lr = (k) => 10 ** (Math.log10(RON) * k + Math.log10(rOff) * (1 - k));
-  let k = 0, step = 0;
-  const pts = [];
-  for (let i = 0; i < N; i++) {
-    const V = sweepV(i);
-    if (i < Q && V >= vSet) k = 1; // SET: abrupt jump to LRS
-    if (i >= 2 * Q && i < 3 * Q) while (step < 3 && V <= steps[step]) k = levels[step++];
-    const R = lr(k);
-    let I = (V / R) * (1 + (k < 0.5 ? 2.5 * V * V : 0));
-    if (V > 0 && k === 1) I = Math.min(I, ICC); // compliance during the positive sweep
-    pts.push({ V, I, k });
-  }
-  return pts;
-};
-const toXY = (p) => {
-  p.px = 120 + p.V * 100;
-  const l = Math.log10(Math.max(Math.abs(p.I), 10 ** LOG_MIN));
-  p.py = 162 - ((l - LOG_MIN) / (LOG_MAX - LOG_MIN)) * 150;
-  return p;
-};
-const ghosts = [11, 29, 47].map((sd) => makeCycle(sd).map(toXY));
-const model = makeCycle(83).map(toXY);
+/* ---------- 2. Measured switching curve ----------
+   Real I–V data of a SiOx memristor (Barmpatsalos & Mehonic, UCL; Zenodo 5762184, CC BY 4.0):
+   one full cycle drives the inset and the 3D filament; repeated gradual RESET sweeps that end
+   in different high-resistance states are drawn behind it. Plotted as log |I|. */
+const N = CYCLE.length;
+const LOG_MIN = -8, LOG_MAX = -2;
+const toXY = ([V, l]) => ({ V, l, px: 120 + V * 42, py: 162 - ((clamp(l, LOG_MIN, LOG_MAX) - LOG_MIN) / (LOG_MAX - LOG_MIN)) * 150 });
+// Filament state from the measured conductance: log G between the HRS and LRS levels → 0..1
+const G_HRS = -4.4, G_LRS = -2.6;
+const model = (() => {
+  let k = 0;
+  return CYCLE.map((pt) => {
+    const p = toXY(pt);
+    if (Math.abs(p.V) > 0.08) k = clamp((p.l - Math.log10(Math.abs(p.V)) - G_HRS) / (G_LRS - G_HRS), 0, 1);
+    p.k = k;
+    return p;
+  });
+})();
 const pathOf = (arr) => arr.map((p, i) => (i ? 'L' : 'M') + p.px.toFixed(1) + ' ' + p.py.toFixed(1)).join('');
-$('#ivGhost').setAttribute('d', ghosts.map(pathOf).join(''));
+$('#ivGhost').setAttribute('d', RESETS.map((c) => pathOf(c.filter((pt) => pt[0] <= 2.6).map(toXY))).join(''));
 
-const iv = { box: $('#iv'), path: $('#ivPath'), dot: $('#ivDot'), v: $('#ivV'), state: $('#ivState'), last: -1 };
+const fmtI = (a) => (a >= 1e-3 ? (a * 1e3).toFixed(2) + ' mA' : a >= 1e-6 ? (a * 1e6).toFixed(1) + ' µA' : (a * 1e9).toFixed(0) + ' nA');
+const iv = { i: $('#ivI'), box: $('#iv'), path: $('#ivPath'), dot: $('#ivDot'), v: $('#ivV'), state: $('#ivState'), last: -1 };
 // s: 0..6 along the six steps. Steps 1–4 explain the layers, SET is s 4..5, RESET is s 5..6.
 const cycleIndex = (s) => Math.round(clamp((s - 4) / 2, 0, 1) * (N - 1));
 const renderIV = (s) => {
@@ -105,6 +87,7 @@ const renderIV = (s) => {
   iv.dot.setAttribute('cx', p.px.toFixed(1));
   iv.dot.setAttribute('cy', p.py.toFixed(1));
   iv.v.textContent = (p.V >= 0 ? '+' : '−') + Math.abs(p.V).toFixed(2);
+  iv.i.textContent = fmtI(10 ** p.l);
   const on = p.k > 0.5;
   iv.state.textContent = on ? 'LRS' : 'HRS';
   iv.state.classList.toggle('is-on', on);

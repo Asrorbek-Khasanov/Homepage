@@ -28,7 +28,7 @@
     "research.desc": "Memristor — qarshiligi o‘zidan o‘tgan zaryadga bog‘liq bo‘lgan, ya’ni o‘z holatini “eslab qoladigan” element. Oksid qatlamida kislorod vakansiyalari yoki metall ionlaridan (masalan, Ag⁺, Cu⁺) o‘tkazuvchi filament hosil bo‘ladi va uziladi. Natijada qurilma yuqori (HRS) va past (LRS) qarshilik holatlari orasida almashadi. Men bu jarayonlarni COMSOL Multiphysics va QuantumATK dasturlarida modellashtiraman. Bunday qurilmalar neyromorf hisoblash va yangi avlod xotira qurilmalari uchun asos bo‘ladi.",
     "research.place": "UrDPI · Yarimo‘tkazgichlar fizikasi ixtisosligi",
     "fig.caption": "<b>1-rasm.</b> Memristorning pinch-gisterezisi: chapda tok–kuchlanish (I–V) egri chizig‘i, o‘ngda oksid qatlamidagi o‘tkazuvchi filament. Musbat kuchlanishda filament o‘sadi (SET, past qarshilik — LRS), manfiy kuchlanishda uziladi (RESET, yuqori qarshilik — HRS).",
-    "fig.note": "Illyustratsiya: bipolyar rezistiv qayta ulanishning soddalashtirilgan modeli (keskin SET, tok chegarasi (compliance), pog‘onali RESET, sikldan siklga o‘zgaruvchan HRS). O‘lchov natijasi emas.",
+    "fig.note": "Grafik — haqiqiy o‘lchov: SiOₓ memristorning to‘liq sikli va 14 ta ketma-ket RESET (fonda). Manba: <a href=\"https://doi.org/10.5281/zenodo.5762184\" target=\"_blank\" rel=\"noopener\">N. Barmpatsalos, A. Mehonic (UCL), Zenodo, CC BY 4.0</a>.",
     "research.top": "Yuqori elektrod",
     "research.bottom": "Pastki elektrod",
     "research.vac": "Kislorod vakansiyalari",
@@ -76,9 +76,9 @@
     "proc.4.t": "Yuqori elektrod",
     "proc.4.x": "Ikkinchi metall qatlam tuzilmani yopadi: metall–dielektrik–metall (MIM) “sendvich” tayyor.",
     "proc.5.t": "SET: filament hosil bo‘ladi",
-    "proc.5.x": "Musbat kuchlanish berilganda vakansiyalar siljib, elektrodlarni tutashtiruvchi o‘tkazuvchi filament hosil qiladi. Qarshilik keskin kamayadi — past qarshilik holati (LRS), mantiqiy “1”.",
+    "proc.5.x": "Kuchlanish chegaraviy qiymatga yetganda (bu o‘lchovda ≈ −1,45 V) vakansiyalar elektrodlarni tutashtiruvchi filament hosil qiladi. Tok birdan sakraydi va tok chegarasi (3 mA) bilan cheklanadi — past qarshilik holati (LRS), mantiqiy “1”.",
     "proc.6.t": "RESET: filament uziladi",
-    "proc.6.x": "Teskari kuchlanish filamentni uzadi va qurilma yuqori qarshilikka (HRS, mantiqiy “0”) qaytadi. Holat kuchlanish o‘chirilgandan keyin ham saqlanadi — shuning uchun memristor xotira bo‘la oladi.",
+    "proc.6.x": "Teskari qutbli kuchlanish (≈ +1 V dan) filamentni bosqichma-bosqich uzadi: tok pog‘onalar bilan kamayadi va qurilma yuqori qarshilikka (HRS, mantiqiy “0”) qaytadi. Har bir RESET boshqa HRS darajasida to‘xtaydi — shu sababli bitta qurilmada bir nechta holatni saqlash mumkin.",
     "lab.sub": "Si taglik",
     "lab.be": "Pastki elektrod",
     "lab.ox": "Oksid",
@@ -101,7 +101,8 @@
     "tool.comsol": "Memristor, diod, tranzistor va MOSFETlarni ko‘p fizikali modellashtirish",
     "tool.qatk": "DFT hisoblari: MoS₂, MoS₂/grafen, Al₂O₃ dagi nuqsonlar",
     "tool.tcad": "Nanosheet tranzistorlar: jarayon va qurilma simulyatsiyasi",
-    "tool.matlab": "Memristor I–V modellari, Simulink’da quyosh elementlari"
+    "tool.matlab": "Memristor I–V modellari, Simulink’da quyosh elementlari",
+    "iv.src": "SiOₓ memristor · o‘lchov: Mehonic lab (UCL), CC BY 4.0"
   },
   "en": {
     "meta.title": "Asrorbek Khasanov — Semiconductor Physics Researcher",
@@ -132,7 +133,7 @@
     "research.desc": "A memristor is a circuit element whose resistance depends on the charge that has passed through it, so it “remembers” its state. A conductive filament of oxygen vacancies or metal ions (e.g. Ag⁺, Cu⁺) forms and ruptures in the oxide layer, switching the device between high (HRS) and low (LRS) resistance states. I model these processes in COMSOL Multiphysics and QuantumATK. Such devices are a foundation for neuromorphic computing and next-generation memory.",
     "research.place": "UrSPI · Semiconductor Physics",
     "fig.caption": "<b>Figure 1.</b> Pinched hysteresis of a memristor: the current–voltage (I–V) curve (left) and the conductive filament in the oxide layer (right). Under positive voltage the filament grows (SET, low resistance — LRS); under negative voltage it ruptures (RESET, high resistance — HRS).",
-    "fig.note": "Illustration: a simplified model of bipolar resistive switching (abrupt SET, current compliance, stepwise RESET, cycle-to-cycle HRS variation). Not measured data.",
+    "fig.note": "The curve is real measured data: one full cycle of a SiOₓ memristor and 14 successive RESET sweeps (behind). Source: <a href=\"https://doi.org/10.5281/zenodo.5762184\" target=\"_blank\" rel=\"noopener\">N. Barmpatsalos, A. Mehonic (UCL), Zenodo, CC BY 4.0</a>.",
     "research.top": "Top electrode",
     "research.bottom": "Bottom electrode",
     "research.vac": "Oxygen vacancies",
@@ -180,9 +181,9 @@
     "proc.4.t": "Top electrode",
     "proc.4.x": "A second metal film closes the structure: the metal–insulator–metal (MIM) “sandwich” is complete.",
     "proc.5.t": "SET: a filament forms",
-    "proc.5.x": "Under positive voltage the vacancies drift and line up into a conductive filament that bridges the electrodes. Resistance drops sharply: the low-resistance state (LRS), a logical “1”.",
+    "proc.5.x": "When the voltage reaches a threshold (≈ −1.45 V in this measurement) the vacancies form a filament that bridges the electrodes. The current jumps abruptly and is held at the 3 mA compliance: the low-resistance state (LRS), a logical “1”.",
     "proc.6.t": "RESET: the filament breaks",
-    "proc.6.x": "Reverse voltage ruptures the filament and the device returns to high resistance (HRS, a logical “0”). The state survives after the voltage is removed, which is why a memristor can serve as memory.",
+    "proc.6.x": "Voltage of the opposite polarity (from ≈ +1 V) breaks the filament step by step: the current falls in jumps and the device returns to high resistance (HRS, a logical “0”). Every RESET stops at a slightly different HRS level, which is why one device can store several states.",
     "lab.sub": "Si substrate",
     "lab.be": "Bottom electrode",
     "lab.ox": "Oxide",
@@ -205,7 +206,8 @@
     "tool.comsol": "Multiphysics models of memristors, diodes, transistors and MOSFETs",
     "tool.qatk": "DFT calculations: MoS₂, MoS₂/graphene, defects in Al₂O₃",
     "tool.tcad": "Nanosheet transistors: process and device simulation",
-    "tool.matlab": "Memristor I–V models, solar cells in Simulink"
+    "tool.matlab": "Memristor I–V models, solar cells in Simulink",
+    "iv.src": "SiOₓ memristor · measured by Mehonic lab (UCL), CC BY 4.0"
   },
   "ru": {
     "meta.title": "Асрорбек Хасанов — исследователь в области физики полупроводников",
@@ -236,7 +238,7 @@
     "research.desc": "Мемристор — это элемент, сопротивление которого зависит от прошедшего через него заряда, то есть он «запоминает» своё состояние. В оксидном слое образуется и разрывается проводящая нить из кислородных вакансий или ионов металла (например, Ag⁺, Cu⁺), и устройство переключается между высокоомным (HRS) и низкоомным (LRS) состояниями. Я моделирую эти процессы в COMSOL Multiphysics и QuantumATK. Такие устройства — основа нейроморфных вычислений и памяти нового поколения.",
     "research.place": "УрГПИ · Физика полупроводников",
     "fig.caption": "<b>Рис. 1.</b> Защемлённый гистерезис мемристора: вольт-амперная характеристика (слева) и проводящая нить в оксидном слое (справа). При положительном напряжении нить растёт (SET, низкоомное состояние — LRS), при отрицательном разрывается (RESET, высокоомное состояние — HRS).",
-    "fig.note": "Иллюстрация: упрощённая модель биполярного резистивного переключения (резкий SET, ограничение тока, ступенчатый RESET, разброс HRS от цикла к циклу). Не результат измерений.",
+    "fig.note": "График — реальные измерения: полный цикл мемристора SiOₓ и 14 последовательных RESET (на фоне). Источник: <a href=\"https://doi.org/10.5281/zenodo.5762184\" target=\"_blank\" rel=\"noopener\">N. Barmpatsalos, A. Mehonic (UCL), Zenodo, CC BY 4.0</a>.",
     "research.top": "Верхний электрод",
     "research.bottom": "Нижний электрод",
     "research.vac": "Кислородные вакансии",
@@ -284,9 +286,9 @@
     "proc.4.t": "Верхний электрод",
     "proc.4.x": "Второй металлический слой закрывает структуру: «сэндвич» металл–диэлектрик–металл (МДМ) готов.",
     "proc.5.t": "SET: образуется нить",
-    "proc.5.x": "При положительном напряжении вакансии дрейфуют и выстраиваются в проводящую нить, соединяющую электроды. Сопротивление резко падает — низкоомное состояние (LRS), логическая «1».",
+    "proc.5.x": "Когда напряжение достигает порога (≈ −1,45 В в этом измерении), вакансии образуют нить, соединяющую электроды. Ток резко скачет и ограничивается на уровне 3 мА — низкоомное состояние (LRS), логическая «1».",
     "proc.6.t": "RESET: нить разрывается",
-    "proc.6.x": "Обратное напряжение разрывает нить, и прибор возвращается в высокоомное состояние (HRS, логический «0»). Состояние сохраняется и после снятия напряжения — поэтому мемристор может служить памятью.",
+    "proc.6.x": "Напряжение обратной полярности (от ≈ +1 В) разрывает нить ступенями: ток падает скачками, и прибор возвращается в высокоомное состояние (HRS, логический «0»). Каждый RESET останавливается на немного другом уровне HRS — поэтому один прибор может хранить несколько состояний.",
     "lab.sub": "Si подложка",
     "lab.be": "Нижний электрод",
     "lab.ox": "Оксид",
@@ -309,6 +311,7 @@
     "tool.comsol": "Мультифизическое моделирование мемристоров, диодов, транзисторов и MOSFET",
     "tool.qatk": "Расчёты DFT: MoS₂, MoS₂/графен, дефекты в Al₂O₃",
     "tool.tcad": "Нанолистовые транзисторы: моделирование техпроцесса и прибора",
-    "tool.matlab": "Модели ВАХ мемристоров, солнечные элементы в Simulink"
+    "tool.matlab": "Модели ВАХ мемристоров, солнечные элементы в Simulink",
+    "iv.src": "Мемристор SiOₓ · измерения: лаборатория Mehonic (UCL), CC BY 4.0"
   }
 }

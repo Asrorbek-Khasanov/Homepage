@@ -242,7 +242,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
 .iv svg { width: 100%; height: auto; overflow: visible; }
 .iv__axis { stroke: var(--line-2); stroke-width: 1; }
 .iv__t { fill: var(--muted); font: 500 10px var(--sans); }
-.iv__ghost { fill: none; stroke: var(--line-2); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.iv__ghost { fill: none; stroke: #b9c3d3; stroke-width: 0.8; opacity: 0.75; }
 .iv__path { fill: none; stroke: var(--accent); stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
 .iv__dot { fill: var(--accent); stroke: #fff; stroke-width: 2; }
 .iv__read {
@@ -254,6 +254,7 @@ a { color: inherit; text-underline-offset: 0.22em; text-decoration-thickness: 1p
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
 }
+.iv__src { margin-top: 0.35rem; color: var(--muted); font-size: 0.7rem; line-height: 1.35; }
 .iv__state { padding: 0.05rem 0.5rem; border-radius: 999px; background: var(--bg-soft); color: var(--muted); font-size: 0.75rem; }
 .iv__state.is-on { background: var(--accent); color: #fff; }
 
