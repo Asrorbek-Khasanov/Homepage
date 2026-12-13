@@ -15,7 +15,7 @@ SITE = "https://asrorbek-khasanov.github.io/Homepage/"
 
 # Paste your Google Scholar profile link here (e.g. https://scholar.google.com/citations?user=XXXX)
 # and run the build again: it is added to the page and to the search metadata.
-SCHOLAR_URL = ""
+SCHOLAR_URL = "https://scholar.google.com/citations?user=aqGnW-0AAAAJ"
 
 SAME_AS = [
     "https://t.me/Asrorbek_physicist",
