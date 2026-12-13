@@ -8,6 +8,8 @@
   <meta name="author" content="Asrorbek Hasanov" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#ffffff" />
+  <meta name="color-scheme" content="light dark" />
+  <script>try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;if(t==='dark')document.querySelector('meta[name=theme-color]').content='#0a0d13';}catch(e){}</script>
   <link rel="canonical" href="https://asrorbek-khasanov.github.io/Homepage/" />
   <link rel="alternate" hreflang="uz" href="https://asrorbek-khasanov.github.io/Homepage/" />
   <link rel="alternate" hreflang="en" href="https://asrorbek-khasanov.github.io/Homepage/en/" />
@@ -39,6 +41,7 @@
     "name": "Asrorbek Khasanov",
     "givenName": "Asrorbek",
     "familyName": "Khasanov",
+    "identifier": { "@type": "PropertyValue", "propertyID": "ORCID", "value": "0009-0008-7976-667X" },
     "alternateName": ["Asrorbek Hasanov", "Hasanov Asrorbek", "Khasanov Asrorbek", "A. Hasanov", "A. Khasanov", "Асрорбек Хасанов", "Хасанов Асрорбек"],
     "url": "https://asrorbek-khasanov.github.io/Homepage/",
     "image": "https://asrorbek-khasanov.github.io/Homepage/assets/portrait.jpg",
@@ -53,7 +56,7 @@
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "Urgench State University named after Abu Rayhan Biruni" },
     "address": { "@type": "PostalAddress", "addressLocality": "Urgench", "addressCountry": "UZ" },
     "knowsAbout": ["Semiconductor physics", "Memristors", "Resistive switching", "Al2O3", "HfO2", "Nanosheet FET", "MoS2", "Density functional theory", "COMSOL Multiphysics", "QuantumATK", "Sentaurus TCAD", "MATLAB"],
-    "sameAs": ["https://t.me/Asrorbek_physicist", "https://www.instagram.com/asrorbek_khasanov_02/", "https://www.facebook.com/profile.php?id=100086307325586", "https://www.youtube.com/@Comsoltutorials", "https://github.com/Asrorbek-Khasanov", "https://scholar.google.com/citations?user=aqGnW-0AAAAJ"]
+    "sameAs": ["https://t.me/Asrorbek_physicist", "https://www.instagram.com/asrorbek_khasanov_02/", "https://www.facebook.com/profile.php?id=100086307325586", "https://www.youtube.com/@Comsoltutorials", "https://github.com/Asrorbek-Khasanov", "https://scholar.google.com/citations?user=aqGnW-0AAAAJ", "https://www.scopus.com/authid/detail.uri?authorId=60519451100", "https://orcid.org/0009-0008-7976-667X"]
   }
 }
   </script>
@@ -106,11 +109,20 @@
   <symbol id="i-synopsys" viewBox="0 0 120 44"><text x="60" y="17" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#5b2a86">Sentaurus TCAD</text><text x="60" y="39" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" letter-spacing="1.5" fill="#5b2a86">SYNOPSYS</text></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="i-scholar" viewBox="0 0 24 24"><path fill="currentColor" d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></symbol>
+  <symbol id="i-orcid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#A6CE39"/><path fill="#fff" d="M7.37 4.38c.52 0 .95.43.95.95s-.43.94-.95.94a.95.95 0 0 1-.95-.94c0-.52.43-.95.95-.95zm-.72 3.04h1.44v10.04H6.65V7.42zm3.56 0h3.9c3.71 0 5.35 2.65 5.35 5.02 0 2.58-2.02 5.03-5.33 5.03h-3.92V7.42zm1.44 1.3v7.45h2.3c3.27 0 4.02-2.49 4.02-3.73 0-2.01-1.28-3.72-4.1-3.72h-2.22z"/></symbol>
+  <symbol id="i-scopus" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#E9711C"/><text x="12" y="16.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#fff">Sc</text></symbol>
 </svg>
   <a class="skip" href="#main">Asosiy mazmunga o‘tish</a>
 
   <header class="nav">
     <a class="nav__name" href="#top"><span class="nav__mark" aria-hidden="true"></span><span>Asrorbek Hasanov</span></a>
+    <button class="theme" type="button" aria-pressed="false" aria-label="Tungi rejim">
+      <svg class="theme__ic" viewBox="0 0 24 24" aria-hidden="true">
+        <mask id="themeCut"><rect width="24" height="24" fill="#fff" /><circle class="theme__cut" cx="26" cy="2" r="7" fill="#000" /></mask>
+        <circle class="theme__core" cx="12" cy="12" r="5" mask="url(#themeCut)" />
+        <g class="theme__rays"><path d="M12 1.6v2.2M12 20.2v2.2M1.6 12h2.2M20.2 12h2.2M4.65 4.65l1.55 1.55M17.8 17.8l1.55 1.55M4.65 19.35l1.55-1.55M17.8 6.2l1.55-1.55" /></g>
+      </svg>
+    </button>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="navmenu">
       <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
       <span>Menyu</span>
@@ -134,52 +146,57 @@
   </header>
 
   <main id="main">
-    <!-- Stage: one sticky 3D view behind the hero and the six process steps -->
-    <div class="stage" id="top">
-      <div class="stage__track" aria-hidden="true"><div class="stage__view">
-        <canvas class="stage__canvas" id="device"></canvas>
-        <div class="stage__labels">
-          <span class="tag3d" data-anchor="te">Yuqori elektrod</span>
-          <span class="tag3d" data-anchor="ox">Oksid</span>
-          <span class="tag3d" data-anchor="be">Pastki elektrod</span>
-          <span class="tag3d" data-anchor="sub">Si taglik</span>
-        </div>
-        <figure class="iv" id="iv">
-          <svg viewBox="0 0 240 174">
-            <line x1="10" y1="162" x2="230" y2="162" class="iv__axis" />
-            <line x1="120" y1="8" x2="120" y2="162" class="iv__axis" />
-            <text x="224" y="156" class="iv__t">V</text>
-            <text x="125" y="16" class="iv__t">|I|</text>
-            <text x="230" y="14" text-anchor="end" class="iv__t">10 mA</text>
-            <text x="230" y="138" text-anchor="end" class="iv__t">10 nA</text>
-            <text x="12" y="20" class="iv__t">I<tspan dy="2" font-size="7">CC</tspan><tspan dy="-2"> 3 mA</tspan></text>
-            <text x="12" y="173" class="iv__t">−2.5</text>
-            <text x="208" y="173" class="iv__t">+2.5</text>
-            <path id="ivGhost" class="iv__ghost" d="" />
-            <path id="ivPath" class="iv__path" d="" />
-            <circle id="ivDot" r="4.5" class="iv__dot" cx="120" cy="85" />
-          </svg>
-          <figcaption class="iv__read"><span>V = <b id="ivV">+0.00</b> V · <b id="ivI">—</b></span><b id="ivState" class="iv__state">HRS</b></figcaption>
-          <p class="iv__src">SiOₓ memristor · o‘lchov: Mehonic lab (UCL), CC BY 4.0</p>
-        </figure>
-      </div></div>
+    <!-- Hero: name on the left, the 3D memristor in its own panel on the right -->
+    <div class="sky" aria-hidden="true"><span class="sky__sun"></span><span class="sky__stars"></span><span class="sky__stars sky__stars--b"></span></div>
+    <section class="hero" id="top" aria-labelledby="h-name">
+      <div class="hero__text">
+        <p class="hero__eyebrow"><span class="dot" aria-hidden="true"></span><span>Tayanch doktorant · Yarimo‘tkazgichlar fizikasi</span></p>
+        <h1 class="hero__name" id="h-name">Asrorbek Hasanov</h1>
+        <p class="hero__org">Urganch davlat pedagogika instituti</p>
+        <p class="hero__intro">Memristorlar va yarimo‘tkazgichli qurilmalarni kompyuterda modellashtiraman — atomlardan tortib qurilmaning elektr xarakteristikalarigacha.</p>
+        <p class="hero__actions">
+          <a class="btn btn--solid" href="mailto:asrorbekkhasanov02@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg><span>Xat yozish</span></a>
+          <a class="btn" href="#publications"><span>Nashrlar</span></a>
+        </p>
+        <ul class="ids">
+          <li><a href="https://scholar.google.com/citations?user=aqGnW-0AAAAJ" target="_blank" rel="me noopener"><svg class="icon" aria-hidden="true"><use href="#i-scholar" /></svg>Google Scholar</a></li>
+          <li><a href="https://www.scopus.com/authid/detail.uri?authorId=60519451100" target="_blank" rel="me noopener"><svg class="icon" aria-hidden="true"><use href="#i-scopus" /></svg>Scopus</a></li>
+          <li><a href="https://orcid.org/0009-0008-7976-667X" target="_blank" rel="me noopener"><svg class="icon" aria-hidden="true"><use href="#i-orcid" /></svg>ORCID</a></li>
+        </ul>
+        <dl class="stats">
+          <div><dt>ilmiy ish</dt><dd>40</dd></div>
+          <div><dt>xalqaro konferensiya materiali</dt><dd>17</dd></div>
+          <div><dt>ilmiy maqola</dt><dd>6</dd></div>
+        </dl>
+      </div>
 
-      <section class="hero" aria-labelledby="h-name">
-        <div class="hero__text">
-          <p class="hero__eyebrow"><span class="dot" aria-hidden="true"></span><span>Tayanch doktorant · Yarimo‘tkazgichlar fizikasi</span></p>
-          <h1 class="hero__name" id="h-name">Asrorbek Hasanov</h1>
-          <p class="hero__org">Urganch davlat pedagogika instituti</p>
-          <p class="hero__intro">Memristorlar va yarimo‘tkazgichli qurilmalarni kompyuterda modellashtiraman — atomlardan tortib qurilmaning elektr xarakteristikalarigacha.</p>
-          <p class="hero__actions">
-            <a class="btn btn--solid" href="mailto:asrorbekkhasanov02@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg><span>Xat yozish</span></a>
-            <a class="btn" href="#publications"><span>Nashrlar</span></a>
-            <a class="btn" href="https://scholar.google.com/citations?user=aqGnW-0AAAAJ" target="_blank" rel="me noopener"><svg class="icon" aria-hidden="true"><use href="#i-scholar" /></svg>Google Scholar</a>
-          </p>
-          <dl class="stats">
-            <div><dt>ilmiy ish</dt><dd>40</dd></div>
-            <div><dt>xalqaro konferensiya materiali</dt><dd>17</dd></div>
-            <div><dt>ilmiy maqola</dt><dd>6</dd></div>
-          </dl>
+      <div class="lab" id="lab">
+        <div class="lab__view" aria-hidden="true">
+          <canvas class="lab__canvas" id="device"></canvas>
+          <div class="lab__labels">
+            <span class="tag3d" data-anchor="te">Yuqori elektrod</span>
+            <span class="tag3d" data-anchor="ox">Oksid</span>
+            <span class="tag3d" data-anchor="be">Pastki elektrod</span>
+            <span class="tag3d" data-anchor="sub">Si taglik</span>
+          </div>
+          <figure class="iv" id="iv">
+            <svg viewBox="0 0 240 174">
+              <line x1="10" y1="162" x2="230" y2="162" class="iv__axis" />
+              <line x1="120" y1="8" x2="120" y2="162" class="iv__axis" />
+              <text x="224" y="156" class="iv__t">V</text>
+              <text x="125" y="16" class="iv__t">|I|</text>
+              <text x="230" y="14" text-anchor="end" class="iv__t">10 mA</text>
+              <text x="230" y="138" text-anchor="end" class="iv__t">10 nA</text>
+              <text x="12" y="20" class="iv__t">I<tspan dy="2" font-size="7">CC</tspan><tspan dy="-2"> 3 mA</tspan></text>
+              <text x="12" y="173" class="iv__t">−2.5</text>
+              <text x="208" y="173" class="iv__t">+2.5</text>
+              <path id="ivGhost" class="iv__ghost" d="" />
+              <path id="ivPath" class="iv__path" d="" />
+              <circle id="ivDot" r="4.5" class="iv__dot" cx="120" cy="85" />
+            </svg>
+            <figcaption class="iv__read"><span>V = <b id="ivV">+0.00</b> V · <b id="ivI">—</b></span><b id="ivState" class="iv__state">HRS</b></figcaption>
+            <p class="iv__src">SiOₓ memristor · o‘lchov: Mehonic lab (UCL), CC BY 4.0</p>
+          </figure>
         </div>
         <div class="matpick" role="group" aria-label="Oksid materiali">
           <span class="matpick__l">Oksid materiali</span>
@@ -188,26 +205,43 @@
           <button type="button" class="matpick__b" data-mat="ta" aria-pressed="false">TaOₓ</button>
         </div>
         <p class="hero__hint" aria-hidden="true"><svg class="icon"><use href="#i-rotate" /></svg><span>Sichqoncha bilan aylantiring</span></p>
-        <a class="hero__scroll" href="#research"><span class="hero__scroll-line" aria-hidden="true"></span><span>Pastga suring: memristor qanday yasalishi va ishlashini ko‘ring</span></a>
-      </section>
-
-      <section class="process" id="research" aria-labelledby="h-research">
-        <div class="step step--intro" data-step="0">
-          <h2 class="h2" id="h-research">Memristor qanday ishlaydi</h2>
-          <p class="thesis"><span>Dissertatsiya mavzusi:</span> <strong>Al₂O₃ asosidagi memristorning rezistiv qayta ulanish mexanizmlarini modellashtirish</strong></p>
-          <p>Memristor — qarshiligi o‘zidan o‘tgan zaryadga bog‘liq bo‘lgan, ya’ni o‘z holatini “eslab qoladigan” element. Oksid qatlamida kislorod vakansiyalari yoki metall ionlaridan (masalan, Ag⁺, Cu⁺) o‘tkazuvchi filament hosil bo‘ladi va uziladi. Natijada qurilma yuqori (HRS) va past (LRS) qarshilik holatlari orasida almashadi. Men bu jarayonlarni COMSOL Multiphysics va QuantumATK dasturlarida modellashtiraman. Bunday qurilmalar neyromorf hisoblash va yangi avlod xotira qurilmalari uchun asos bo‘ladi.</p>
-          <p class="step__place mono">UrDPI · Yarimo‘tkazgichlar fizikasi ixtisosligi</p>
+        <div class="player" role="group" aria-label="Memristor animatsiyasi">
+          <button type="button" class="player__pp" aria-pressed="true" aria-label="To‘xtatish" data-play="Davom ettirish">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><g class="player__pause"><rect x="6.5" y="5" width="3.6" height="14" rx="1" /><rect x="13.9" y="5" width="3.6" height="14" rx="1" /></g><path class="player__play" d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z" /></svg>
+          </button>
+          <ol class="player__steps">
+            <li><button type="button" class="player__s" data-step="1">1</button></li>
+            <li><button type="button" class="player__s" data-step="2">2</button></li>
+            <li><button type="button" class="player__s" data-step="3">3</button></li>
+            <li><button type="button" class="player__s" data-step="4">4</button></li>
+            <li><button type="button" class="player__s" data-step="5">5</button></li>
+            <li><button type="button" class="player__s" data-step="6">6</button></li>
+          </ol>
+          <p class="player__cap" id="playerCap">Kremniy taglik</p>
+          <span class="player__bar" aria-hidden="true"><i></i></span>
         </div>
-        <ol class="steps">
-          <li class="step" data-step="1"><span class="step__n mono">01</span><h3>Kremniy taglik</h3><p>Hammasi tekis kremniy plastinadan boshlanadi. Qurilma uning ustiga qatlamma-qatlam quriladi.</p></li>
-          <li class="step" data-step="2"><span class="step__n mono">02</span><h3>Pastki elektrod</h3><p>Yupqa metall qatlam — tok qurilmaga shu elektrod orqali kiradi.</p></li>
-          <li class="step" data-step="3"><span class="step__n mono">03</span><h3>Oksid qatlami</h3><p>Nanometr qalinlikdagi metall oksidi: Al₂O₃, HfO₂, TaOₓ va boshqalar. Odatda u izolyator, lekin ichida kislorod vakansiyalari — kislorod atomi yetishmaydigan nuqsonlar bor.</p></li>
-          <li class="step" data-step="4"><span class="step__n mono">04</span><h3>Yuqori elektrod</h3><p>Ikkinchi metall qatlam tuzilmani yopadi: metall–dielektrik–metall (MIM) “sendvich” tayyor.</p></li>
-          <li class="step" data-step="5"><span class="step__n mono">05</span><h3>SET: filament hosil bo‘ladi</h3><p>Kuchlanish chegaraviy qiymatga yetganda (bu o‘lchovda ≈ −1,45 V) vakansiyalar elektrodlarni tutashtiruvchi filament hosil qiladi. Tok birdan sakraydi va tok chegarasi (3 mA) bilan cheklanadi — past qarshilik holati (LRS), mantiqiy “1”.</p></li>
-          <li class="step" data-step="6"><span class="step__n mono">06</span><h3>RESET: filament uziladi</h3><p>Teskari qutbli kuchlanish (≈ +1 V dan) filamentni bosqichma-bosqich uzadi: tok pog‘onalar bilan kamayadi va qurilma yuqori qarshilikka (HRS, mantiqiy “0”) qaytadi. Har bir RESET boshqa HRS darajasida to‘xtaydi — shu sababli bitta qurilmada bir nechta holatni saqlash mumkin.</p><p class="step__note">Grafik — haqiqiy o‘lchov: SiOₓ memristorning to‘liq sikli va 14 ta ketma-ket RESET (fonda). Manba: <a href="https://doi.org/10.5281/zenodo.5762184" target="_blank" rel="noopener">N. Barmpatsalos, A. Mehonic (UCL), Zenodo, CC BY 4.0</a>.</p></li>
-        </ol>
-      </section>
-    </div>
+      </div>
+      <a class="hero__scroll" href="#research"><span class="hero__scroll-line" aria-hidden="true"></span><span>Tadqiqot bilan tanishing</span></a>
+    </section>
+
+    <!-- Research: the six steps the 3D panel plays, as readable text -->
+    <section class="section research" id="research" aria-labelledby="h-research">
+      <div class="research__intro">
+        <h2 class="h2" id="h-research">Memristor qanday ishlaydi</h2>
+        <p class="thesis"><span>Dissertatsiya mavzusi:</span> <strong>Al₂O₃ asosidagi memristorning rezistiv qayta ulanish mexanizmlarini modellashtirish</strong></p>
+        <p>Memristor — qarshiligi o‘zidan o‘tgan zaryadga bog‘liq bo‘lgan, ya’ni o‘z holatini “eslab qoladigan” element. Oksid qatlamida kislorod vakansiyalari yoki metall ionlaridan (masalan, Ag⁺, Cu⁺) o‘tkazuvchi filament hosil bo‘ladi va uziladi. Natijada qurilma yuqori (HRS) va past (LRS) qarshilik holatlari orasida almashadi. Men bu jarayonlarni COMSOL Multiphysics va QuantumATK dasturlarida modellashtiraman. Bunday qurilmalar neyromorf hisoblash va yangi avlod xotira qurilmalari uchun asos bo‘ladi.</p>
+        <p class="step__place">UrDPI · Yarimo‘tkazgichlar fizikasi ixtisosligi</p>
+      </div>
+      <ol class="steps">
+        <li class="step" data-step="1"><span class="step__n">01</span><h3>Kremniy taglik</h3><p>Hammasi tekis kremniy plastinadan boshlanadi. Qurilma uning ustiga qatlamma-qatlam quriladi.</p></li>
+        <li class="step" data-step="2"><span class="step__n">02</span><h3>Pastki elektrod</h3><p>Yupqa metall qatlam — tok qurilmaga shu elektrod orqali kiradi.</p></li>
+        <li class="step" data-step="3"><span class="step__n">03</span><h3>Oksid qatlami</h3><p>Nanometr qalinlikdagi metall oksidi: Al₂O₃, HfO₂, TaOₓ va boshqalar. Odatda u izolyator, lekin ichida kislorod vakansiyalari — kislorod atomi yetishmaydigan nuqsonlar bor.</p></li>
+        <li class="step" data-step="4"><span class="step__n">04</span><h3>Yuqori elektrod</h3><p>Ikkinchi metall qatlam tuzilmani yopadi: metall–dielektrik–metall (MIM) “sendvich” tayyor.</p></li>
+        <li class="step" data-step="5"><span class="step__n">05</span><h3>SET: filament hosil bo‘ladi</h3><p>Kuchlanish chegaraviy qiymatga yetganda (bu o‘lchovda ≈ −1,45 V) vakansiyalar elektrodlarni tutashtiruvchi filament hosil qiladi. Tok birdan sakraydi va tok chegarasi (3 mA) bilan cheklanadi — past qarshilik holati (LRS), mantiqiy “1”.</p></li>
+        <li class="step" data-step="6"><span class="step__n">06</span><h3>RESET: filament uziladi</h3><p>Teskari qutbli kuchlanish (≈ +1 V dan) filamentni bosqichma-bosqich uzadi: tok pog‘onalar bilan kamayadi va qurilma yuqori qarshilikka (HRS, mantiqiy “0”) qaytadi. Har bir RESET boshqa HRS darajasida to‘xtaydi — shu sababli bitta qurilmada bir nechta holatni saqlash mumkin.</p></li>
+      </ol>
+      <p class="step__note">Grafik — haqiqiy o‘lchov: SiOₓ memristorning to‘liq sikli va 14 ta ketma-ket RESET (fonda). Manba: <a href="https://doi.org/10.5281/zenodo.5762184" target="_blank" rel="noopener">N. Barmpatsalos, A. Mehonic (UCL), Zenodo, CC BY 4.0</a>.</p>
+    </section>
 
     <!-- About -->
     <section class="section about" id="about" aria-labelledby="h-about">
@@ -659,7 +693,9 @@
         <li><a href="https://www.instagram.com/asrorbek_khasanov_02/" rel="me noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg><span>Instagram</span><span class="mono">@asrorbek_khasanov_02</span></a></li>
         <li><a href="https://www.facebook.com/profile.php?id=100086307325586" rel="me noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-facebook" /></svg><span>Facebook</span><span class="mono">Asrorbek Hasanov</span></a></li>
         <li><a href="https://github.com/Asrorbek-Khasanov" rel="me noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg><span>GitHub</span><span class="mono">Asrorbek-Khasanov</span></a></li>
-          <li><a href="https://scholar.google.com/citations?user=aqGnW-0AAAAJ" rel="me noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-scholar" /></svg><span>Google Scholar</span></a></li>
+          <li><a href="https://scholar.google.com/citations?user=aqGnW-0AAAAJ" rel="me noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-scholar" /></svg><span>Google Scholar</span><span class="mono">Asrorbek Hasanov</span></a></li>
+          <li><a href="https://www.scopus.com/authid/detail.uri?authorId=60519451100" rel="me noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-scopus" /></svg><span>Scopus</span><span class="mono">ID 60519451100</span></a></li>
+          <li><a href="https://orcid.org/0009-0008-7976-667X" rel="me noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-orcid" /></svg><span>ORCID</span><span class="mono">0009-0008-7976-667X</span></a></li>
       </ul>
       <div class="band__foot mono">
         <span>© 2026 <span>Asrorbek Hasanov</span></span>

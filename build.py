@@ -16,6 +16,8 @@ SITE = "https://asrorbek-khasanov.github.io/Homepage/"
 # Paste your Google Scholar profile link here (e.g. https://scholar.google.com/citations?user=XXXX)
 # and run the build again: it is added to the page and to the search metadata.
 SCHOLAR_URL = "https://scholar.google.com/citations?user=aqGnW-0AAAAJ"
+SCOPUS_URL = "https://www.scopus.com/authid/detail.uri?authorId=60519451100"
+ORCID_URL = "https://orcid.org/0009-0008-7976-667X"
 
 SAME_AS = [
     "https://t.me/Asrorbek_physicist",
@@ -105,13 +107,17 @@ def render(template, dict_, lang):
     }
     for l in LANGS:
         sub["cur_" + l] = 'aria-current="page"' if l == lang else ""
-    same_as = SAME_AS + ([SCHOLAR_URL] if SCHOLAR_URL else [])
+    same_as = SAME_AS + [u for u in (SCHOLAR_URL, SCOPUS_URL, ORCID_URL) if u]
     sub["sameas"] = ", ".join(json.dumps(u) for u in same_as)
-    sub["scholar_link"] = (
-        f'          <li><a href="{SCHOLAR_URL}" rel="me noopener" target="_blank">'
-        '<svg class="icon" aria-hidden="true"><use href="#i-scholar" /></svg><span>Google Scholar</span></a></li>'
-        if SCHOLAR_URL else ""
-    )
+    profiles = [(SCHOLAR_URL, "i-scholar", "Google Scholar", "Asrorbek Hasanov"),
+                (SCOPUS_URL, "i-scopus", "Scopus", "ID 60519451100"),
+                (ORCID_URL, "i-orcid", "ORCID", "0009-0008-7976-667X")]
+    sub["scholar_link"] = "\n".join(
+        f'          <li><a href="{u}" rel="me noopener" target="_blank">'
+        f'<svg class="icon" aria-hidden="true"><use href="#{ic}" /></svg><span>{n}</span><span class="mono">{d}</span></a></li>'
+        for u, ic, n, d in profiles if u)
+    sub["scopus"] = SCOPUS_URL
+    sub["orcid"] = ORCID_URL
 
     def key(k):
         if k not in dict_:

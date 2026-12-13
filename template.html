@@ -8,6 +8,8 @@
   <meta name="author" data-i18n-attr="content:name.full" content="" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#ffffff" />
+  <meta name="color-scheme" content="light dark" />
+  <script>try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;if(t==='dark')document.querySelector('meta[name=theme-color]').content='#0a0d13';}catch(e){}</script>
   <link rel="canonical" href="{{url}}" />
   <link rel="alternate" hreflang="uz" href="https://asrorbek-khasanov.github.io/Homepage/" />
   <link rel="alternate" hreflang="en" href="https://asrorbek-khasanov.github.io/Homepage/en/" />
@@ -39,6 +41,7 @@
     "name": "Asrorbek Khasanov",
     "givenName": "Asrorbek",
     "familyName": "Khasanov",
+    "identifier": { "@type": "PropertyValue", "propertyID": "ORCID", "value": "0009-0008-7976-667X" },
     "alternateName": ["Asrorbek Hasanov", "Hasanov Asrorbek", "Khasanov Asrorbek", "A. Hasanov", "A. Khasanov", "Асрорбек Хасанов", "Хасанов Асрорбек"],
     "url": "https://asrorbek-khasanov.github.io/Homepage/",
     "image": "https://asrorbek-khasanov.github.io/Homepage/assets/portrait.jpg",
@@ -89,6 +92,13 @@
 
   <header class="nav">
     <a class="nav__name" href="#top"><span class="nav__mark" aria-hidden="true"></span><span data-i18n="name.full">Asrorbek Hasanov</span></a>
+    <button class="theme" type="button" aria-pressed="false" data-i18n-attr="aria-label:theme.dark" aria-label="">
+      <svg class="theme__ic" viewBox="0 0 24 24" aria-hidden="true">
+        <mask id="themeCut"><rect width="24" height="24" fill="#fff" /><circle class="theme__cut" cx="26" cy="2" r="7" fill="#000" /></mask>
+        <circle class="theme__core" cx="12" cy="12" r="5" mask="url(#themeCut)" />
+        <g class="theme__rays"><path d="M12 1.6v2.2M12 20.2v2.2M1.6 12h2.2M20.2 12h2.2M4.65 4.65l1.55 1.55M17.8 17.8l1.55 1.55M4.65 19.35l1.55-1.55M17.8 6.2l1.55-1.55" /></g>
+      </svg>
+    </button>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="navmenu">
       <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
       <span data-i18n="nav.menu">Menyu</span>
@@ -112,52 +122,57 @@
   </header>
 
   <main id="main">
-    <!-- Stage: one sticky 3D view behind the hero and the six process steps -->
-    <div class="stage" id="top">
-      <div class="stage__track" aria-hidden="true"><div class="stage__view">
-        <canvas class="stage__canvas" id="device"></canvas>
-        <div class="stage__labels">
-          <span class="tag3d" data-anchor="te" data-i18n="lab.te">Yuqori elektrod</span>
-          <span class="tag3d" data-anchor="ox" data-i18n="lab.ox">Al₂O₃</span>
-          <span class="tag3d" data-anchor="be" data-i18n="lab.be">Pastki elektrod</span>
-          <span class="tag3d" data-anchor="sub" data-i18n="lab.sub">Si taglik</span>
-        </div>
-        <figure class="iv" id="iv">
-          <svg viewBox="0 0 240 174">
-            <line x1="10" y1="162" x2="230" y2="162" class="iv__axis" />
-            <line x1="120" y1="8" x2="120" y2="162" class="iv__axis" />
-            <text x="224" y="156" class="iv__t">V</text>
-            <text x="125" y="16" class="iv__t">|I|</text>
-            <text x="230" y="14" text-anchor="end" class="iv__t">10 mA</text>
-            <text x="230" y="138" text-anchor="end" class="iv__t">10 nA</text>
-            <text x="12" y="20" class="iv__t">I<tspan dy="2" font-size="7">CC</tspan><tspan dy="-2"> 3 mA</tspan></text>
-            <text x="12" y="173" class="iv__t">−2.5</text>
-            <text x="208" y="173" class="iv__t">+2.5</text>
-            <path id="ivGhost" class="iv__ghost" d="" />
-            <path id="ivPath" class="iv__path" d="" />
-            <circle id="ivDot" r="4.5" class="iv__dot" cx="120" cy="85" />
-          </svg>
-          <figcaption class="iv__read"><span>V = <b id="ivV">+0.00</b> V · <b id="ivI">—</b></span><b id="ivState" class="iv__state">HRS</b></figcaption>
-          <p class="iv__src" data-i18n="iv.src">SiOₓ memristor · o‘lchov ma’lumoti</p>
-        </figure>
-      </div></div>
+    <!-- Hero: name on the left, the 3D memristor in its own panel on the right -->
+    <div class="sky" aria-hidden="true"><span class="sky__sun"></span><span class="sky__stars"></span><span class="sky__stars sky__stars--b"></span></div>
+    <section class="hero" id="top" aria-labelledby="h-name">
+      <div class="hero__text">
+        <p class="hero__eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="about.role">Tayanch doktorant · Yarimo‘tkazgichlar fizikasi</span></p>
+        <h1 class="hero__name" id="h-name" data-i18n="name.full">Asrorbek Hasanov</h1>
+        <p class="hero__org" data-i18n="about.org">Urganch davlat pedagogika instituti</p>
+        <p class="hero__intro" data-i18n="hero.intro"></p>
+        <p class="hero__actions">
+          <a class="btn btn--solid" href="mailto:asrorbekkhasanov02@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg><span data-i18n="hero.write">Xat yozish</span></a>
+          <a class="btn" href="#publications"><span data-i18n="nav.pubs">Nashrlar</span></a>
+        </p>
+        <ul class="ids">
+          <li><a href="https://scholar.google.com/citations?user=aqGnW-0AAAAJ" target="_blank" rel="me noopener"><svg class="icon" aria-hidden="true"><use href="#i-scholar" /></svg>Google Scholar</a></li>
+          <li><a href="{{scopus}}" target="_blank" rel="me noopener"><svg class="icon" aria-hidden="true"><use href="#i-scopus" /></svg>Scopus</a></li>
+          <li><a href="{{orcid}}" target="_blank" rel="me noopener"><svg class="icon" aria-hidden="true"><use href="#i-orcid" /></svg>ORCID</a></li>
+        </ul>
+        <dl class="stats">
+          <div><dt data-i18n="stat.1">ilmiy nashr</dt><dd>40</dd></div>
+          <div><dt data-i18n="stat.2">xalqaro jurnalda maqola</dt><dd>17</dd></div>
+          <div><dt data-i18n="stat.3">modellashtirish dasturi</dt><dd>6</dd></div>
+        </dl>
+      </div>
 
-      <section class="hero" aria-labelledby="h-name">
-        <div class="hero__text">
-          <p class="hero__eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="about.role">Tayanch doktorant · Yarimo‘tkazgichlar fizikasi</span></p>
-          <h1 class="hero__name" id="h-name" data-i18n="name.full">Asrorbek Hasanov</h1>
-          <p class="hero__org" data-i18n="about.org">Urganch davlat pedagogika instituti</p>
-          <p class="hero__intro" data-i18n="hero.intro"></p>
-          <p class="hero__actions">
-            <a class="btn btn--solid" href="mailto:asrorbekkhasanov02@gmail.com"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg><span data-i18n="hero.write">Xat yozish</span></a>
-            <a class="btn" href="#publications"><span data-i18n="nav.pubs">Nashrlar</span></a>
-            <a class="btn" href="https://scholar.google.com/citations?user=aqGnW-0AAAAJ" target="_blank" rel="me noopener"><svg class="icon" aria-hidden="true"><use href="#i-scholar" /></svg>Google Scholar</a>
-          </p>
-          <dl class="stats">
-            <div><dt data-i18n="stat.1">ilmiy nashr</dt><dd>40</dd></div>
-            <div><dt data-i18n="stat.2">xalqaro jurnalda maqola</dt><dd>17</dd></div>
-            <div><dt data-i18n="stat.3">modellashtirish dasturi</dt><dd>6</dd></div>
-          </dl>
+      <div class="lab" id="lab">
+        <div class="lab__view" aria-hidden="true">
+          <canvas class="lab__canvas" id="device"></canvas>
+          <div class="lab__labels">
+            <span class="tag3d" data-anchor="te" data-i18n="lab.te">Yuqori elektrod</span>
+            <span class="tag3d" data-anchor="ox" data-i18n="lab.ox">Oksid</span>
+            <span class="tag3d" data-anchor="be" data-i18n="lab.be">Pastki elektrod</span>
+            <span class="tag3d" data-anchor="sub" data-i18n="lab.sub">Si taglik</span>
+          </div>
+          <figure class="iv" id="iv">
+            <svg viewBox="0 0 240 174">
+              <line x1="10" y1="162" x2="230" y2="162" class="iv__axis" />
+              <line x1="120" y1="8" x2="120" y2="162" class="iv__axis" />
+              <text x="224" y="156" class="iv__t">V</text>
+              <text x="125" y="16" class="iv__t">|I|</text>
+              <text x="230" y="14" text-anchor="end" class="iv__t">10 mA</text>
+              <text x="230" y="138" text-anchor="end" class="iv__t">10 nA</text>
+              <text x="12" y="20" class="iv__t">I<tspan dy="2" font-size="7">CC</tspan><tspan dy="-2"> 3 mA</tspan></text>
+              <text x="12" y="173" class="iv__t">−2.5</text>
+              <text x="208" y="173" class="iv__t">+2.5</text>
+              <path id="ivGhost" class="iv__ghost" d="" />
+              <path id="ivPath" class="iv__path" d="" />
+              <circle id="ivDot" r="4.5" class="iv__dot" cx="120" cy="85" />
+            </svg>
+            <figcaption class="iv__read"><span>V = <b id="ivV">+0.00</b> V · <b id="ivI">—</b></span><b id="ivState" class="iv__state">HRS</b></figcaption>
+            <p class="iv__src" data-i18n="iv.src">SiOₓ memristor · o‘lchov ma’lumoti</p>
+          </figure>
         </div>
         <div class="matpick" role="group" data-i18n-attr="aria-label:mat.label" aria-label="">
           <span class="matpick__l" data-i18n="mat.label">Oksid materiali</span>
@@ -166,26 +181,43 @@
           <button type="button" class="matpick__b" data-mat="ta" aria-pressed="false">TaOₓ</button>
         </div>
         <p class="hero__hint" aria-hidden="true"><svg class="icon"><use href="#i-rotate" /></svg><span data-i18n="hero.drag">Sichqoncha bilan aylantiring</span></p>
-        <a class="hero__scroll" href="#research"><span class="hero__scroll-line" aria-hidden="true"></span><span data-i18n="hero.scroll"></span></a>
-      </section>
-
-      <section class="process" id="research" aria-labelledby="h-research">
-        <div class="step step--intro" data-step="0">
-          <h2 class="h2" id="h-research" data-i18n="proc.h">Memristor qanday ishlaydi</h2>
-          <p class="thesis"><span data-i18n="research.topic">Dissertatsiya mavzusi:</span> <strong data-i18n="research.title"></strong></p>
-          <p data-i18n="research.desc"></p>
-          <p class="step__place mono" data-i18n="research.place"></p>
+        <div class="player" role="group" data-i18n-attr="aria-label:player.label" aria-label="">
+          <button type="button" class="player__pp" aria-pressed="true" data-i18n-attr="aria-label:player.pause;data-play:player.play" aria-label="" data-play="">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><g class="player__pause"><rect x="6.5" y="5" width="3.6" height="14" rx="1" /><rect x="13.9" y="5" width="3.6" height="14" rx="1" /></g><path class="player__play" d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z" /></svg>
+          </button>
+          <ol class="player__steps">
+            <li><button type="button" class="player__s" data-step="1">1</button></li>
+            <li><button type="button" class="player__s" data-step="2">2</button></li>
+            <li><button type="button" class="player__s" data-step="3">3</button></li>
+            <li><button type="button" class="player__s" data-step="4">4</button></li>
+            <li><button type="button" class="player__s" data-step="5">5</button></li>
+            <li><button type="button" class="player__s" data-step="6">6</button></li>
+          </ol>
+          <p class="player__cap" id="playerCap" data-i18n="proc.1.t"></p>
+          <span class="player__bar" aria-hidden="true"><i></i></span>
         </div>
-        <ol class="steps">
-          <li class="step" data-step="1"><span class="step__n mono">01</span><h3 data-i18n="proc.1.t"></h3><p data-i18n="proc.1.x"></p></li>
-          <li class="step" data-step="2"><span class="step__n mono">02</span><h3 data-i18n="proc.2.t"></h3><p data-i18n="proc.2.x"></p></li>
-          <li class="step" data-step="3"><span class="step__n mono">03</span><h3 data-i18n="proc.3.t"></h3><p data-i18n="proc.3.x"></p></li>
-          <li class="step" data-step="4"><span class="step__n mono">04</span><h3 data-i18n="proc.4.t"></h3><p data-i18n="proc.4.x"></p></li>
-          <li class="step" data-step="5"><span class="step__n mono">05</span><h3 data-i18n="proc.5.t"></h3><p data-i18n="proc.5.x"></p></li>
-          <li class="step" data-step="6"><span class="step__n mono">06</span><h3 data-i18n="proc.6.t"></h3><p data-i18n="proc.6.x"></p><p class="step__note" data-i18n="fig.note"></p></li>
-        </ol>
-      </section>
-    </div>
+      </div>
+      <a class="hero__scroll" href="#research"><span class="hero__scroll-line" aria-hidden="true"></span><span data-i18n="hero.scroll"></span></a>
+    </section>
+
+    <!-- Research: the six steps the 3D panel plays, as readable text -->
+    <section class="section research" id="research" aria-labelledby="h-research">
+      <div class="research__intro">
+        <h2 class="h2" id="h-research" data-i18n="proc.h">Memristor qanday ishlaydi</h2>
+        <p class="thesis"><span data-i18n="research.topic">Dissertatsiya mavzusi:</span> <strong data-i18n="research.title"></strong></p>
+        <p data-i18n="research.desc"></p>
+        <p class="step__place" data-i18n="research.place"></p>
+      </div>
+      <ol class="steps">
+        <li class="step" data-step="1"><span class="step__n">01</span><h3 data-i18n="proc.1.t"></h3><p data-i18n="proc.1.x"></p></li>
+        <li class="step" data-step="2"><span class="step__n">02</span><h3 data-i18n="proc.2.t"></h3><p data-i18n="proc.2.x"></p></li>
+        <li class="step" data-step="3"><span class="step__n">03</span><h3 data-i18n="proc.3.t"></h3><p data-i18n="proc.3.x"></p></li>
+        <li class="step" data-step="4"><span class="step__n">04</span><h3 data-i18n="proc.4.t"></h3><p data-i18n="proc.4.x"></p></li>
+        <li class="step" data-step="5"><span class="step__n">05</span><h3 data-i18n="proc.5.t"></h3><p data-i18n="proc.5.x"></p></li>
+        <li class="step" data-step="6"><span class="step__n">06</span><h3 data-i18n="proc.6.t"></h3><p data-i18n="proc.6.x"></p></li>
+      </ol>
+      <p class="step__note" data-i18n="fig.note"></p>
+    </section>
 
     <!-- About -->
     <section class="section about" id="about" aria-labelledby="h-about">

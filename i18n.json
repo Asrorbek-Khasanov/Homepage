@@ -64,7 +64,7 @@
     "footer.updated": "Oxirgi yangilanish: 2026-yil dekabr",
     "footer.top": "Tepaga",
     "hero.intro": "Memristorlar va yarimo‘tkazgichli qurilmalarni kompyuterda modellashtiraman — atomlardan tortib qurilmaning elektr xarakteristikalarigacha.",
-    "hero.scroll": "Pastga suring: memristor qanday yasalishi va ishlashini ko‘ring",
+    "hero.scroll": "Tadqiqot bilan tanishing",
     "hero.write": "Xat yozish",
     "proc.h": "Memristor qanday ishlaydi",
     "proc.1.t": "Kremniy taglik",
@@ -102,7 +102,11 @@
     "tool.qatk": "DFT hisoblari: MoS₂, MoS₂/grafen, Al₂O₃ dagi nuqsonlar",
     "tool.tcad": "Nanosheet tranzistorlar: jarayon va qurilma simulyatsiyasi",
     "tool.matlab": "Memristor I–V modellari, Simulink’da quyosh elementlari",
-    "iv.src": "SiOₓ memristor · o‘lchov: Mehonic lab (UCL), CC BY 4.0"
+    "iv.src": "SiOₓ memristor · o‘lchov: Mehonic lab (UCL), CC BY 4.0",
+    "theme.dark": "Tungi rejim",
+    "player.label": "Memristor animatsiyasi",
+    "player.pause": "To‘xtatish",
+    "player.play": "Davom ettirish"
   },
   "en": {
     "meta.title": "Asrorbek Khasanov — Semiconductor Physics Researcher",
@@ -169,7 +173,7 @@
     "footer.updated": "Last updated: December 2026",
     "footer.top": "Back to top",
     "hero.intro": "I model memristors and semiconductor devices on the computer, from atoms to the electrical characteristics of the device.",
-    "hero.scroll": "Scroll to watch a memristor being built and switching",
+    "hero.scroll": "Explore the research",
     "hero.write": "Write me",
     "proc.h": "How a memristor works",
     "proc.1.t": "Silicon substrate",
@@ -207,7 +211,11 @@
     "tool.qatk": "DFT calculations: MoS₂, MoS₂/graphene, defects in Al₂O₃",
     "tool.tcad": "Nanosheet transistors: process and device simulation",
     "tool.matlab": "Memristor I–V models, solar cells in Simulink",
-    "iv.src": "SiOₓ memristor · measured by Mehonic lab (UCL), CC BY 4.0"
+    "iv.src": "SiOₓ memristor · measured by Mehonic lab (UCL), CC BY 4.0",
+    "theme.dark": "Dark mode",
+    "player.label": "Memristor animation",
+    "player.pause": "Pause",
+    "player.play": "Play"
   },
   "ru": {
     "meta.title": "Асрорбек Хасанов — исследователь в области физики полупроводников",
@@ -274,7 +282,7 @@
     "footer.updated": "Обновлено: декабрь 2026",
     "footer.top": "Наверх",
     "hero.intro": "Моделирую мемристоры и полупроводниковые приборы на компьютере — от атомов до электрических характеристик устройства.",
-    "hero.scroll": "Прокрутите: как создаётся и работает мемристор",
+    "hero.scroll": "Узнать об исследовании",
     "hero.write": "Написать",
     "proc.h": "Как работает мемристор",
     "proc.1.t": "Кремниевая подложка",
@@ -312,6 +320,10 @@
     "tool.qatk": "Расчёты DFT: MoS₂, MoS₂/графен, дефекты в Al₂O₃",
     "tool.tcad": "Нанолистовые транзисторы: моделирование техпроцесса и прибора",
     "tool.matlab": "Модели ВАХ мемристоров, солнечные элементы в Simulink",
-    "iv.src": "Мемристор SiOₓ · измерения: лаборатория Mehonic (UCL), CC BY 4.0"
+    "iv.src": "Мемристор SiOₓ · измерения: лаборатория Mehonic (UCL), CC BY 4.0",
+    "theme.dark": "Тёмная тема",
+    "player.label": "Анимация мемристора",
+    "player.pause": "Пауза",
+    "player.play": "Воспроизвести"
   }
 }

@@ -1,7 +1,8 @@
 /* Asrorbek Hasanov — page script (ES module)
-   1. Menu, current section, language memory, publication filter
-   2. Memristor model (ion drift, Strukov et al. 2008) shared by the 3D view and the I–V inset
-   3. Three.js device: always on screen, slowly turning, drag to rotate; scroll explains and switches it */
+   1. Menu, current section, language memory, day/night theme, publication filter
+   2. Measured I–V data shared by the 3D view and the inset
+   3. Three.js device in the hero panel: plays the six steps on a loop, drag to rotate
+   4. Entrance and scroll-reveal animations (GSAP) */
 
 import { CYCLE, RESETS } from './assets/iv-data.js';
 
@@ -11,6 +12,8 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const smooth = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasGsap = !!(window.gsap && window.ScrollTrigger);
+if (hasGsap) gsap.registerPlugin(ScrollTrigger);
 
 /* ---------- 1. Navigation ---------- */
 const nav = $('.nav');
@@ -37,6 +40,39 @@ const spy = new IntersectionObserver((entries) => {
 }, { rootMargin: '-45% 0px -50% 0px' });
 links.forEach((_, id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
 
+/* Day / night. The head script already set data-theme before paint; this keeps the switch,
+   the browser chrome colour and the 3D scene in step, and animates the change. */
+const themeBtn = $('.theme');
+const themeListeners = [];
+const isDark = () => root.dataset.theme === 'dark';
+const applyTheme = (t) => {
+  root.dataset.theme = t;
+  themeBtn.setAttribute('aria-pressed', String(t === 'dark'));
+  const meta = $('meta[name="theme-color"]');
+  if (meta) meta.content = t === 'dark' ? '#0a0d13' : '#ffffff';
+  themeListeners.forEach((f) => f(t === 'dark'));
+};
+applyTheme(isDark() ? 'dark' : 'light');
+themeBtn.addEventListener('click', (e) => {
+  const next = isDark() ? 'light' : 'dark';
+  try { localStorage.setItem('theme', next); } catch (err) { /* private mode */ }
+  if (!document.startViewTransition || reduced) { applyTheme(next); return; }
+  const r = themeBtn.getBoundingClientRect();
+  const x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  document.startViewTransition(() => applyTheme(next)).ready.then(() => {
+    root.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+      { duration: 750, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' },
+    );
+  }).catch(() => {});
+});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+  let saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (err) { /* private mode */ }
+  if (!saved) applyTheme(e.matches ? 'dark' : 'light');
+});
+
 /* Publication filter (the list is complete without script; the buttons only narrow it) */
 const filter = $('.pfilter');
 if (filter) {
@@ -49,6 +85,12 @@ if (filter) {
     const f = b.dataset.filter;
     buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     groups.forEach((g) => { g.hidden = f !== 'all' && g.dataset.cat !== f; });
+    if (hasGsap) {
+      const shown = groups.filter((g) => !g.hidden).flatMap((g) => [$('.pgroup__h', g), ...$$('.pub', g)]);
+      if (!reduced) gsap.fromTo(shown.slice(0, 14), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'power2.out', stagger: 0.03, overwrite: true });
+      gsap.set(shown.slice(14), { autoAlpha: 1, y: 0 });
+      ScrollTrigger.refresh();
+    }
   });
 }
 
@@ -100,26 +142,25 @@ const hasWebGL = (() => {
 
 const listMode = () => root.classList.add('no-webgl');
 
-if (!hasWebGL || !window.gsap || !window.ScrollTrigger) {
+if (!hasWebGL || !hasGsap) {
   listMode();
 } else {
   import('./assets/vendor/three.custom.min.js').then(start3D).catch(listMode);
 }
 
 function start3D(THREE) {
-  gsap.registerPlugin(ScrollTrigger);
-
   const canvas = $('#device');
-  const view = $('.stage__view');
-  const stage = $('.stage');
+  const lab = $('#lab');
+  const view = $('.lab__view');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setClearColor(0xffffff, 0);
+  renderer.setClearColor(0x000000, 0);
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 100);
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xd6dce6, 2.4));
+  const hemi = new THREE.HemisphereLight(0xffffff, 0xd6dce6, 2.4);
+  scene.add(hemi);
   const key = new THREE.DirectionalLight(0xffffff, 2.2);
   key.position.set(5, 9, 6);
   scene.add(key);
@@ -132,31 +173,36 @@ function start3D(THREE) {
 
   const ACCENT = new THREE.Color(0x2456e8);
   const EDGE = new THREE.Color(0x0d1117);
+  const GREY = new THREE.Color(0x5a6372);
+  let edgeBase = 0.22;
 
-  // Soft contact shadow under the stack
-  const shadow = (() => {
+  // Contact shadow by day, a soft blue glow under the device by night
+  const groundTex = (dark) => {
     const c = document.createElement('canvas');
     c.width = c.height = 256;
     const g = c.getContext('2d');
     const grd = g.createRadialGradient(128, 128, 10, 128, 128, 128);
-    grd.addColorStop(0, 'rgba(13,17,23,0.30)');
-    grd.addColorStop(0.55, 'rgba(13,17,23,0.09)');
-    grd.addColorStop(1, 'rgba(13,17,23,0)');
+    const rgb = dark ? '90,130,255' : '13,17,23';
+    grd.addColorStop(0, `rgba(${rgb},${dark ? 0.32 : 0.30})`);
+    grd.addColorStop(0.55, `rgba(${rgb},${dark ? 0.09 : 0.09})`);
+    grd.addColorStop(1, `rgba(${rgb},0)`);
     g.fillStyle = grd;
     g.fillRect(0, 0, 256, 256);
     const t = new THREE.CanvasTexture(c);
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(7.5, 7.5), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
-    m.rotation.x = -Math.PI / 2;
-    m.position.y = -0.95;
-    return m;
-  })();
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  };
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(7.5, 7.5), new THREE.MeshBasicMaterial({ map: groundTex(false), transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.position.y = -0.95;
   scene.add(shadow);
 
-  const R = 2.1, W = 2 * R, D = 2 * R; // cylindrical pillar device
+  const R = 2.1; // cylindrical pillar device
   const makeLayer = (name, idx, h, y, material) => {
-    const geo = new THREE.CylinderGeometry(name === 'sub' ? R * 1.12 : R, name === 'sub' ? R * 1.12 : R, h, 96, 1);
+    const r = name === 'sub' ? R * 1.12 : R;
+    const geo = new THREE.CylinderGeometry(r, r, h, 96, 1);
     const mesh = new THREE.Mesh(geo, material);
-    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), new THREE.LineBasicMaterial({ color: EDGE.clone(), transparent: true, opacity: 0.22 }));
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), new THREE.LineBasicMaterial({ color: EDGE.clone(), transparent: true, opacity: edgeBase }));
     const g = new THREE.Group();
     g.add(mesh, edges);
     g.position.y = y;
@@ -196,7 +242,6 @@ function start3D(THREE) {
     cur.push(p.clone());
   }
   const slotPos = (j) => new THREE.Vector3(FIL.x + (j % 2 ? 0.05 : -0.05), OX_BOTTOM + 0.04 + (j / (SLOTS - 1)) * (OX_TOP - OX_BOTTOM - 0.08), FIL.z);
-  const GREY = new THREE.Color(0x5a6372);
   const m4 = new THREE.Matrix4();
 
   // Conductive filament: a cone that grows from the bottom electrode, with a soft halo
@@ -218,6 +263,26 @@ function start3D(THREE) {
   const carriers = new THREE.InstancedMesh(new THREE.SphereGeometry(0.055, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0 }), CARRIERS);
   device.add(carriers);
 
+  // Day / night palette for the scene
+  const theme3D = (dark) => {
+    ACCENT.set(dark ? 0x5b8cff : 0x2456e8);
+    filament.material.color.copy(ACCENT);
+    filament.material.emissive.copy(ACCENT);
+    glow.material.color.copy(ACCENT);
+    EDGE.set(dark ? 0xc8d3ea : 0x0d1117);
+    edgeBase = dark ? 0.3 : 0.22;
+    GREY.set(dark ? 0x8a95a8 : 0x5a6372);
+    hemi.groundColor.set(dark ? 0x1b2232 : 0xd6dce6);
+    hemi.intensity = dark ? 2.0 : 2.4;
+    layers.sub.userData.base.set(dark ? 0x465063 : 0x3a4250);
+    layers.ox.userData.baseOpacity = dark ? 0.42 : 0.32;
+    shadow.material.map.dispose();
+    shadow.material.map = groundTex(dark);
+    shadow.material.needsUpdate = true;
+  };
+  themeListeners.push(theme3D);
+  theme3D(isDark());
+
   // Oxide materials the visitor can switch between (same physics, different film)
   const OXIDES = {
     al: { name: 'Al₂O₃', color: 0xbfd2ff },
@@ -226,35 +291,36 @@ function start3D(THREE) {
   };
   const oxTag = $('.tag3d[data-anchor="ox"]');
   const oxWord = oxTag ? oxTag.textContent : '';
-  const setOxide = (key) => {
-    const o = OXIDES[key];
+  const setOxide = (k) => {
+    const o = OXIDES[k];
     layers.ox.userData.base.set(o.color);
     if (oxTag) oxTag.textContent = `${oxWord} · ${o.name}`;
-    $$('.matpick__b').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mat === key)));
+    $$('.matpick__b').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mat === k)));
   };
-  $$('.matpick__b').forEach((b) => b.addEventListener('click', () => setOxide(b.dataset.mat)));
+  $$('.matpick__b').forEach((b) => b.addEventListener('click', () => {
+    setOxide(b.dataset.mat);
+    if (!reduced) gsap.fromTo(layers.ox.scale, { x: 1.06, z: 1.06 }, { x: 1, z: 1, duration: 0.6, ease: 'elastic.out(1, 0.5)' });
+  }));
   setOxide('al');
 
   const tags = $$('.tag3d').map((el) => ({ el, layer: layers[el.dataset.anchor] }));
   const v3 = new THREE.Vector3();
-  const corners = Array.from({ length: 24 }, (_, i) => [Math.cos((i / 24) * Math.PI * 2), Math.sin((i / 24) * Math.PI * 2)]);
+  const rim = Array.from({ length: 24 }, (_, i) => [Math.cos((i / 24) * Math.PI * 2), Math.sin((i / 24) * Math.PI * 2)]);
 
-  const state = { s: 0 };
+  // s: 0..6 along the six steps. Steps 1–4 explain the layers, SET is s 4..5, RESET is s 5..6.
+  const state = { s: 0, intro: 0 };
 
   // Layers spread apart during steps 1–4 so each one can be seen, then close for SET/RESET
   const spreadAt = (s) => smooth(s / 0.7) * (1 - smooth((s - 3.6) / 0.6));
   const focusAt = (s, idx) => (s > 0.2 && s < 4.1 ? clamp(1 - Math.abs(s - (idx + 0.5)) * 1.8, 0, 1) : 0);
 
-  // Rotation: slow turn + drag (mouse only, so touch keeps scrolling)
+  // Rotation: slow turn + drag (touch drags sideways only, so the page still scrolls)
   let spin = -0.6, vel = 0, dragging = false, lastX = 0;
-  const autoSpeed = reduced ? 0 : 0.12;
-  stage.classList.add('can-drag');
-  stage.addEventListener('pointerdown', (e) => {
-    if (e.pointerType !== 'mouse' || e.button !== 0) return;
-    if (e.target.closest('a, button, .hero__text, .step, .iv')) return;
+  const autoSpeed = reduced ? 0 : 0.14;
+  canvas.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
     dragging = true; lastX = e.clientX; vel = 0;
-    stage.classList.add('is-dragging');
-    e.preventDefault();
+    lab.classList.add('is-dragging');
   });
   addEventListener('pointermove', (e) => {
     if (!dragging) return;
@@ -263,21 +329,24 @@ function start3D(THREE) {
     spin += dx * 0.008;
     vel = dx * 0.008;
   }, { passive: true });
-  addEventListener('pointerup', () => { dragging = false; stage.classList.remove('is-dragging'); });
+  const endDrag = () => { dragging = false; lab.classList.remove('is-dragging'); };
+  addEventListener('pointerup', endDrag);
+  addEventListener('pointercancel', endDrag);
 
   const target = new THREE.Vector3();
-  let camDist = 12, wide = true;
+  let camDist = 16, labelsOn = true;
   const resize = () => {
     const w = view.clientWidth, h = view.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    wide = w >= 900;
-    target.set(wide ? -2.4 : 0, wide ? 0.55 : -3.0, 0);
-    camDist = wide ? 19.5 : clamp(15 / camera.aspect, 19, 34);
+    labelsOn = w >= 420;
+    // Leave room on the right for the layer labels when they show
+    target.set(labelsOn ? 1.1 : 0, 0.45, 0);
+    camDist = clamp((labelsOn ? 15 : 17) / Math.min(camera.aspect, 1.15) ** 0.85, 14, 28);
     camera.updateProjectionMatrix();
   };
   resize();
-  addEventListener('resize', resize);
+  new ResizeObserver(resize).observe(view);
 
   let prev = 0;
   const frame = (time) => {
@@ -295,17 +364,22 @@ function start3D(THREE) {
       vel *= 0.94;
     }
     device.rotation.y = spin;
+    // Entrance: the stack assembles from below
+    const intro = state.intro;
+    device.position.y = (1 - intro) * -1.2;
 
     for (const name of order) {
       const u = layers[name].userData;
       const f = focusAt(s, u.idx);
-      layers[name].position.y = u.y + u.idx * 0.75 * spread;
-      u.mesh.material.color.copy(u.base).lerp(ACCENT, f * 0.6);
-      u.mesh.material.opacity = name === 'ox' ? u.baseOpacity + f * 0.2 - sw * 0.12 : name === 'te' ? 1 - sw * 0.55 : 1;
-      u.mesh.material.depthWrite = !(name === 'ox' || (name === 'te' && sw > 0.05));
+      layers[name].position.y = u.y + u.idx * 0.75 * spread + (1 - intro) * u.idx * 1.4;
+      u.mesh.material.color.copy(u.base).lerp(ACCENT, f * 0.45);
+      const op = name === 'ox' ? u.baseOpacity + f * 0.2 - sw * 0.12 : name === 'te' ? 1 - sw * 0.55 : 1;
+      u.mesh.material.opacity = op * intro;
+      u.mesh.material.depthWrite = !(name === 'ox' || (name === 'te' && sw > 0.05)) && intro > 0.99;
       u.edges.material.color.copy(EDGE).lerp(ACCENT, f);
-      u.edges.material.opacity = 0.22 + f * 0.7;
+      u.edges.material.opacity = (edgeBase + f * 0.7) * intro;
     }
+    shadow.material.opacity = intro;
     const oxLift = layers.ox.position.y - layers.ox.userData.y;
 
     const k = s < 4 ? model[0].k : model[cycleIndex(s)].k;
@@ -321,9 +395,9 @@ function start3D(THREE) {
     }
     vac.instanceMatrix.needsUpdate = true;
     if (vac.instanceColor) vac.instanceColor.needsUpdate = true;
-    vac.material.opacity = 1 - 0.62 * sw;
+    vac.material.opacity = (1 - 0.62 * sw) * intro;
 
-    // Filament: height follows the model's state variable, full colour once it bridges the electrodes
+    // Filament: height follows the measured state, full colour once it bridges the electrodes
     const grow = s < 4 ? 0 : clamp(k * 1.08, 0.001, 1);
     filament.scale.set(1, grow, 1);
     filament.position.y = OX_BOTTOM + oxLift;
@@ -343,44 +417,153 @@ function start3D(THREE) {
     }
     carriers.instanceMatrix.needsUpdate = true;
 
-    const dist = camDist * (1 - 0.16 * sw);
-    camera.position.set(target.x + dist * 0.5, target.y + dist * 0.26 + (wide ? 0 : 2.1) + spread * 0.6 - sw * 0.6, dist * 0.81);
-    camera.lookAt(target.x, target.y + spread * 1.1, target.z);
+    // During SET/RESET the labels hide and the I–V card opens top-right: move the device down-left of centre
+    const dist = camDist * (1 - 0.05 * sw);
+    const tx = target.x + (0.9 - target.x) * sw, ty = target.y + 0.9 * sw;
+    camera.position.set(tx + dist * 0.5, ty + dist * 0.3 + spread * 0.6 - sw * 0.4, dist * 0.81);
+    camera.lookAt(tx, ty + spread * 1.1, target.z);
     renderer.render(scene, camera);
+    renderIV(s);
 
-    // Labels sit at the right-most top corner of each layer, whatever the rotation
-    const w = view.clientWidth, h = view.clientHeight;
-    for (const { el, layer } of tags) {
-      const u = layer.userData;
-      let bx = -Infinity, by = 0;
-      for (const [cx, cz] of corners) {
+    // Labels sit at the right-most rim point of each layer, whatever the rotation
+    if (labelsOn) {
+      const w = view.clientWidth, h = view.clientHeight;
+      for (const { el, layer } of tags) {
+        const u = layer.userData;
         const rr = u.name === 'sub' ? R * 1.12 : R;
-        v3.set(cx * rr, layer.position.y + u.h / 2, cz * rr);
-        device.localToWorld(v3);
-        v3.project(camera);
-        if (v3.x > bx) { bx = v3.x; by = v3.y; }
+        let bx = -Infinity, by = 0;
+        for (const [cx, cz] of rim) {
+          v3.set(cx * rr, layer.position.y + u.h / 2, cz * rr);
+          device.localToWorld(v3);
+          v3.project(camera);
+          if (v3.x > bx) { bx = v3.x; by = v3.y; }
+        }
+        const x = (bx * 0.5 + 0.5) * w + 10, y = (-by * 0.5 + 0.5) * h;
+        el.style.transform = `translate(${x.toFixed(1)}px, ${(y - 4).toFixed(1)}px)`;
+        el.style.opacity = intro > 0.95 && (spread > 0.5 || s < 0.05) ? '1' : '0';
+        el.classList.toggle('is-hot', focusAt(s, u.idx) > 0.5);
       }
-      const x = (bx * 0.5 + 0.5) * w + 12, y = (-by * 0.5 + 0.5) * h;
-      el.style.transform = `translate(${x.toFixed(1)}px, ${(y - 4).toFixed(1)}px)`;
-      el.style.opacity = spread > 0.5 || s < 0.05 ? '1' : '0';
-      el.classList.toggle('is-hot', focusAt(s, u.idx) > 0.5);
     }
   };
 
-  let running = false;
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && !running) { renderer.setAnimationLoop(frame); running = true; prev = 0; }
-    else if (!e.isIntersecting && running) { renderer.setAnimationLoop(null); running = false; }
-  }).observe(stage);
+  /* Step player: a looping timeline over s, with one label per step */
+  const capEl = $('#playerCap');
+  const titles = $$('.steps .step h3').map((h) => h.textContent);
+  const chips = $$('.player__s');
+  const pp = $('.player__pp');
+  const bar = $('.player__bar i');
+  const ppLabels = { pause: pp.getAttribute('aria-label'), play: pp.dataset.play || pp.getAttribute('aria-label') };
 
-  gsap.timeline({
-    scrollTrigger: { trigger: '.steps', start: 'top 75%', end: 'bottom bottom', scrub: 0.6 },
-    defaults: { ease: 'none' },
-  }).fromTo(state, { s: 0 }, { s: 6, duration: 6, onUpdate: () => renderIV(state.s) });
+  const loop = gsap.timeline({ paused: true, repeat: -1, defaults: { ease: 'power2.inOut' } });
+  const HOLD = 2.6;
+  loop.addLabel('st1', 0).to(state, { s: 0.5, duration: 0.01 })
+    .to({}, { duration: HOLD })
+    .to(state, { s: 1.5, duration: 1.1 }).addLabel('st2').to({}, { duration: HOLD })
+    .to(state, { s: 2.5, duration: 1.1 }).addLabel('st3').to({}, { duration: HOLD + 0.6 })
+    .to(state, { s: 3.5, duration: 1.1 }).addLabel('st4').to({}, { duration: HOLD })
+    .to(state, { s: 4, duration: 1.3 }).addLabel('st5')
+    .to(state, { s: 5, duration: 4.2, ease: 'none' }).to({}, { duration: 1.6 })
+    .addLabel('st6')
+    .to(state, { s: 6, duration: 4.2, ease: 'none' }).to({}, { duration: 2.2 })
+    .to(state, { s: 0.5, duration: 1.6 });
+  const stepTimes = [1, 2, 3, 4, 5, 6].map((i) => loop.labels['st' + i]);
+  let curStep = 0;
+  const syncPlayer = () => {
+    const tm = loop.time();
+    let i = 0;
+    while (i < 5 && tm >= stepTimes[i + 1] - 0.001) i++;
+    if (i !== curStep) {
+      curStep = i;
+      chips.forEach((c, j) => (j === i ? c.setAttribute('aria-current', 'step') : c.removeAttribute('aria-current')));
+      capEl.textContent = titles[i] || '';
+      if (!reduced) gsap.fromTo(capEl, { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power2.out', overwrite: true });
+    }
+    bar.style.transform = `scaleX(${loop.progress().toFixed(4)})`;
+  };
+  loop.eventCallback('onUpdate', syncPlayer);
+  chips.forEach((c, j) => c.setAttribute('aria-label', `${j + 1}. ${titles[j] || ''}`));
+  curStep = -1;
+  syncPlayer();
 
-  $$('.steps .step').forEach((step) => {
-    ScrollTrigger.create({ trigger: step, start: 'top 62%', end: 'bottom 62%', toggleClass: 'is-active' });
+  let wantPlay = !reduced, inView = false;
+  const setPP = () => {
+    pp.setAttribute('aria-pressed', String(wantPlay));
+    pp.setAttribute('aria-label', wantPlay ? ppLabels.pause : ppLabels.play);
+  };
+  const update = () => { if (wantPlay && inView && started) loop.play(); else loop.pause(); };
+  pp.addEventListener('click', () => { wantPlay = !wantPlay; setPP(); update(); });
+  chips.forEach((c, j) => c.addEventListener('click', () => {
+    loop.pause();
+    gsap.to(loop, { time: stepTimes[j] + 0.02, duration: reduced ? 0 : 0.9, ease: 'power2.inOut', overwrite: true, onUpdate: syncPlayer, onComplete: update });
+  }));
+  setPP();
+
+  // Entrance: assemble the stack, then start the loop
+  let started = false;
+  gsap.to(state, {
+    intro: 1, duration: reduced ? 0 : 1.6, delay: reduced ? 0 : 0.35, ease: 'power3.out',
+    onComplete: () => { gsap.delayedCall(reduced ? 0 : 0.9, () => { started = true; update(); }); },
   });
 
+  let running = false;
+  new IntersectionObserver(([e]) => {
+    inView = e.isIntersecting;
+    if (inView && !running) { renderer.setAnimationLoop(frame); running = true; prev = 0; }
+    else if (!inView && running) { renderer.setAnimationLoop(null); running = false; }
+    update();
+  }).observe(lab);
+
   renderIV(0);
+}
+
+/* ---------- 4. Entrance and scroll reveals ---------- */
+if (hasGsap && !reduced) {
+  // Hero: the name rises word by word, the rest follows
+  const name = $('.hero__name');
+  name.innerHTML = name.textContent.trim().split(/\s+/).map((w) => `<span class="w"><span>${w}</span></span>`).join(' ');
+  const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+  tl.from('.hero__eyebrow', { autoAlpha: 0, y: 16, duration: 0.6 })
+    .from('.hero__name .w > span', { yPercent: 105, duration: 0.9, stagger: 0.09 }, '-=0.3')
+    .from(['.hero__org', '.hero__intro', '.hero__actions', '.ids'], { autoAlpha: 0, y: 22, duration: 0.7, stagger: 0.08 }, '-=0.55')
+    .from('.stats > div', { autoAlpha: 0, y: 18, duration: 0.6, stagger: 0.08 }, '-=0.4')
+    .from(['.matpick', '.player', '.hero__hint'], { autoAlpha: 0, y: 14, duration: 0.6, stagger: 0.08 }, 0.6)
+    .from('.hero__scroll', { autoAlpha: 0, duration: 0.6 }, '-=0.2');
+  // Numbers count up
+  $$('.stats dd').forEach((dd, i) => {
+    const n = parseInt(dd.textContent, 10);
+    if (!n) return;
+    const o = { v: 0 };
+    tl.to(o, { v: n, duration: 1.4, ease: 'power2.out', onUpdate: () => { dd.textContent = String(Math.round(o.v)); } }, 0.9 + i * 0.1);
+  });
+
+  // Sections: content rises in as it enters
+  const reveal = (sel, vars = {}) => {
+    const els = $$(sel);
+    if (!els.length) return;
+    gsap.set(els, { autoAlpha: 0, y: vars.y ?? 28 });
+    ScrollTrigger.batch(els, {
+      start: 'top 90%',
+      once: true,
+      onEnter: (batch) => gsap.to(batch, { autoAlpha: 1, y: 0, duration: vars.duration ?? 0.8, ease: 'power3.out', stagger: vars.stagger ?? 0.08, overwrite: true }),
+    });
+  };
+  reveal('.section .h2, .pubs__range, .tools__h');
+  reveal('.research__intro > p');
+  reveal('.steps .step', { stagger: 0.1 });
+  reveal('.step__note');
+  reveal('.die', { y: 40, duration: 1 });
+  reveal('.about__body > p, .about__body > .h3');
+  reveal('.interests li', { y: 14, stagger: 0.05, duration: 0.5 });
+  reveal('.pfilter, .pgroup__h, .pub, .pubs__note', { y: 18, stagger: 0.04, duration: 0.6 });
+  reveal('.tool', { stagger: 0.1 });
+  reveal('.layer', { stagger: 0.12 });
+  reveal('.cv li', { y: 20, stagger: 0.1 });
+  reveal('.band__inner > *', { y: 24, stagger: 0.08 });
+
+  // The CV line draws itself downwards as you read
+  const cv = $('.cv');
+  if (cv) {
+    cv.classList.add('is-drawn');
+    gsap.fromTo(cv, { '--cv-draw': 0 }, { '--cv-draw': 1, ease: 'none', scrollTrigger: { trigger: cv, start: 'top 75%', end: 'bottom 60%', scrub: 0.5 } });
+  }
 }
