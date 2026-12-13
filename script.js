@@ -153,11 +153,11 @@ function start3D(THREE) {
   })();
   scene.add(shadow);
 
-  const W = 4.4, D = 3.2;
+  const R = 2.1, W = 2 * R, D = 2 * R; // cylindrical pillar device
   const makeLayer = (name, idx, h, y, material) => {
-    const geo = new THREE.BoxGeometry(W, h, D);
+    const geo = new THREE.CylinderGeometry(name === 'sub' ? R * 1.12 : R, name === 'sub' ? R * 1.12 : R, h, 96, 1);
     const mesh = new THREE.Mesh(geo, material);
-    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: EDGE.clone(), transparent: true, opacity: 0.22 }));
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 30), new THREE.LineBasicMaterial({ color: EDGE.clone(), transparent: true, opacity: 0.22 }));
     const g = new THREE.Group();
     g.add(mesh, edges);
     g.position.y = y;
@@ -177,7 +177,7 @@ function start3D(THREE) {
   // Oxygen vacancies: the first SLOTS instances can join the filament
   const COUNT = 84, SLOTS = 12;
   const OX_BOTTOM = 0.16, OX_TOP = 1.06;
-  const FIL = new THREE.Vector3(0.35, 0, 0.35);
+  const FIL = new THREE.Vector3(0.45, 0, 0.55);
   const vac = new THREE.InstancedMesh(
     new THREE.SphereGeometry(0.085, 16, 12),
     new THREE.MeshStandardMaterial({ roughness: 0.35, transparent: true }),
@@ -190,7 +190,8 @@ function start3D(THREE) {
   for (let i = 0; i < COUNT; i++) {
     let p;
     do {
-      p = new THREE.Vector3(-W / 2 + 0.2 + rnd() * (W - 0.4), OX_BOTTOM + 0.08 + rnd() * (OX_TOP - OX_BOTTOM - 0.16), -D / 2 + 0.2 + rnd() * (D - 0.4));
+      const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * (R - 0.2);
+      p = new THREE.Vector3(Math.cos(a) * r, OX_BOTTOM + 0.08 + rnd() * (OX_TOP - OX_BOTTOM - 0.16), Math.sin(a) * r);
     } while (Math.hypot(p.x - FIL.x, p.z - FIL.z) < 0.35);
     home.push(p);
     cur.push(p.clone());
@@ -237,7 +238,7 @@ function start3D(THREE) {
 
   const tags = $$('.tag3d').map((el) => ({ el, layer: layers[el.dataset.anchor] }));
   const v3 = new THREE.Vector3();
-  const corners = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
+  const corners = Array.from({ length: 24 }, (_, i) => [Math.cos((i / 24) * Math.PI * 2), Math.sin((i / 24) * Math.PI * 2)]);
 
   const state = { s: 0 };
 
@@ -354,7 +355,8 @@ function start3D(THREE) {
       const u = layer.userData;
       let bx = -Infinity, by = 0;
       for (const [cx, cz] of corners) {
-        v3.set((cx * W) / 2, layer.position.y + u.h / 2, (cz * D) / 2);
+        const rr = u.name === 'sub' ? R * 1.12 : R;
+        v3.set(cx * rr, layer.position.y + u.h / 2, cz * rr);
         device.localToWorld(v3);
         v3.project(camera);
         if (v3.x > bx) { bx = v3.x; by = v3.y; }
